@@ -1,0 +1,78 @@
+{
+  "id": "234-test-02-temporal",
+  "source_id": "234",
+  "scenario": "one_boundary",
+  "operations": [
+    "low frame rate",
+    "compression"
+  ],
+  "same_geometry": false,
+  "retained_indices": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84,
+    87,
+    90,
+    93,
+    96,
+    99
+  ],
+  "truth": [
+    {
+      "frame": 16,
+      "source_frame": 47,
+      "timestamp_seconds": 1.9583333333333333,
+      "first_affected_source_frame": 48,
+      "first_affected_timestamp_seconds": 2.0,
+      "added": [],
+      "removed": [
+        "compression"
+      ],
+      "before": {
+        "low frame rate": "low",
+        "compression": "low"
+      },
+      "after": {
+        "low frame rate": "low"
+      }
+    }
+  ],
+  "detected": [
+    {
+      "shot": 0,
+      "frame": 20,
+      "coarse_frame": 20,
+      "reason": "task_set_changed",
+      "reference_start": 0,
+      "confirmation_windows": 2,
+      "confirmation_end": 28
+    }
+  ],
+  "segmentation_identifier_calls": 9
+}

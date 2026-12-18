@@ -1,0 +1,239 @@
+{
+  "input": "/data1/rrj/code/agentic_video/data/benchmark/gt-composite-reds236-test-v2/cases/128_haze+blur+noise_medium_002/input",
+  "output": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy/D/linear/128_haze-blur-noise_medium_002/input/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy/D/linear/128_haze-blur-noise_medium_002/input/result_frames",
+  "execution_mode": "linear",
+  "quality_validated": false,
+  "mode": "stub_agents",
+  "status": "complete",
+  "orchestrator": {
+    "type": "local_restoration",
+    "window_frames": 8,
+    "halo_frames": 2,
+    "planning_scope": "local",
+    "coordination": {
+      "enabled": true,
+      "max_repairs_per_boundary": 2,
+      "seam_threshold": 0.02,
+      "min_seam_improvement": 0.005,
+      "quality_tolerance": 0.0
+    },
+    "max_tool_calls": 12,
+    "state_change": {
+      "severity_delta": 2,
+      "use_severity_rule": true,
+      "severity_direction": "up"
+    }
+  },
+  "shots": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 16
+    }
+  ],
+  "shot_boundary_source": "single_shot",
+  "windows": [
+    {
+      "index": 0,
+      "shot": 0,
+      "core_start": 0,
+      "core_end": 8,
+      "input_start": 0,
+      "input_end": 10,
+      "halo_frames": 2,
+      "status": "complete",
+      "initial_plan": [
+        "denoising"
+      ],
+      "plan_source": "local",
+      "plan_decision": {},
+      "completed_tasks": [
+        "denoising"
+      ],
+      "pending_tasks": [],
+      "tool_calls": 1,
+      "budget_used": 1,
+      "budget_exhausted": false,
+      "timing": {
+        "total_seconds": 0.07309194002300501,
+        "stages": {
+          "identifier_initial": 0.027287331991828978,
+          "router": 1.7132959328591824e-05,
+          "tool": 0.03002681804355234,
+          "assessor": 0.015571346040815115
+        },
+        "includes_lazy_model_load": true,
+        "clock": "wall_perf_counter"
+      }
+    },
+    {
+      "index": 1,
+      "shot": 0,
+      "core_start": 8,
+      "core_end": 16,
+      "input_start": 6,
+      "input_end": 16,
+      "halo_frames": 2,
+      "status": "complete",
+      "initial_plan": [
+        "denoising"
+      ],
+      "plan_source": "local",
+      "plan_decision": {},
+      "completed_tasks": [
+        "denoising"
+      ],
+      "pending_tasks": [],
+      "tool_calls": 1,
+      "budget_used": 1,
+      "budget_exhausted": false,
+      "timing": {
+        "total_seconds": 0.05990955198649317,
+        "stages": {
+          "identifier_initial": 0.017035603988915682,
+          "router": 1.6451929695904255e-05,
+          "tool": 0.02700497198384255,
+          "assessor": 0.015659032971598208
+        },
+        "includes_lazy_model_load": true,
+        "clock": "wall_perf_counter"
+      }
+    }
+  ],
+  "budget": {
+    "max_tool_calls": 12,
+    "used": 2,
+    "remaining": 10
+  },
+  "budget_exhausted": false,
+  "cost": {
+    "tool_calls": 2,
+    "first_pass_tool_calls": 2,
+    "coordination_tool_calls": 0,
+    "identifier_calls": 2,
+    "assessor_calls": 2,
+    "router_calls": 2,
+    "router_schedule_calls": 2,
+    "router_reschedule_calls": 0,
+    "segmentation_identifier_calls": 0,
+    "coordination_identifier_calls": 0,
+    "coordination_assessor_calls": 0,
+    "coordination_router_reschedule_calls": 0
+  },
+  "coordination": [
+    {
+      "left_window": 0,
+      "right_window": 1,
+      "shot": 0,
+      "boundary": 8,
+      "status": "no_risk",
+      "input_score": 0.011751090176403522,
+      "output_score": 0.011703433468937874,
+      "increase": -4.765670746564865e-05,
+      "threshold": 0.02,
+      "introduced": false,
+      "attempts": [],
+      "final_output_score": 0.011703433468937874,
+      "final_introduced": false
+    }
+  ],
+  "pending_repairs": [],
+  "initial_stitch_preserved_on_rejection": true,
+  "shot_plan": null,
+  "initial_plan": [],
+  "no_op": false,
+  "tool_calls": 2,
+  "completed_tasks": [
+    "denoising"
+  ],
+  "pending_tasks": [],
+  "infeasible_tasks": [],
+  "trials": [
+    {
+      "round": 1,
+      "task": "denoising",
+      "tool": "proxy_bilateral",
+      "seconds": {
+        "tool": 0.03002681804355234,
+        "assessor": 0.015571346040815115
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "very low",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "raw_score": 80.79910363091363,
+        "quality_0_100": 80.79910363091363,
+        "severity": "very low"
+      },
+      "window": 0,
+      "frame_range": [
+        0,
+        10
+      ],
+      "core_range": [
+        0,
+        8
+      ]
+    },
+    {
+      "round": 1,
+      "task": "denoising",
+      "tool": "proxy_bilateral",
+      "seconds": {
+        "tool": 0.02700497198384255,
+        "assessor": 0.015659032971598208
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "very low",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "raw_score": 79.19236670600043,
+        "quality_0_100": 79.19236670600043,
+        "severity": "very low"
+      },
+      "window": 1,
+      "frame_range": [
+        6,
+        16
+      ],
+      "core_range": [
+        8,
+        16
+      ]
+    }
+  ],
+  "state_transitions": [],
+  "frame_count": 16,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 16,
+  "endpoint_span_seconds": 0.625,
+  "identifier_schema": "video8",
+  "closed_loop_protocol": "engineering",
+  "protocol_resolution": {
+    "protocol": "engineering",
+    "acceptance": "identifier",
+    "execution_mode": "linear",
+    "with_rollback": false,
+    "with_reschedule": false,
+    "rollback_recovers_best": true
+  },
+  "timing": {
+    "total_seconds": 0.4102539519080892,
+    "stages": {
+      "identifier_initial": 0.04432293598074466,
+      "router": 3.358488902449608e-05,
+      "tool": 0.05703179002739489,
+      "assessor": 0.031230379012413323,
+      "coordination": 0.0036748750135302544
+    },
+    "clock": "wall_perf_counter"
+  }
+}

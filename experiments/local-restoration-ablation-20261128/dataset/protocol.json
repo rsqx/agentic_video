@@ -1,0 +1,35 @@
+{
+  "dataset": "local-restoration-small-v1",
+  "source_splits": {
+    "val": [
+      "blue_sky_1080p25"
+    ],
+    "test": [
+      "aspen_1080p",
+      "rush_field_cuts_1080p"
+    ]
+  },
+  "source_manifest": {
+    "path": "/data0/rrj/datasets/agentic-vd-pilot-v1/manifest.jsonl",
+    "bytes": 672161,
+    "sha256": "9b21efeccddfe806aae8378414b261fea6b15ea473d080619bf14fafcc6c05c4"
+  },
+  "width_height": [
+    160,
+    96
+  ],
+  "frames": 24,
+  "seed": 20261128,
+  "fps_policy": "Source FPS retained; the shot control joins equal-FPS excerpts.",
+  "description": "Exposure scaling and seeded Gaussian noise on resized natural footage.",
+  "manifest": {
+    "path": "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/dataset/manifest.jsonl",
+    "bytes": 8623,
+    "sha256": "227f73d6f099a9bf90d966fcbeee91447a222eb1b4fb7f02f0a99a1cf8bd1380"
+  },
+  "builder": {
+    "path": "/data1/rrj/code/agentic_video/scripts/run_local_restoration_ablation.py",
+    "bytes": 18553,
+    "sha256": "87813ee90091a9dd485944d301e7c6cef21441788c14a23affe5367b3d1a9d8e"
+  }
+}

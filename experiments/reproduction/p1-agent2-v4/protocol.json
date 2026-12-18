@@ -1,0 +1,21 @@
+{
+  "manifest": "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-agent2-v4/manifest.json",
+  "total_cases": 11,
+  "selected_cases": 11,
+  "variants": [
+    "reflection"
+  ],
+  "planned_runs": 11,
+  "subset": false,
+  "tools": null,
+  "offline_router": true,
+  "router_type": "offline",
+  "snapshot_sha256": "096f9e3d9b23895b5ec609dea6d8db46b52ce2c6f6490f8505da5a6deb16462b",
+  "manifest_sha256": "1b9c45c5a83fcdfd0992842d14174dbc1fca479d5cff6c3f8d750f13ac85f1a2",
+  "training": false,
+  "quality_validated": false,
+  "metric_device": "cuda",
+  "alignment": "strict",
+  "sample_stride": 1,
+  "seed": 0
+}

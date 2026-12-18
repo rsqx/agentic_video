@@ -1,0 +1,156 @@
+{
+  "id": "s00001-c000-noise-medium",
+  "variant": "reflection",
+  "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-noise-medium",
+  "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+  "status": "incomplete",
+  "config_sha256": "1fbadb898152a021aa35b377479d11293f5fd019c2c3025ea7433e48420da8a6",
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/run_baseline.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/e2e-reflection-gpu7/reflection/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-noise-medium",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/e2e-reflection-gpu7/reflection/s00001-c000-noise-medium"
+  ],
+  "returncode": 2,
+  "pipeline_seconds": 27.22185258893296,
+  "summary": "/data1/rrj/code/agentic_video/experiments/nontraining/e2e-reflection-gpu7/reflection/s00001-c000-noise-medium/s00001-c000-noise-medium/summary.json",
+  "timing": {
+    "total_seconds": 25.396495338063687,
+    "stages": {
+      "read_media": 0.1857537659816444,
+      "identifier_initial": 24.58127793390304,
+      "router": 3.021792508661747e-05
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  },
+  "trials": [
+    {
+      "round": 1,
+      "task": "video_frame_interpolation",
+      "status": "no_candidates"
+    }
+  ],
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "video_frame_interpolation",
+      "action": "rollback"
+    }
+  ],
+  "output_metrics": {
+    "metrics": {
+      "psnr": 25.025181770324707,
+      "ssim": 0.7912672724759522,
+      "lpips": 0.21576084941625595,
+      "maniqa": 0.24544693529605865,
+      "clipiqa": 0.3836776167154312,
+      "musiq": 46.254295349121094
+    },
+    "per_frame": [
+      {
+        "frame": 0,
+        "psnr": 25.0361270904541,
+        "ssim": 0.7944795495487779,
+        "lpips": 0.21351073682308197,
+        "maniqa": 0.2542661130428314,
+        "clipiqa": 0.39116203784942627,
+        "musiq": 46.03599548339844
+      },
+      {
+        "frame": 8,
+        "psnr": 25.014236450195312,
+        "ssim": 0.7880549954031264,
+        "lpips": 0.21801096200942993,
+        "maniqa": 0.2366277575492859,
+        "clipiqa": 0.37619319558143616,
+        "musiq": 46.47259521484375
+      }
+    ],
+    "frame_count": 9,
+    "sample_stride": 8,
+    "alignment": "strict",
+    "color_space": "RGB",
+    "nr_resolution": "native_output",
+    "aggregation": "arithmetic_mean_per_frame",
+    "psnr_infinite": false,
+    "directions": {
+      "psnr": "higher",
+      "ssim": "higher",
+      "lpips": "lower",
+      "maniqa": "higher",
+      "clipiqa": "higher",
+      "musiq": "higher"
+    },
+    "input": "/data1/rrj/code/agentic_video/experiments/nontraining/e2e-reflection-gpu7/reflection/s00001-c000-noise-medium/s00001-c000-noise-medium/result_frames",
+    "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+    "fps": 24.0,
+    "seed": 0,
+    "pyiqa_version": "0.1.16"
+  },
+  "metrics_seconds": 123.09453022503294,
+  "input_metrics": {
+    "metrics": {
+      "psnr": 25.025181770324707,
+      "ssim": 0.7912672724759522,
+      "lpips": 0.21576084941625595,
+      "maniqa": 0.24544693529605865,
+      "clipiqa": 0.3836776167154312,
+      "musiq": 46.254295349121094
+    },
+    "per_frame": [
+      {
+        "frame": 0,
+        "psnr": 25.0361270904541,
+        "ssim": 0.7944795495487779,
+        "lpips": 0.21351073682308197,
+        "maniqa": 0.2542661130428314,
+        "clipiqa": 0.39116203784942627,
+        "musiq": 46.03599548339844
+      },
+      {
+        "frame": 8,
+        "psnr": 25.014236450195312,
+        "ssim": 0.7880549954031264,
+        "lpips": 0.21801096200942993,
+        "maniqa": 0.2366277575492859,
+        "clipiqa": 0.37619319558143616,
+        "musiq": 46.47259521484375
+      }
+    ],
+    "frame_count": 9,
+    "sample_stride": 8,
+    "alignment": "strict",
+    "color_space": "RGB",
+    "nr_resolution": "native_output",
+    "aggregation": "arithmetic_mean_per_frame",
+    "psnr_infinite": false,
+    "directions": {
+      "psnr": "higher",
+      "ssim": "higher",
+      "lpips": "lower",
+      "maniqa": "higher",
+      "clipiqa": "higher",
+      "musiq": "higher"
+    },
+    "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-noise-medium",
+    "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+    "fps": 24.0,
+    "seed": 0,
+    "pyiqa_version": "0.1.16"
+  },
+  "metric_delta": {
+    "psnr": 0.0,
+    "ssim": 0.0,
+    "lpips": 0.0,
+    "maniqa": 0.0,
+    "clipiqa": 0.0,
+    "musiq": 0.0
+  }
+}

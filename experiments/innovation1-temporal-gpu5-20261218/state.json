@@ -1,0 +1,12 @@
+{
+  "stage": "waiting_previous",
+  "pid": 186436,
+  "time": "Fri Dec 18 18:09:21 2026",
+  "previous": {
+    "stage": "cancelled",
+    "time": "Fri Dec 18 16:48:29 2026",
+    "pid": 169942,
+    "records": 4,
+    "reason": "user cancelled queue"
+  }
+}

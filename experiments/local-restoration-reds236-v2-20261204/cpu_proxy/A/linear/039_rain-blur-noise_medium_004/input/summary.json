@@ -1,0 +1,241 @@
+{
+  "input": "/data1/rrj/code/agentic_video/data/benchmark/gt-composite-reds236-test-v2/cases/039_rain+blur+noise_medium_004/input",
+  "output": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy/A/linear/039_rain-blur-noise_medium_004/input/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy/A/linear/039_rain-blur-noise_medium_004/input/result_frames",
+  "execution_mode": "linear",
+  "quality_validated": false,
+  "mode": "stub_agents",
+  "status": "complete",
+  "initial_plan": [],
+  "plan_source": "local",
+  "task_severities": {},
+  "core_range": null,
+  "completed_tasks": [],
+  "infeasible_tasks": [],
+  "task_order": {
+    "policy": "router",
+    "seed": null,
+    "changes_order_only": true,
+    "agenda": [],
+    "planned_order": [],
+    "policy_record": {
+      "policy": "router",
+      "changes_order_only": true,
+      "affects": [
+        "task_order"
+      ],
+      "fixed": [
+        "diagnosis",
+        "task_set",
+        "candidate_tools",
+        "budget",
+        "reflection",
+        "rollback",
+        "reschedule"
+      ],
+      "effective_order": []
+    },
+    "executed_order": []
+  },
+  "experience": {
+    "domain": null,
+    "kind": "disabled"
+  },
+  "pending_tasks": [],
+  "trials": [],
+  "evaluations": [
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ]
+  ],
+  "frame_count": 16,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 16,
+  "endpoint_span_seconds": 0.625,
+  "identifier_schema": "video8",
+  "closed_loop_protocol": "engineering",
+  "protocol_resolution": {
+    "protocol": "engineering",
+    "acceptance": "identifier",
+    "execution_mode": "linear",
+    "with_rollback": false,
+    "with_reschedule": false,
+    "rollback_recovers_best": true
+  },
+  "state_transitions": [],
+  "budget": null,
+  "budget_exhausted": false,
+  "call_counts": {
+    "identifier": 1,
+    "router": 1,
+    "router_schedule": 1
+  },
+  "timing": {
+    "total_seconds": 0.6127607310190797,
+    "stages": {
+      "read_media": 0.3188519640825689,
+      "identifier_initial": 0.054443801986053586,
+      "router": 1.735298428684473e-05
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

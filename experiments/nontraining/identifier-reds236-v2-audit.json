@@ -1,0 +1,170 @@
+{
+  "dataset": "/data0/rrj/datasets/agentic-video-identifier-reds-v2",
+  "ready": true,
+  "accepted": true,
+  "training": false,
+  "missing": [],
+  "decode": "all",
+  "verify_sources": true,
+  "errors": [],
+  "limitations": [],
+  "severities": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "severities_basis": "audit argument",
+  "counts": {
+    "train": 6460,
+    "val": 782,
+    "test": 782
+  },
+  "sources": 236,
+  "aliases": 0,
+  "clips": 236,
+  "decoded": 8024,
+  "checked": 8024,
+  "protocol": {
+    "protocol": "video8",
+    "recipe": "identifier_synthetic_proxy_v1",
+    "paper_exact_recipe": false,
+    "severity_semantics": "none=absent control; active low..high use PARAMETERS indices 1..3, not human MOS",
+    "parameters": {
+      "noise_sigma": [
+        5,
+        10,
+        15,
+        25
+      ],
+      "motion_kernel": [
+        3,
+        5,
+        9,
+        15
+      ],
+      "defocus_radius": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "haze_opacity": [
+        0.1,
+        0.2,
+        0.35,
+        0.5
+      ],
+      "rain_density": [
+        0.001,
+        0.002,
+        0.004,
+        0.007
+      ],
+      "light_multiplier": [
+        0.8,
+        0.6,
+        0.4,
+        0.25
+      ],
+      "rain_streak_length": [
+        7,
+        11,
+        15,
+        21
+      ],
+      "rain_angle_deg": [
+        8.0,
+        10.0,
+        12.0,
+        15.0
+      ],
+      "rain_opacity": [
+        0.3,
+        0.4,
+        0.5,
+        0.6
+      ],
+      "rain_jitter_sigma": [
+        0.05,
+        0.1,
+        0.15,
+        0.22
+      ],
+      "haze_beta": [
+        0.15,
+        0.3,
+        0.5,
+        0.8
+      ],
+      "haze_airlight": [
+        225.0,
+        232.0,
+        238.0,
+        242.0
+      ],
+      "jpeg_quality": [
+        85,
+        65,
+        40,
+        20
+      ],
+      "downsample_factor": [
+        1.25,
+        2,
+        4,
+        6
+      ],
+      "gaussian_sigma": [
+        0.5,
+        1,
+        1.5,
+        2
+      ],
+      "h264_crf": [
+        18,
+        23,
+        28,
+        33
+      ],
+      "frame_drop_factor": [
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    "seed": 0,
+    "fractions": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "transport": "lossless_png",
+    "clip_frames": 64,
+    "clips_per_source": 1,
+    "severities": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "max_side": 512,
+    "clean_preprocessing": "area resize to max_side, dimensions rounded down to multiples of 8",
+    "sample_stride": 8,
+    "max_video_frames": 16,
+    "reference_fps": 24.0,
+    "counts": {
+      "train": 6460,
+      "val": 782,
+      "test": 782
+    }
+  },
+  "source_isolation": true,
+  "decode_scope": {
+    "mode": "all",
+    "decoded_samples": 8024,
+    "unverified_samples": 0,
+    "pixel_verification": "all samples"
+  },
+  "source_verification": "all sources",
+  "complete_decode": true
+}

@@ -1,0 +1,84 @@
+{
+  "id": "128_noise-haze_medium_003",
+  "variant": "linear",
+  "input": "/data1/rrj/code/agentic_video/data/benchmark/gt-composite-reds236-test-v2/cases/128_noise+haze_medium_003/input",
+  "gt": "/data1/rrj/code/agentic_video/data/benchmark/gt-composite-reds236-test-v2/cases/128_noise+haze_medium_003/gt",
+  "has_reference": true,
+  "order_policy": null,
+  "status": "complete",
+  "config_sha256": "ac7920b37da8410ad3f2fa08e7fd29a567b48a53fee8ccf1c0c2cbaeede41d3f",
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/local_restoration_proxy_worker.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy/F/linear/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/data/benchmark/gt-composite-reds236-test-v2/cases/128_noise+haze_medium_003/input",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy/F/linear/128_noise-haze_medium_003"
+  ],
+  "returncode": 0,
+  "pipeline_seconds": 0.5650353549281135,
+  "summary": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy/F/linear/128_noise-haze_medium_003/input/summary.json",
+  "timing": {
+    "total_seconds": 0.3421027469448745,
+    "stages": {
+      "segmentation": 0.02157957898452878,
+      "identifier_initial": 0.040837929816916585
+    },
+    "clock": "wall_perf_counter"
+  },
+  "trials": [],
+  "mode": "stub_agents",
+  "initial_plan": [],
+  "completed_tasks": [],
+  "pending_tasks": [],
+  "no_op": true,
+  "state_transitions": [],
+  "task_order": null,
+  "tool_calls": 0,
+  "shots": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 16
+    }
+  ],
+  "first_pass_tool_calls": 0,
+  "coordination_tool_calls": 0,
+  "coordination_seconds": 0,
+  "coordination": [],
+  "coordination_commits": 0,
+  "pending_repairs": [],
+  "budget": {
+    "max_tool_calls": 12,
+    "used": 0,
+    "remaining": 12
+  },
+  "cost": {
+    "tool_calls": 0,
+    "first_pass_tool_calls": 0,
+    "coordination_tool_calls": 0,
+    "identifier_calls": 3,
+    "assessor_calls": 0,
+    "router_calls": 0,
+    "router_schedule_calls": 0,
+    "router_reschedule_calls": 0,
+    "segmentation_identifier_calls": 1,
+    "coordination_identifier_calls": 0,
+    "coordination_assessor_calls": 0,
+    "coordination_router_reschedule_calls": 0
+  },
+  "output_metrics": {
+    "metrics": {
+      "psnr": 16.314208497187753
+    },
+    "mse": 1519.3558807373047,
+    "psnr_infinite": false,
+    "reference": "present",
+    "aggregation": "pooled_pixel_mse_per_clip"
+  },
+  "metrics_seconds": 0.11266397300641984
+}

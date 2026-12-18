@@ -1,0 +1,140 @@
+{
+  "id": "039_rain-blur-noise_medium_004",
+  "variant": "linear",
+  "input": "/data1/rrj/code/agentic_video/data/benchmark/gt-composite-reds236-test-v2/cases/039_rain+blur+noise_medium_004/input",
+  "gt": "/data1/rrj/code/agentic_video/data/benchmark/gt-composite-reds236-test-v2/cases/039_rain+blur+noise_medium_004/gt",
+  "has_reference": true,
+  "order_policy": null,
+  "status": "complete",
+  "config_sha256": "0a3b7c74733ba88aba6b675f3532a84bdd3ec0cd7291f0a947729b30ea52cc8d",
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/local_restoration_proxy_worker.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy/J/linear/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/data/benchmark/gt-composite-reds236-test-v2/cases/039_rain+blur+noise_medium_004/input",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy/J/linear/039_rain-blur-noise_medium_004"
+  ],
+  "returncode": 0,
+  "pipeline_seconds": 0.6151495049707592,
+  "summary": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy/J/linear/039_rain-blur-noise_medium_004/input/summary.json",
+  "timing": {
+    "total_seconds": 0.3724332199199125,
+    "stages": {
+      "shot_detection": 0.004233362036757171,
+      "segmentation": 0.021760269068181515,
+      "identifier_initial": 0.043527412111870944,
+      "coordination": 0.013412654981948435
+    },
+    "clock": "wall_perf_counter"
+  },
+  "trials": [],
+  "mode": "stub_agents",
+  "initial_plan": [],
+  "completed_tasks": [],
+  "pending_tasks": [],
+  "no_op": true,
+  "state_transitions": [],
+  "task_order": null,
+  "tool_calls": 0,
+  "shots": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 16
+    }
+  ],
+  "first_pass_tool_calls": 0,
+  "coordination_tool_calls": 0,
+  "coordination_seconds": 0.013412654981948435,
+  "coordination": [
+    {
+      "left_window": 0,
+      "right_window": 1,
+      "shot": 0,
+      "boundary": 8,
+      "status": "no_risk",
+      "input_score": 0.0016941638423451327,
+      "output_score": 0.0016941638423451327,
+      "increase": 0.0,
+      "threshold": 0.02,
+      "introduced": false,
+      "method": "motion_compensated",
+      "alignment_fraction": 0.953125,
+      "alignment_status": "passed",
+      "input_components": {
+        "luminance": 0.004537302127573639,
+        "chroma": 0.00014252285473048687,
+        "texture": 0.001068884041160345,
+        "motion": 0.0010279463459160598
+      },
+      "output_components": {
+        "luminance": 0.004537302127573639,
+        "chroma": 0.00014252285473048687,
+        "texture": 0.001068884041160345,
+        "motion": 0.0010279463459160598
+      },
+      "attempts": [],
+      "final_output_score": 0.0016941638423451327,
+      "final_introduced": false,
+      "final_evidence": {
+        "status": "checked",
+        "input_score": 0.0016941638423451327,
+        "output_score": 0.0016941638423451327,
+        "increase": 0.0,
+        "threshold": 0.02,
+        "introduced": false,
+        "method": "motion_compensated",
+        "alignment_fraction": 0.953125,
+        "alignment_status": "passed",
+        "input_components": {
+          "luminance": 0.004537302127573639,
+          "chroma": 0.00014252285473048687,
+          "texture": 0.001068884041160345,
+          "motion": 0.0010279463459160598
+        },
+        "output_components": {
+          "luminance": 0.004537302127573639,
+          "chroma": 0.00014252285473048687,
+          "texture": 0.001068884041160345,
+          "motion": 0.0010279463459160598
+        }
+      }
+    }
+  ],
+  "coordination_commits": 0,
+  "pending_repairs": [],
+  "budget": {
+    "max_tool_calls": 12,
+    "used": 0,
+    "remaining": 12
+  },
+  "cost": {
+    "tool_calls": 0,
+    "first_pass_tool_calls": 0,
+    "coordination_tool_calls": 0,
+    "identifier_calls": 3,
+    "assessor_calls": 0,
+    "router_calls": 0,
+    "router_schedule_calls": 0,
+    "router_reschedule_calls": 0,
+    "segmentation_identifier_calls": 1,
+    "coordination_identifier_calls": 0,
+    "coordination_assessor_calls": 0,
+    "coordination_router_reschedule_calls": 0
+  },
+  "output_metrics": {
+    "metrics": {
+      "psnr": 20.712361817119312
+    },
+    "mse": 551.87939453125,
+    "psnr_infinite": false,
+    "reference": "present",
+    "aggregation": "pooled_pixel_mse_per_clip"
+  },
+  "metrics_seconds": 0.10841831599827856
+}

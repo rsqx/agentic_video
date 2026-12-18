@@ -1,0 +1,9 @@
+# Model overrides for the independent REDS v2 tool check.
+rvrt_sr_bi_reds:
+  pad_odd_frames: true
+drbnet:
+  python: /data1/rrj/conda_envs/agentic_video/bin/python
+  normalize_minus_one_to_one: true
+avernet:
+  python: /data1/rrj/conda_envs/video-demo/bin/python
+  worker_pythonpath: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages

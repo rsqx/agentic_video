@@ -1,0 +1,247 @@
+{
+  "id": "s00024-c000-lowres-high",
+  "source_id": "028",
+  "operations": [
+    "low resolution"
+  ],
+  "severity": "high",
+  "input_mse": [
+    620.562665020978,
+    611.1742576316551,
+    628.4680107964409,
+    619.4849175347222,
+    619.2516795970776,
+    611.3974496346933,
+    584.9056012188947,
+    607.1040649414062,
+    632.8239203559028,
+    654.5823092990452,
+    665.6535576714409,
+    672.9348415798611,
+    670.636151349103,
+    663.3812527126736,
+    666.5032371238426,
+    651.5059339735243,
+    653.8202966760706,
+    628.6694652416088,
+    637.474286114728,
+    638.6082695855034,
+    659.7376234266493,
+    644.7892388237847,
+    668.4589640299479,
+    656.4619479709202,
+    668.696130823206,
+    656.2334300853588,
+    663.2240668402778,
+    684.5550650137442,
+    664.0347312644676,
+    670.8394639756945,
+    669.0270521375868,
+    652.0503200954861,
+    659.3213161892361,
+    640.5460679796007,
+    649.0636845341435,
+    664.2109465422453,
+    669.095201280382,
+    679.4638423213253,
+    660.2668163158276,
+    671.3874737774885,
+    675.1317003038195,
+    689.8950398763021,
+    676.5038813838253,
+    671.5279744466146,
+    686.7566234447338,
+    670.6154491283276,
+    690.6969174985533,
+    690.6821967230903,
+    693.4803715458622,
+    701.92041015625,
+    701.2591394495081,
+    708.1232209382234,
+    716.935368290654,
+    721.3070678710938,
+    713.2176920572916,
+    709.6815886320891,
+    656.0270227502893,
+    686.0872034143518,
+    680.8419935438368,
+    669.1203839337385,
+    656.8488362630209,
+    640.1456140588831,
+    663.9893821433739,
+    684.7735120985243
+  ],
+  "output_mse": [
+    1386.6261913158276,
+    1379.3582243742767,
+    1413.4845581054688,
+    1400.3872477213542,
+    1387.043206108941,
+    1350.6976996527778,
+    1331.9577681929977,
+    1394.305440266927,
+    1432.2547720449943,
+    1474.0022469979745,
+    1492.8028044524017,
+    1526.696526421441,
+    1502.2478411639179,
+    1507.2799524377895,
+    1549.7366061740452,
+    1496.3980554651332,
+    1452.3669659649884,
+    1482.723962854456,
+    1443.5313720703125,
+    1495.8153008355034,
+    1519.2962307400173,
+    1496.0690307617188,
+    1522.6739524558739,
+    1510.6299008969906,
+    1514.534502947772,
+    1531.1897153501156,
+    1524.8440823025173,
+    1509.2404016565395,
+    1440.3568318684895,
+    1466.8147854275173,
+    1471.9870198567708,
+    1442.8188182689526,
+    1493.1856689453125,
+    1487.5131338614005,
+    1432.4294320565682,
+    1452.5938788519966,
+    1470.2545166015625,
+    1501.0091349283855,
+    1467.9873453776042,
+    1493.9739854600693,
+    1464.2696555808739,
+    1527.9938286675347,
+    1504.6802526403355,
+    1518.4340775101273,
+    1555.3774120189526,
+    1553.130746346933,
+    1581.6800717954281,
+    1561.0603321216724,
+    1550.5161562319156,
+    1576.207144278067,
+    1556.5104844835068,
+    1577.4117567274307,
+    1590.35464364511,
+    1562.6874254014756,
+    1511.4285753038193,
+    1514.8330236364293,
+    1410.3765484845196,
+    1433.2739099573207,
+    1443.063503689236,
+    1426.8597683376736,
+    1430.357019495081,
+    1369.2634435583043,
+    1447.0742684823495,
+    1500.3604736328125
+  ],
+  "status": "complete",
+  "evaluations": [
+    [
+      [
+        "noise",
+        "none"
+      ],
+      [
+        "compression",
+        "none"
+      ],
+      [
+        "blur",
+        "none"
+      ],
+      [
+        "dark",
+        "none"
+      ],
+      [
+        "low resolution",
+        "high"
+      ],
+      [
+        "low frame rate",
+        "none"
+      ],
+      [
+        "rain",
+        "none"
+      ],
+      [
+        "haze",
+        "none"
+      ]
+    ]
+  ],
+  "initial_plan": [
+    "super-resolution"
+  ],
+  "completed_tasks": [
+    "super-resolution"
+  ],
+  "infeasible_tasks": [],
+  "trials": [
+    {
+      "round": 1,
+      "task": "super-resolution",
+      "tool": "vrt_sr",
+      "availability": {
+        "tool": "vrt_sr",
+        "status": "ready_unverified",
+        "reason": "Assets found; use --probe to verify model loading"
+      },
+      "seconds": {
+        "tool": 6.998076290008612
+      },
+      "worker_cleanup": {
+        "tool": "vrt_sr",
+        "pgid": 3623877,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "vrt_sr inference failed:  File \"/data1/rrj/code/prebuilt_models/VRT-main/models/network_vrt.py\", line 810, in forward_part1\n    attn_windows = self.attn(x_windows, mask=attn_mask)  # B*nW, Wd*Wh*Ww, C\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/prebuilt_models/VRT-main/models/network_vrt.py\", line 643, in forward\n    qkv = self.qkv_mut(x + self.position_bias.repeat(1, 2, 1)).reshape(B_, N, 3, self.num_heads,\n                       ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nRuntimeError: The size of tensor a (96) must match the size of tensor b (128) at non-singleton dimension 1\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 302, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 226, in main\n    _run_restoration_cli(cmd, repo, cfg, output, env, fps)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 98, in _run_restoration_cli\n    subprocess.run(cmd, cwd=work, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/VRT-main/main_test_vrt.py', '--task', '003_VRT_videosr_bi_Vimeo_7frames', '--folder_lq', '/tmp/baseline-local-s50p7xd0/input', '--save_result', '--num_workers', '0', '--tile', '40', '64', '64', '--tile_overlap', '2', '8', '8']' returned non-zero exit status 1.\n"
+    },
+    {
+      "round": 1,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bi_reds",
+      "availability": {
+        "tool": "rvrt_sr_bi_reds",
+        "status": "ready_unverified",
+        "reason": "Assets found; use --probe to verify model loading"
+      },
+      "seconds": {
+        "tool": 9.243455818010261,
+        "assessor": 5.842201062478125e-05
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_sr_bi_reds",
+        "pgid": 3624323,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      }
+    }
+  ],
+  "alignment": {
+    "spatial": "bicubic_to_gt",
+    "temporal": "native"
+  }
+}

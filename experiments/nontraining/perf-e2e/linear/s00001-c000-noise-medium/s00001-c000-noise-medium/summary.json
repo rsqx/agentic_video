@@ -1,0 +1,66 @@
+{
+  "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-noise-medium",
+  "output": "/data1/rrj/code/agentic_video/experiments/nontraining/perf-e2e/linear/s00001-c000-noise-medium/s00001-c000-noise-medium/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/nontraining/perf-e2e/linear/s00001-c000-noise-medium/s00001-c000-noise-medium/result_frames",
+  "execution_mode": "linear",
+  "quality_validated": false,
+  "mode": "model_agents",
+  "status": "complete",
+  "initial_plan": [],
+  "completed_tasks": [],
+  "pending_tasks": [],
+  "trials": [],
+  "evaluations": [
+    [
+      [
+        "noise",
+        "very low"
+      ],
+      [
+        "compression",
+        "very low"
+      ],
+      [
+        "blur",
+        "very low"
+      ],
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "low resolution",
+        "very low"
+      ],
+      [
+        "low frame rate",
+        "low"
+      ],
+      [
+        "rain",
+        "very low"
+      ],
+      [
+        "haze",
+        "very low"
+      ]
+    ]
+  ],
+  "frame_count": 9,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 9,
+  "endpoint_span_seconds": 0.3333333333333333,
+  "identifier_schema": "video8",
+  "state_transitions": [],
+  "timing": {
+    "total_seconds": 41.07839606888592,
+    "stages": {
+      "read_media": 0.1866339989937842,
+      "identifier_initial": 39.28542356006801,
+      "router": 8.896924555301666e-06
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

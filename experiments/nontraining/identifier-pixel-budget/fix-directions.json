@@ -1,0 +1,210 @@
+[
+  {
+    "case_id": "aerobatics_noise_medium_000",
+    "declared": "medium",
+    "operations": [
+      "noise"
+    ],
+    "shipped_hw": [
+      480,
+      854
+    ],
+    "train_order_hw": [
+      280,
+      512
+    ],
+    "verdicts": {
+      "shipped@100352": {
+        "noise": "low"
+      },
+      "shipped@serving": {
+        "noise": "medium"
+      },
+      "train_order@100352": {
+        "noise": "medium"
+      }
+    }
+  },
+  {
+    "case_id": "chamaleon_blur_medium_000",
+    "declared": "medium",
+    "operations": [
+      "blur"
+    ],
+    "shipped_hw": [
+      480,
+      854
+    ],
+    "train_order_hw": [
+      280,
+      512
+    ],
+    "verdicts": {
+      "shipped@100352": {
+        "blur": "low"
+      },
+      "shipped@serving": {
+        "blur": "medium"
+      },
+      "train_order@100352": {
+        "blur": "medium"
+      }
+    }
+  },
+  {
+    "case_id": "golf_compression_medium_000",
+    "declared": "medium",
+    "operations": [
+      "compression"
+    ],
+    "shipped_hw": [
+      480,
+      854
+    ],
+    "train_order_hw": [
+      280,
+      512
+    ],
+    "verdicts": {
+      "shipped@100352": {
+        "compression": "medium"
+      },
+      "shipped@serving": {
+        "compression": "medium"
+      },
+      "train_order@100352": {
+        "compression": "high"
+      }
+    }
+  },
+  {
+    "case_id": "gym_dark_medium_000",
+    "declared": "medium",
+    "operations": [
+      "dark"
+    ],
+    "shipped_hw": [
+      480,
+      854
+    ],
+    "train_order_hw": [
+      280,
+      512
+    ],
+    "verdicts": {
+      "shipped@100352": {
+        "dark": "medium"
+      },
+      "shipped@serving": {
+        "dark": "medium"
+      },
+      "train_order@100352": {
+        "dark": "medium"
+      }
+    }
+  },
+  {
+    "case_id": "lock_noise_medium_000",
+    "declared": "medium",
+    "operations": [
+      "noise"
+    ],
+    "shipped_hw": [
+      480,
+      854
+    ],
+    "train_order_hw": [
+      280,
+      512
+    ],
+    "verdicts": {
+      "shipped@100352": {
+        "noise": "low"
+      },
+      "shipped@serving": {
+        "noise": "medium"
+      },
+      "train_order@100352": {
+        "noise": "high"
+      }
+    }
+  },
+  {
+    "case_id": "salsa_haze_medium_000",
+    "declared": "medium",
+    "operations": [
+      "haze"
+    ],
+    "shipped_hw": [
+      480,
+      854
+    ],
+    "train_order_hw": [
+      280,
+      512
+    ],
+    "verdicts": {
+      "shipped@100352": {
+        "haze": "very low"
+      },
+      "shipped@serving": {
+        "haze": "low"
+      },
+      "train_order@100352": {
+        "haze": "low"
+      }
+    }
+  },
+  {
+    "case_id": "orchid_compression_medium_000",
+    "declared": "medium",
+    "operations": [
+      "compression"
+    ],
+    "shipped_hw": [
+      480,
+      854
+    ],
+    "train_order_hw": [
+      280,
+      512
+    ],
+    "verdicts": {
+      "shipped@100352": {
+        "compression": "low"
+      },
+      "shipped@serving": {
+        "compression": "low"
+      },
+      "train_order@100352": {
+        "compression": "medium"
+      }
+    }
+  },
+  {
+    "case_id": "tandem_compression_medium_000",
+    "declared": "medium",
+    "operations": [
+      "compression"
+    ],
+    "shipped_hw": [
+      480,
+      854
+    ],
+    "train_order_hw": [
+      280,
+      512
+    ],
+    "verdicts": {
+      "shipped@100352": {
+        "compression": "low"
+      },
+      "shipped@serving": {
+        "compression": "medium"
+      },
+      "train_order@100352": {
+        "compression": "high"
+      }
+    }
+  }
+]

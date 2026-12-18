@@ -1,0 +1,181 @@
+{
+  "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00077-c000-lowlight-medium",
+  "output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun/reflection/s00077-c000-lowlight-medium/s00077-c000-lowlight-medium/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun/reflection/s00077-c000-lowlight-medium/s00077-c000-lowlight-medium/result_frames",
+  "execution_mode": "reflection",
+  "quality_validated": false,
+  "mode": "model_agents",
+  "status": "incomplete",
+  "initial_plan": [
+    "brightening"
+  ],
+  "completed_tasks": [],
+  "pending_tasks": [
+    "brightening"
+  ],
+  "trials": [
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "mirnet",
+      "seconds": {
+        "tool": 15.619377258699387,
+        "assessor": 6.9723156448453665
+      },
+      "worker_cleanup": {
+        "tool": "mirnet",
+        "pgid": 1658361,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "error",
+      "error_type": "OutOfMemoryError",
+      "error": "CUDA out of memory. Tried to allocate 80.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 39.88 MiB is free. Process 1652815 has 15.86 GiB memory in use. Including non-PyTorch memory, this process has 31.44 GiB memory in use. Of the allocated memory 30.88 GiB is allocated by PyTorch, and 105.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "fastllve",
+      "seconds": {
+        "tool": 8.557818494271487
+      },
+      "worker_cleanup": {
+        "tool": "fastllve",
+        "pgid": 1659591,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "fastllve inference failed: rker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\n    run_video_worker(args.name, cfg, args.input, args.output)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 469, in run_video_worker\n    outputs = restore_video(name, cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 152, in restore_video\n    return restore_fastllve(cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 307, in restore_fastllve\n    model = load_model(\"fastllve\", settings)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 344, in load_model\n    return model.to(cfg.get(\"device\", \"cuda\")).eval()\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1160, in to\n    return self._apply(convert)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 810, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 810, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 810, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 833, in _apply\n    param_applied = fn(param)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1158, in convert\n    return t.to(device, dtype if t.is_floating_point() or t.is_complex() else None, non_blocking)\nRuntimeError: CUDA error: out of memory\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1.\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n\n"
+    },
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "rqllie_lolv1",
+      "seconds": {
+        "tool": 3.3598721120506525
+      },
+      "worker_cleanup": {
+        "tool": "rqllie_lolv1",
+        "pgid": 1659866,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "rqllie_lolv1 inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 265, in main\n    model = load_model(args.name, cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 344, in load_model\n    return model.to(cfg.get(\"device\", \"cuda\")).eval()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1383, in to\n    return self._apply(convert)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 933, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 964, in _apply\n    param_applied = fn(param)\n                    ^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1369, in convert\n    return t.to(\n           ^^^^^\ntorch.AcceleratorError: CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nFor more detailed error information, run with CUDA_LOG_FILE=stderr\n\n"
+    },
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "rqllie_lolv2_real",
+      "seconds": {
+        "tool": 3.5950949513353407
+      },
+      "worker_cleanup": {
+        "tool": "rqllie_lolv2_real",
+        "pgid": 1659972,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "rqllie_lolv2_real inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 265, in main\n    model = load_model(args.name, cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 344, in load_model\n    return model.to(cfg.get(\"device\", \"cuda\")).eval()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1383, in to\n    return self._apply(convert)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 933, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 964, in _apply\n    param_applied = fn(param)\n                    ^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1369, in convert\n    return t.to(\n           ^^^^^\ntorch.AcceleratorError: CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nFor more detailed error information, run with CUDA_LOG_FILE=stderr\n\n"
+    },
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "rqllie_lolv2_syn",
+      "seconds": {
+        "tool": 3.3345185718499124
+      },
+      "worker_cleanup": {
+        "tool": "rqllie_lolv2_syn",
+        "pgid": 1660352,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "rqllie_lolv2_syn inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 265, in main\n    model = load_model(args.name, cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 344, in load_model\n    return model.to(cfg.get(\"device\", \"cuda\")).eval()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1383, in to\n    return self._apply(convert)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 933, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 964, in _apply\n    param_applied = fn(param)\n                    ^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1369, in convert\n    return t.to(\n           ^^^^^\ntorch.AcceleratorError: CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nFor more detailed error information, run with CUDA_LOG_FILE=stderr\n\n"
+    }
+  ],
+  "evaluations": [
+    [
+      [
+        "noise",
+        "very low"
+      ],
+      [
+        "compression",
+        "very low"
+      ],
+      [
+        "blur",
+        "very low"
+      ],
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "low resolution",
+        "very low"
+      ],
+      [
+        "low frame rate",
+        "very low"
+      ],
+      [
+        "rain",
+        "very low"
+      ],
+      [
+        "haze",
+        "very low"
+      ]
+    ]
+  ],
+  "frame_count": 64,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 64,
+  "endpoint_span_seconds": 2.625,
+  "identifier_schema": "video8",
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "brightening",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    }
+  ],
+  "timing": {
+    "total_seconds": 61.04210084909573,
+    "stages": {
+      "read_media": 0.2170860986225307,
+      "identifier_initial": 18.326128489803523,
+      "router": 4.489533603191376e-05,
+      "tool": 34.46668138820678,
+      "assessor": 6.9723156448453665
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

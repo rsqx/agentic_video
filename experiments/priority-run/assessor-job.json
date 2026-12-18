@@ -1,0 +1,14 @@
+{
+  "pid": 3280847,
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "scripts/train_assessor.py",
+    "--config",
+    "configs/train_assessor.yaml"
+  ],
+  "cuda_visible_devices": "6",
+  "log": "/data1/rrj/code/agentic_video/experiments/priority-run/assessor-train.log",
+  "output": "experiments/assessor-internlm-run1"
+}

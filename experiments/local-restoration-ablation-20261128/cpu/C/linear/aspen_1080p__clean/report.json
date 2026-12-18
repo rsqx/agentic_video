@@ -1,0 +1,94 @@
+{
+  "id": "aspen_1080p__clean",
+  "variant": "linear",
+  "input": "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/dataset/inputs/aspen_1080p__clean",
+  "gt": "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/dataset/gt/aspen_1080p",
+  "has_reference": true,
+  "order_policy": null,
+  "status": "complete",
+  "config_sha256": "ca35ced779ded315f46d98083383424a5df07d4d16e7aad5a111d371a3fa7f86",
+  "shot_boundaries": [],
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/local_restoration_proxy_worker.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/cpu/C/linear/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/dataset/inputs/aspen_1080p__clean",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/cpu/C/linear/aspen_1080p__clean"
+  ],
+  "returncode": 0,
+  "pipeline_seconds": 0.3150636209757067,
+  "summary": "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/cpu/C/linear/aspen_1080p__clean/aspen_1080p__clean/summary.json",
+  "timing": {
+    "total_seconds": 0.11866642796667293,
+    "stages": {
+      "identifier_initial": 0.01007074402878061,
+      "router": 2.1889980416744947e-05
+    },
+    "clock": "wall_perf_counter"
+  },
+  "trials": [],
+  "mode": "stub_agents",
+  "initial_plan": [],
+  "completed_tasks": [],
+  "pending_tasks": [],
+  "no_op": true,
+  "state_transitions": [],
+  "task_order": null,
+  "tool_calls": 0,
+  "shots": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 24
+    }
+  ],
+  "first_pass_tool_calls": 0,
+  "coordination_tool_calls": 0,
+  "coordination_seconds": 0,
+  "coordination": [],
+  "coordination_commits": 0,
+  "pending_repairs": [],
+  "budget": {
+    "max_tool_calls": 12,
+    "used": 0,
+    "remaining": 12
+  },
+  "cost": {
+    "tool_calls": 0,
+    "identifier_calls": 3,
+    "assessor_calls": 0,
+    "router_calls": 3
+  },
+  "output_metrics": {
+    "metrics": {
+      "psnr": null
+    },
+    "mse": 0.0,
+    "psnr_infinite": true,
+    "reference": "present",
+    "aggregation": "pooled_pixel_mse_per_clip"
+  },
+  "metrics_seconds": 0.027607277035713196,
+  "input_metrics": {
+    "metrics": {
+      "psnr": null
+    },
+    "mse": 0.0,
+    "psnr_infinite": true,
+    "reference": "present",
+    "aggregation": "pooled_pixel_mse_per_clip"
+  },
+  "metric_delta": {
+    "psnr": null,
+    "ssim": null,
+    "lpips": null,
+    "maniqa": null,
+    "clipiqa": null,
+    "musiq": null
+  }
+}

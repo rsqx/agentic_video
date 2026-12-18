@@ -1,0 +1,77 @@
+{
+  "id": "170-test-01-temporal",
+  "source_id": "170",
+  "scenario": "two_boundaries",
+  "operations": [
+    "low frame rate",
+    "compression"
+  ],
+  "same_geometry": false,
+  "retained_indices": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96
+  ],
+  "truth": [
+    {
+      "frame": 7,
+      "source_frame": 25,
+      "timestamp_seconds": 1.0416666666666667,
+      "first_affected_source_frame": 28,
+      "first_affected_timestamp_seconds": 1.1666666666666667,
+      "added": [
+        "compression"
+      ],
+      "removed": [],
+      "before": {
+        "low frame rate": "medium"
+      },
+      "after": {
+        "low frame rate": "medium",
+        "compression": "medium"
+      }
+    },
+    {
+      "frame": 17,
+      "source_frame": 68,
+      "timestamp_seconds": 2.8333333333333335,
+      "first_affected_source_frame": 68,
+      "first_affected_timestamp_seconds": 2.8333333333333335,
+      "added": [],
+      "removed": [
+        "compression"
+      ],
+      "before": {
+        "low frame rate": "medium",
+        "compression": "medium"
+      },
+      "after": {
+        "low frame rate": "medium"
+      }
+    }
+  ],
+  "detected": [],
+  "segmentation_identifier_calls": 4
+}

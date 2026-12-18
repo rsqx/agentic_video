@@ -1,0 +1,115 @@
+{
+  "id": "107_128__hard_cut_dark",
+  "variant": "linear",
+  "input": "/data1/rrj/code/agentic_video/data/benchmark/local-restoration-reds-temporal-v1/inputs/107_128__hard_cut_dark",
+  "gt": "/data1/rrj/code/agentic_video/data/benchmark/local-restoration-reds-temporal-v1/gt/107_128__hard_cut_dark",
+  "has_reference": true,
+  "order_policy": null,
+  "status": "complete",
+  "config_sha256": "7a30bec7954a7e631bfd84eac78327808260a17bcfd122ca3470e2a93d94ed76",
+  "shot_boundaries": [
+    21
+  ],
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/local_restoration_proxy_worker.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds-temporal-v1-20261204/ablation/A/linear/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/data/benchmark/local-restoration-reds-temporal-v1/inputs/107_128__hard_cut_dark",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds-temporal-v1-20261204/ablation/A/linear/107_128__hard_cut_dark"
+  ],
+  "returncode": 0,
+  "pipeline_seconds": 2.6945266040274873,
+  "summary": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds-temporal-v1-20261204/ablation/A/linear/107_128__hard_cut_dark/107_128__hard_cut_dark/summary.json",
+  "timing": {
+    "total_seconds": 2.388784605078399,
+    "stages": {
+      "read_media": 1.5683225910179317,
+      "identifier_initial": 0.11597975308541209,
+      "router": 1.7623999156057835e-05,
+      "tool": 0.15054146200418472,
+      "assessor": 0.07742971391417086
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  },
+  "trials": [
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "proxy_clip_gain",
+      "seconds": {
+        "tool": 0.15054146200418472,
+        "assessor": 0.07742971391417086
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "very low",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "raw_score": 93.70863744947646,
+        "quality_0_100": 93.70863744947646,
+        "severity": "very low"
+      }
+    }
+  ],
+  "mode": "stub_agents",
+  "initial_plan": [
+    "brightening"
+  ],
+  "completed_tasks": [
+    "brightening"
+  ],
+  "pending_tasks": [],
+  "no_op": false,
+  "state_transitions": [],
+  "task_order": {
+    "policy": "router",
+    "seed": null,
+    "changes_order_only": true,
+    "agenda": [
+      "brightening"
+    ],
+    "planned_order": [
+      "brightening"
+    ],
+    "policy_record": {
+      "policy": "router",
+      "changes_order_only": true,
+      "affects": [
+        "task_order"
+      ],
+      "fixed": [
+        "diagnosis",
+        "task_set",
+        "candidate_tools",
+        "budget",
+        "reflection",
+        "rollback",
+        "reschedule"
+      ],
+      "effective_order": [
+        "brightening"
+      ]
+    },
+    "executed_order": [
+      "brightening"
+    ]
+  },
+  "output_metrics": {
+    "metrics": {
+      "psnr": 29.256617986430392
+    },
+    "mse": 77.16468048095703,
+    "psnr_infinite": false,
+    "reference": "present",
+    "aggregation": "pooled_pixel_mse_per_clip"
+  },
+  "metrics_seconds": 1.0496407649479806
+}

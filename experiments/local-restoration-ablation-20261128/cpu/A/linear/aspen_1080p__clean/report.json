@@ -1,0 +1,95 @@
+{
+  "id": "aspen_1080p__clean",
+  "variant": "linear",
+  "input": "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/dataset/inputs/aspen_1080p__clean",
+  "gt": "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/dataset/gt/aspen_1080p",
+  "has_reference": true,
+  "order_policy": null,
+  "status": "complete",
+  "config_sha256": "7a30bec7954a7e631bfd84eac78327808260a17bcfd122ca3470e2a93d94ed76",
+  "shot_boundaries": [],
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/local_restoration_proxy_worker.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/cpu/A/linear/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/dataset/inputs/aspen_1080p__clean",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/cpu/A/linear/aspen_1080p__clean"
+  ],
+  "returncode": 0,
+  "pipeline_seconds": 0.3654631929821335,
+  "summary": "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/cpu/A/linear/aspen_1080p__clean/aspen_1080p__clean/summary.json",
+  "timing": {
+    "total_seconds": 0.12011573201743886,
+    "stages": {
+      "read_media": 0.010158249991945922,
+      "identifier_initial": 0.0092936449800618,
+      "router": 8.024973794817924e-06
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  },
+  "trials": [],
+  "mode": "stub_agents",
+  "initial_plan": [],
+  "completed_tasks": [],
+  "pending_tasks": [],
+  "no_op": true,
+  "state_transitions": [],
+  "task_order": {
+    "policy": "router",
+    "seed": null,
+    "changes_order_only": true,
+    "agenda": [],
+    "planned_order": [],
+    "policy_record": {
+      "policy": "router",
+      "changes_order_only": true,
+      "affects": [
+        "task_order"
+      ],
+      "fixed": [
+        "diagnosis",
+        "task_set",
+        "candidate_tools",
+        "budget",
+        "reflection",
+        "rollback",
+        "reschedule"
+      ],
+      "effective_order": []
+    },
+    "executed_order": []
+  },
+  "output_metrics": {
+    "metrics": {
+      "psnr": null
+    },
+    "mse": 0.0,
+    "psnr_infinite": true,
+    "reference": "present",
+    "aggregation": "pooled_pixel_mse_per_clip"
+  },
+  "metrics_seconds": 0.03122592600993812,
+  "input_metrics": {
+    "metrics": {
+      "psnr": null
+    },
+    "mse": 0.0,
+    "psnr_infinite": true,
+    "reference": "present",
+    "aggregation": "pooled_pixel_mse_per_clip"
+  },
+  "metric_delta": {
+    "psnr": null,
+    "ssim": null,
+    "lpips": null,
+    "maniqa": null,
+    "clipiqa": null,
+    "musiq": null
+  }
+}

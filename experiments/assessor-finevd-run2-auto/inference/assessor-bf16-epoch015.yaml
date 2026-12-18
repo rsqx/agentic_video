@@ -1,0 +1,29 @@
+# 历史配置：指向 epoch-015，该目录已于 2026-10-31 清理删除，本文件**不可直接运行**。
+# 保留原因：与同目录 crossset-e015.log 一起证明 13.44 MAE / SRCC 0.6497 这组跨集基线的来源。
+# 如需重跑该基线，请用 run2 的 best epoch：experiments/nontraining/inference/assessor-run2-e030-bf16.yaml
+assessor:
+  type: internlm_local
+  model_path: /data0/rrj/models/InternLM3-8B-Instruct
+  language_backend: internlm3_llama
+  spatial_encoder: clip
+  spatial_model_path: /data0/rrj/models/assessor/clip-vit-base-patch32-vision
+  motion_model_path: /data0/rrj/models/assessor/slowfast-r50-features.ts
+  regression_checkpoint: /data1/rrj/code/agentic_video/experiments/assessor-finevd-run2-auto/epoch-015/assessor_regression.pt
+  lora_path: /data1/rrj/code/agentic_video/experiments/assessor-finevd-run2-auto/epoch-015/language_adapter
+  spatial_lora_path: /data1/rrj/code/agentic_video/experiments/assessor-finevd-run2-auto/epoch-015/spatial_adapter
+  device: cuda
+  dtype: bfloat16
+  trust_remote_code: true
+  motion_dim: 2304
+  sample_frames: 8
+  motion_frames: 32
+  slowfast_alpha: 4
+  motion_size: 224
+  motion_mean:
+  - 0.45
+  - 0.45
+  - 0.45
+  motion_std:
+  - 0.225
+  - 0.225
+  - 0.225

@@ -1,0 +1,42 @@
+# Registry of available LLM backends.
+# All are OpenAI-compatible. Add a new entry here (no code change needed).
+#
+# Fields:
+#   model:        API model name (passed to chat/completions)
+#   base_url:     OpenAI-compatible base URL (no trailing path)
+#   api_key_env:  name of the env var that holds the API key
+#   timeout:      optional request timeout in seconds (default 120)
+#   max_tokens:   optional default max_tokens for chat requests (default 4000)
+
+backends:
+  deepseek:
+    model: deepseek-chat
+    base_url: https://api.deepseek.com/v1
+    api_key_env: DEEPSEEK_API_KEY
+
+  glm:
+    model: glm-4-plus
+    base_url: https://open.bigmodel.cn/api/paas/v4
+    api_key_env: ZHIPU_API_KEY
+
+  zhipu:
+    model: glm-4-plus
+    base_url: https://open.bigmodel.cn/api/paas/v4
+    api_key_env: ZHIPU_API_KEY
+
+  minimax:
+    model: MiniMax-M3
+    base_url: https://api.minimaxi.com/v1
+    api_key_env: MINIMAX_API_KEY
+
+  myds:
+    model: deepseek-v4.1-flash
+    base_url: https://api.daapsaak.top/v1
+    api_key_env: MY_DEEPSEEK_KEY
+
+  gpt_relay:
+    model: gpt-6-sol
+    base_url: https://ai98pro.xyz/v1
+    api_key_env: OPENAI_API_KEY
+
+ 

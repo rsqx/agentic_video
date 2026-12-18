@@ -1,0 +1,198 @@
+{
+  "id": "095_exposure_ramp",
+  "variant": "linear",
+  "input": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/repair_controls/095_exposure_ramp",
+  "gt": "/data1/rrj/code/agentic_video/data/benchmark/gt-composite-reds236-test-v2/cases/095_noise+rain+haze_medium_004/gt",
+  "has_reference": true,
+  "order_policy": null,
+  "status": "complete",
+  "config_sha256": "35e5406120f2340824b9eb661997a42d0e203b7d651413cc5f07b7772f724274",
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/local_restoration_proxy_worker.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy_repair/D/linear/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/repair_controls/095_exposure_ramp",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy_repair/D/linear/095_exposure_ramp"
+  ],
+  "returncode": 0,
+  "pipeline_seconds": 0.8154673089738935,
+  "summary": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy_repair/D/linear/095_exposure_ramp/095_exposure_ramp/summary.json",
+  "timing": {
+    "total_seconds": 0.5630166359478608,
+    "stages": {
+      "identifier_initial": 0.03321076603606343,
+      "router": 1.9554980099201202e-05,
+      "tool": 0.034397301031276584,
+      "assessor": 0.012638089014217257,
+      "coordination": 0.12551985506433994
+    },
+    "clock": "wall_perf_counter"
+  },
+  "trials": [
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "proxy_clip_gain",
+      "seconds": {
+        "tool": 0.034397301031276584,
+        "assessor": 0.012638089014217257
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "very low",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "raw_score": 98.4683197869195,
+        "quality_0_100": 98.4683197869195,
+        "severity": "very low"
+      },
+      "window": 0,
+      "frame_range": [
+        0,
+        10
+      ],
+      "core_range": [
+        0,
+        8
+      ]
+    },
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "proxy_clip_gain",
+      "seconds": {
+        "tool": 0.041084953933022916,
+        "assessor": 0.025302125955931842
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "very low",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "raw_score": 97.22290632459853,
+        "quality_0_100": 97.22290632459853,
+        "severity": "very low"
+      },
+      "window": 0,
+      "window_pair": [
+        0,
+        1
+      ],
+      "coordination_boundary": 8,
+      "coordination_attempt": 1,
+      "coordination_committed": false,
+      "frame_range": [
+        0,
+        16
+      ],
+      "core_range": [
+        0,
+        16
+      ]
+    }
+  ],
+  "mode": "stub_agents",
+  "initial_plan": [],
+  "completed_tasks": [
+    "brightening"
+  ],
+  "pending_tasks": [],
+  "no_op": false,
+  "state_transitions": [],
+  "task_order": null,
+  "tool_calls": 2,
+  "shots": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 16
+    }
+  ],
+  "first_pass_tool_calls": 1,
+  "coordination_tool_calls": 1,
+  "coordination_seconds": 0.12551985506433994,
+  "coordination": [
+    {
+      "left_window": 0,
+      "right_window": 1,
+      "shot": 0,
+      "boundary": 8,
+      "status": "rejected",
+      "input_score": 0.007581019774079323,
+      "output_score": 0.060457512736320496,
+      "increase": 0.05287649296224117,
+      "threshold": 0.02,
+      "introduced": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "plan": [
+            "brightening"
+          ],
+          "kind": "full",
+          "replacement_range": [
+            0,
+            16
+          ],
+          "tool_calls": 1,
+          "budget_used": 1,
+          "pipeline_status": "complete",
+          "core_quality_before": [
+            98.4683197869195,
+            89.13151931762695
+          ],
+          "core_quality_after": [
+            97.23034074571397,
+            97.21547190348308
+          ],
+          "quality_guard": "regressed",
+          "seam_score_after": 0.009552014991641045,
+          "seam_guard": "passed",
+          "status": "rejected"
+        }
+      ],
+      "final_output_score": 0.060457512736320496,
+      "final_introduced": true
+    }
+  ],
+  "coordination_commits": 0,
+  "pending_repairs": [],
+  "budget": {
+    "max_tool_calls": 12,
+    "used": 2,
+    "remaining": 10
+  },
+  "cost": {
+    "tool_calls": 2,
+    "first_pass_tool_calls": 1,
+    "coordination_tool_calls": 1,
+    "identifier_calls": 2,
+    "assessor_calls": 6,
+    "router_calls": 2,
+    "router_schedule_calls": 2,
+    "router_reschedule_calls": 0,
+    "segmentation_identifier_calls": 0,
+    "coordination_identifier_calls": 0,
+    "coordination_assessor_calls": 5,
+    "coordination_router_reschedule_calls": 0
+  },
+  "output_metrics": {
+    "metrics": {
+      "psnr": 19.510225158417423
+    },
+    "mse": 727.876746237278,
+    "psnr_infinite": false,
+    "reference": "present",
+    "aggregation": "pooled_pixel_mse_per_clip"
+  },
+  "metrics_seconds": 0.10505430295597762
+}

@@ -1,0 +1,13 @@
+torch>=2.6,<3
+torchvision>=0.21,<1
+# pyiqa 0.1.16 requires Transformers 5; FineVQ uses its own 4.37 runtime.
+transformers>=5.0,<6
+peft>=0.21,<1
+accelerate>=1.0,<2
+huggingface-hub>=1,<2
+qwen-vl-utils>=0.0.14
+sentencepiece>=0.2
+safetensors>=0.4.3
+einops>=0.8
+timm>=1.0,<2
+lmdb>=1.4,<4

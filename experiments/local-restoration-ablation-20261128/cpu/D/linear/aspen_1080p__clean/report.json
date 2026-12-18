@@ -1,0 +1,126 @@
+{
+  "id": "aspen_1080p__clean",
+  "variant": "linear",
+  "input": "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/dataset/inputs/aspen_1080p__clean",
+  "gt": "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/dataset/gt/aspen_1080p",
+  "has_reference": true,
+  "order_policy": null,
+  "status": "complete",
+  "config_sha256": "35e5406120f2340824b9eb661997a42d0e203b7d651413cc5f07b7772f724274",
+  "shot_boundaries": [],
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/local_restoration_proxy_worker.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/cpu/D/linear/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/dataset/inputs/aspen_1080p__clean",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/cpu/D/linear/aspen_1080p__clean"
+  ],
+  "returncode": 0,
+  "pipeline_seconds": 0.36480701598338783,
+  "summary": "/data1/rrj/code/agentic_video/experiments/local-restoration-ablation-20261128/cpu/D/linear/aspen_1080p__clean/aspen_1080p__clean/summary.json",
+  "timing": {
+    "total_seconds": 0.12282716704066843,
+    "stages": {
+      "identifier_initial": 0.010007944016251713,
+      "router": 2.3052969481796026e-05,
+      "coordination": 0.0014202999882400036
+    },
+    "clock": "wall_perf_counter"
+  },
+  "trials": [],
+  "mode": "stub_agents",
+  "initial_plan": [],
+  "completed_tasks": [],
+  "pending_tasks": [],
+  "no_op": true,
+  "state_transitions": [],
+  "task_order": null,
+  "tool_calls": 0,
+  "shots": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 24
+    }
+  ],
+  "first_pass_tool_calls": 0,
+  "coordination_tool_calls": 0,
+  "coordination_seconds": 0.0014202999882400036,
+  "coordination": [
+    {
+      "left_window": 0,
+      "right_window": 1,
+      "shot": 0,
+      "boundary": 8,
+      "status": "no_risk",
+      "input_score": 0.0028152235317975283,
+      "output_score": 0.0028152235317975283,
+      "increase": 0.0,
+      "threshold": 0.02,
+      "introduced": false,
+      "attempts": [],
+      "final_output_score": 0.0028152235317975283,
+      "final_introduced": false
+    },
+    {
+      "left_window": 1,
+      "right_window": 2,
+      "shot": 0,
+      "boundary": 16,
+      "status": "no_risk",
+      "input_score": 0.002219499321654439,
+      "output_score": 0.002219499321654439,
+      "increase": 0.0,
+      "threshold": 0.02,
+      "introduced": false,
+      "attempts": [],
+      "final_output_score": 0.002219499321654439,
+      "final_introduced": false
+    }
+  ],
+  "coordination_commits": 0,
+  "pending_repairs": [],
+  "budget": {
+    "max_tool_calls": 12,
+    "used": 0,
+    "remaining": 12
+  },
+  "cost": {
+    "tool_calls": 0,
+    "identifier_calls": 3,
+    "assessor_calls": 0,
+    "router_calls": 3
+  },
+  "output_metrics": {
+    "metrics": {
+      "psnr": null
+    },
+    "mse": 0.0,
+    "psnr_infinite": true,
+    "reference": "present",
+    "aggregation": "pooled_pixel_mse_per_clip"
+  },
+  "metrics_seconds": 0.021470452018547803,
+  "input_metrics": {
+    "metrics": {
+      "psnr": null
+    },
+    "mse": 0.0,
+    "psnr_infinite": true,
+    "reference": "present",
+    "aggregation": "pooled_pixel_mse_per_clip"
+  },
+  "metric_delta": {
+    "psnr": null,
+    "ssim": null,
+    "lpips": null,
+    "maniqa": null,
+    "clipiqa": null,
+    "musiq": null
+  }
+}

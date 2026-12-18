@@ -1,0 +1,156 @@
+{
+  "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00035-c000-compression-medium",
+  "output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00035-c000-compression-medium/s00035-c000-compression-medium/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00035-c000-compression-medium/s00035-c000-compression-medium/result_frames",
+  "execution_mode": "reflection",
+  "quality_validated": false,
+  "mode": "model_agents",
+  "status": "incomplete",
+  "initial_plan": [
+    "video_decompression"
+  ],
+  "completed_tasks": [],
+  "pending_tasks": [
+    "video_decompression"
+  ],
+  "trials": [
+    {
+      "round": 1,
+      "task": "video_decompression",
+      "tool": "avernet",
+      "seconds": {
+        "tool": 9.89466565521434,
+        "assessor": 10.753530607093126,
+        "identifier_verification": 2.3594130277633667
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "video_decompression",
+        "raw_score": 42.75,
+        "quality_0_100": 42.75,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "rejected",
+      "selected": true,
+      "severity": "medium",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "very low"
+          ],
+          [
+            "compression",
+            "medium"
+          ],
+          [
+            "blur",
+            "very low"
+          ],
+          [
+            "dark",
+            "very low"
+          ],
+          [
+            "low resolution",
+            "very low"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "very low"
+          ]
+        ]
+      ]
+    }
+  ],
+  "evaluations": [
+    [
+      [
+        "noise",
+        "very low"
+      ],
+      [
+        "compression",
+        "medium"
+      ],
+      [
+        "blur",
+        "very low"
+      ],
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "low resolution",
+        "very low"
+      ],
+      [
+        "low frame rate",
+        "very low"
+      ],
+      [
+        "rain",
+        "very low"
+      ],
+      [
+        "haze",
+        "very low"
+      ]
+    ]
+  ],
+  "frame_count": 64,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 64,
+  "endpoint_span_seconds": 2.625,
+  "identifier_schema": "video8",
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "video_decompression",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    }
+  ],
+  "timing": {
+    "total_seconds": 40.24978819489479,
+    "stages": {
+      "read_media": 0.21155545208603144,
+      "identifier_initial": 16.364647343289107,
+      "router": 1.7694197595119476e-05,
+      "tool": 9.89466565521434,
+      "assessor": 10.753530607093126,
+      "identifier_verification": 2.3594130277633667
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

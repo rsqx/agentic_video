@@ -1,0 +1,82 @@
+{
+  "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-noise-medium",
+  "output": "/data1/rrj/code/agentic_video/experiments/nontraining/e2e-reflection-gpu7/reflection/s00001-c000-noise-medium/s00001-c000-noise-medium/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/nontraining/e2e-reflection-gpu7/reflection/s00001-c000-noise-medium/s00001-c000-noise-medium/result_frames",
+  "execution_mode": "reflection",
+  "quality_validated": false,
+  "mode": "model_agents",
+  "status": "incomplete",
+  "initial_plan": [
+    "video_frame_interpolation"
+  ],
+  "completed_tasks": [],
+  "pending_tasks": [
+    "video_frame_interpolation"
+  ],
+  "trials": [
+    {
+      "round": 1,
+      "task": "video_frame_interpolation",
+      "status": "no_candidates"
+    }
+  ],
+  "evaluations": [
+    [
+      [
+        "noise",
+        "low"
+      ],
+      [
+        "compression",
+        "very low"
+      ],
+      [
+        "blur",
+        "low"
+      ],
+      [
+        "dark",
+        "low"
+      ],
+      [
+        "low resolution",
+        "low"
+      ],
+      [
+        "low frame rate",
+        "high"
+      ],
+      [
+        "rain",
+        "very low"
+      ],
+      [
+        "haze",
+        "very low"
+      ]
+    ]
+  ],
+  "frame_count": 9,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 9,
+  "endpoint_span_seconds": 0.3333333333333333,
+  "identifier_schema": "video8",
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "video_frame_interpolation",
+      "action": "rollback"
+    }
+  ],
+  "timing": {
+    "total_seconds": 25.396495338063687,
+    "stages": {
+      "read_media": 0.1857537659816444,
+      "identifier_initial": 24.58127793390304,
+      "router": 3.021792508661747e-05
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

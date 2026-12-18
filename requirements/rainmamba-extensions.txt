@@ -1,0 +1,20 @@
+# Built from bundled RainMamba sources by install_rainmamba_extensions.py.
+# Install only using its local wheel directory, never from a public index.
+causal-conv1d==1.0.0+rainmamba
+mamba-ssm==1.0.1+rainmamba
+
+# FastLLVE's IALUT extension is NOT installed by the RainMamba installer and is
+# not available from any package index. Build it separately against the same
+# CUDA 12.1 toolkit used by the rainmamba profile:
+#
+#   PYTHONDONTWRITEBYTECODE=1 /data1/rrj/conda_envs/rainmamba/bin/python -B \
+#     scripts/install_fastllve_extension.py \
+#     --cuda-home /data1/rrj/conda_envs/cuda121-build \
+#     --wheel-dir /data1/rrj/conda_envs/.agentic-video-wheels/fastllve --jobs 2
+#
+# Verified wheel: ialut-1.0.0-cp310-cp310-linux_x86_64.whl (206,362 bytes)
+# SHA256 887f075387dd9ac589a49f6999d5e7a81981971b415c470deb09fb8dc6136673
+# TORCH_CUDA_ARCH_LIST=8.9 (RTX 4090); rebuild for a different GPU architecture.
+# The installer copies external/FastLLVE/models/IALUT/IALUT_transform into a
+# temporary directory, so the shared upstream checkout is never modified.
+# Lines above are documentation only; they are not pip requirements.

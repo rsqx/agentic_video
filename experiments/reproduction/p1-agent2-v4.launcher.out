@@ -1,0 +1,8 @@
+{
+  "status": "finished",
+  "gpu_uuid": "GPU-910e1310-cc8d-7eac-d983-4b67a0ad9df7",
+  "returncode": 2,
+  "output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4",
+  "launch": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4.launcher/launch.json",
+  "resource_compliant": true
+}

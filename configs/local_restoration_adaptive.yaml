@@ -1,0 +1,31 @@
+orchestrator:
+  type: local_restoration
+  window_frames: 8
+  halo_frames: 2
+  max_tool_calls: null
+  planning_scope: state_change
+  state_change:
+    use_severity_rule: true
+    severity_delta: 2
+    severity_direction: up
+  shot_detection:
+    enabled: true
+    threshold: 0.20
+    min_shot_frames: 4
+  adaptive_segmentation:
+    enabled: true
+    observation_frames: 4
+    confirmation_windows: 2
+    min_segment_frames: 4
+    severity_delta: 2
+    release_delta: 0
+    screening_threshold: 0.025
+    screening_stride: 4
+    refinement_frames: 3
+  coordination:
+    enabled: true
+    motion_compensation: true
+    min_alignment_fraction: 0.6
+    repair_band_frames: 2
+    max_repairs_per_boundary: 2
+    repair_tool_call_penalty: 0.005

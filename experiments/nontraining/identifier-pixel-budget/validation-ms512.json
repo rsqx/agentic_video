@@ -1,0 +1,1167 @@
+[
+  {
+    "budget": 100352,
+    "case_id": "aerobatics_noise_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "noise"
+    ],
+    "reported": {
+      "noise": "medium"
+    },
+    "agenda": [
+      "denoising"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "chamaleon_blur_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "blur"
+    ],
+    "reported": {
+      "blur": "medium"
+    },
+    "agenda": [
+      "motion deblurring"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "golf_compression_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "compression"
+    ],
+    "reported": {
+      "compression": "high"
+    },
+    "agenda": [
+      "video_decompression"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "gym_dark_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "dark"
+    ],
+    "reported": {
+      "dark": "medium"
+    },
+    "agenda": [
+      "brightening"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "helicopter_rain_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "rain"
+    ],
+    "reported": {
+      "rain": "medium"
+    },
+    "agenda": [
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "hoverboard_haze_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "haze"
+    ],
+    "reported": {
+      "haze": "medium"
+    },
+    "agenda": [
+      "dehazing"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "lock_noise_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "noise"
+    ],
+    "reported": {
+      "noise": "high"
+    },
+    "agenda": [
+      "denoising"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "mtb-race_blur_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "blur"
+    ],
+    "reported": {
+      "blur": "high"
+    },
+    "agenda": [
+      "motion deblurring"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "orchid_compression_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "compression"
+    ],
+    "reported": {
+      "compression": "medium"
+    },
+    "agenda": [
+      "video_decompression"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "people-sunset_dark_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "dark"
+    ],
+    "reported": {
+      "dark": "high"
+    },
+    "agenda": [
+      "brightening"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "rollercoaster_rain_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "rain"
+    ],
+    "reported": {
+      "rain": "medium"
+    },
+    "agenda": [
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "salsa_haze_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "haze"
+    ],
+    "reported": {
+      "haze": "low"
+    },
+    "agenda": [],
+    "fires": false,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "slackline_noise_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "noise"
+    ],
+    "reported": {
+      "noise": "high"
+    },
+    "agenda": [
+      "denoising"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "subway_blur_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "blur"
+    ],
+    "reported": {
+      "blur": "high"
+    },
+    "agenda": [
+      "motion deblurring"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "tandem_compression_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "compression"
+    ],
+    "reported": {
+      "compression": "high"
+    },
+    "agenda": [
+      "video_decompression"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "tractor_dark_medium_000",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "dark"
+    ],
+    "reported": {
+      "dark": "medium"
+    },
+    "agenda": [
+      "brightening"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "aerobatics_compression+noise_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "compression",
+      "noise"
+    ],
+    "reported": {
+      "compression": "very low",
+      "noise": "medium"
+    },
+    "agenda": [
+      "denoising"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "chamaleon_rain+noise_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "rain",
+      "noise"
+    ],
+    "reported": {
+      "rain": "high",
+      "noise": "very low"
+    },
+    "agenda": [
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "golf_rain+haze_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "rain",
+      "haze"
+    ],
+    "reported": {
+      "rain": "medium",
+      "haze": "medium"
+    },
+    "agenda": [
+      "deraining",
+      "dehazing"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "gym_dark+blur_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "dark",
+      "blur"
+    ],
+    "reported": {
+      "dark": "high",
+      "blur": "high"
+    },
+    "agenda": [
+      "motion deblurring",
+      "brightening"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "helicopter_haze+blur_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "haze",
+      "blur"
+    ],
+    "reported": {
+      "haze": "high",
+      "blur": "high"
+    },
+    "agenda": [
+      "motion deblurring",
+      "dehazing"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "hoverboard_rain+dark_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "rain",
+      "dark"
+    ],
+    "reported": {
+      "rain": "medium",
+      "dark": "medium"
+    },
+    "agenda": [
+      "brightening",
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "lock_noise+dark_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "noise",
+      "dark"
+    ],
+    "reported": {
+      "noise": "high",
+      "dark": "high"
+    },
+    "agenda": [
+      "denoising",
+      "brightening"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "mtb-race_haze+dark_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "haze",
+      "dark"
+    ],
+    "reported": {
+      "haze": "very low",
+      "dark": "medium"
+    },
+    "agenda": [
+      "motion deblurring",
+      "brightening"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "orchid_compression+rain_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "compression",
+      "rain"
+    ],
+    "reported": {
+      "compression": "very low",
+      "rain": "high"
+    },
+    "agenda": [
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "people-sunset_compression+dark_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "compression",
+      "dark"
+    ],
+    "reported": {
+      "compression": "very low",
+      "dark": "high"
+    },
+    "agenda": [
+      "brightening"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "rollercoaster_haze+compression_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "haze",
+      "compression"
+    ],
+    "reported": {
+      "haze": "very low",
+      "compression": "high"
+    },
+    "agenda": [
+      "video_decompression"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "salsa_compression+noise_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "compression",
+      "noise"
+    ],
+    "reported": {
+      "compression": "very low",
+      "noise": "medium"
+    },
+    "agenda": [
+      "denoising"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "slackline_rain+noise_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "rain",
+      "noise"
+    ],
+    "reported": {
+      "rain": "medium",
+      "noise": "medium"
+    },
+    "agenda": [
+      "denoising",
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "subway_rain+haze_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "rain",
+      "haze"
+    ],
+    "reported": {
+      "rain": "medium",
+      "haze": "medium"
+    },
+    "agenda": [
+      "deraining",
+      "dehazing"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "tandem_blur+dark_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "blur",
+      "dark"
+    ],
+    "reported": {
+      "blur": "medium",
+      "dark": "medium"
+    },
+    "agenda": [
+      "motion deblurring",
+      "brightening"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "tractor_blur+haze_medium_001",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "blur",
+      "haze"
+    ],
+    "reported": {
+      "blur": "high",
+      "haze": "high"
+    },
+    "agenda": [
+      "motion deblurring",
+      "dehazing"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "aerobatics_compression+blur+noise_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "compression",
+      "blur",
+      "noise"
+    ],
+    "reported": {
+      "compression": "very low",
+      "blur": "high",
+      "noise": "high"
+    },
+    "agenda": [
+      "denoising",
+      "motion deblurring"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "chamaleon_compression+haze+blur_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "compression",
+      "haze",
+      "blur"
+    ],
+    "reported": {
+      "compression": "very low",
+      "haze": "high",
+      "blur": "high"
+    },
+    "agenda": [
+      "motion deblurring",
+      "dehazing"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "golf_noise+haze+dark_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "noise",
+      "haze",
+      "dark"
+    ],
+    "reported": {
+      "noise": "medium",
+      "haze": "very low",
+      "dark": "medium"
+    },
+    "agenda": [
+      "denoising",
+      "brightening"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "gym_rain+noise+compression_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "rain",
+      "noise",
+      "compression"
+    ],
+    "reported": {
+      "rain": "high",
+      "noise": "very low",
+      "compression": "very low"
+    },
+    "agenda": [
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "helicopter_dark+haze+rain_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "dark",
+      "haze",
+      "rain"
+    ],
+    "reported": {
+      "dark": "very low",
+      "haze": "medium",
+      "rain": "medium"
+    },
+    "agenda": [
+      "deraining",
+      "dehazing"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "hoverboard_haze+compression+dark_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "haze",
+      "compression",
+      "dark"
+    ],
+    "reported": {
+      "haze": "very low",
+      "compression": "very low",
+      "dark": "medium"
+    },
+    "agenda": [
+      "brightening"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "lock_rain+haze+compression_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "rain",
+      "haze",
+      "compression"
+    ],
+    "reported": {
+      "rain": "medium",
+      "haze": "medium",
+      "compression": "very low"
+    },
+    "agenda": [
+      "deraining",
+      "dehazing"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "mtb-race_noise+compression+dark_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "noise",
+      "compression",
+      "dark"
+    ],
+    "reported": {
+      "noise": "very low",
+      "compression": "very low",
+      "dark": "medium"
+    },
+    "agenda": [
+      "brightening"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "orchid_compression+noise+haze_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "compression",
+      "noise",
+      "haze"
+    ],
+    "reported": {
+      "compression": "very low",
+      "noise": "medium",
+      "haze": "very low"
+    },
+    "agenda": [
+      "denoising"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "people-sunset_haze+blur+noise_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "haze",
+      "blur",
+      "noise"
+    ],
+    "reported": {
+      "haze": "very low",
+      "blur": "very low",
+      "noise": "medium"
+    },
+    "agenda": [
+      "denoising"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "rollercoaster_blur+haze+dark_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "blur",
+      "haze",
+      "dark"
+    ],
+    "reported": {
+      "blur": "high",
+      "haze": "very low",
+      "dark": "high"
+    },
+    "agenda": [
+      "motion deblurring",
+      "brightening"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "salsa_compression+blur+dark_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "compression",
+      "blur",
+      "dark"
+    ],
+    "reported": {
+      "compression": "very low",
+      "blur": "medium",
+      "dark": "very low"
+    },
+    "agenda": [
+      "motion deblurring"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "slackline_compression+rain+blur_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "compression",
+      "rain",
+      "blur"
+    ],
+    "reported": {
+      "compression": "very low",
+      "rain": "high",
+      "blur": "high"
+    },
+    "agenda": [
+      "motion deblurring",
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "subway_rain+blur+dark_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "rain",
+      "blur",
+      "dark"
+    ],
+    "reported": {
+      "rain": "high",
+      "blur": "high",
+      "dark": "high"
+    },
+    "agenda": [
+      "motion deblurring",
+      "brightening",
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "tandem_rain+compression+dark_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "rain",
+      "compression",
+      "dark"
+    ],
+    "reported": {
+      "rain": "medium",
+      "compression": "very low",
+      "dark": "medium"
+    },
+    "agenda": [
+      "brightening",
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "tractor_noise+rain+dark_medium_002",
+    "split": "train",
+    "declared": "medium",
+    "operations": [
+      "noise",
+      "rain",
+      "dark"
+    ],
+    "reported": {
+      "noise": "very low",
+      "rain": "medium",
+      "dark": "medium"
+    },
+    "agenda": [
+      "brightening",
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "cats-car_dark_medium_000",
+    "split": "val",
+    "declared": "medium",
+    "operations": [
+      "dark"
+    ],
+    "reported": {
+      "dark": "high"
+    },
+    "agenda": [
+      "brightening"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "deer_rain_medium_000",
+    "split": "val",
+    "declared": "medium",
+    "operations": [
+      "rain"
+    ],
+    "reported": {
+      "rain": "medium"
+    },
+    "agenda": [
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "man-bike_haze_medium_000",
+    "split": "val",
+    "declared": "medium",
+    "operations": [
+      "haze"
+    ],
+    "reported": {
+      "haze": "high"
+    },
+    "agenda": [
+      "dehazing"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "planes-crossing_compression_medium_000",
+    "split": "val",
+    "declared": "medium",
+    "operations": [
+      "compression"
+    ],
+    "reported": {
+      "compression": "high"
+    },
+    "agenda": [
+      "video_decompression"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "cats-car_haze+blur_medium_001",
+    "split": "val",
+    "declared": "medium",
+    "operations": [
+      "haze",
+      "blur"
+    ],
+    "reported": {
+      "haze": "very low",
+      "blur": "high"
+    },
+    "agenda": [
+      "motion deblurring"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "deer_rain+haze_medium_001",
+    "split": "val",
+    "declared": "medium",
+    "operations": [
+      "rain",
+      "haze"
+    ],
+    "reported": {
+      "rain": "medium",
+      "haze": "medium"
+    },
+    "agenda": [
+      "deraining",
+      "dehazing"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "man-bike_rain+noise_medium_001",
+    "split": "val",
+    "declared": "medium",
+    "operations": [
+      "rain",
+      "noise"
+    ],
+    "reported": {
+      "rain": "medium",
+      "noise": "medium"
+    },
+    "agenda": [
+      "denoising",
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "planes-crossing_compression+noise_medium_001",
+    "split": "val",
+    "declared": "medium",
+    "operations": [
+      "compression",
+      "noise"
+    ],
+    "reported": {
+      "compression": "very low",
+      "noise": "medium"
+    },
+    "agenda": [
+      "denoising"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "cats-car_dark+haze+compression_medium_002",
+    "split": "val",
+    "declared": "medium",
+    "operations": [
+      "dark",
+      "haze",
+      "compression"
+    ],
+    "reported": {
+      "dark": "very low",
+      "haze": "high",
+      "compression": "very low"
+    },
+    "agenda": [
+      "dehazing"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "deer_compression+rain+dark_medium_002",
+    "split": "val",
+    "declared": "medium",
+    "operations": [
+      "compression",
+      "rain",
+      "dark"
+    ],
+    "reported": {
+      "compression": "very low",
+      "rain": "medium",
+      "dark": "medium"
+    },
+    "agenda": [
+      "brightening",
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "man-bike_rain+dark+blur_medium_002",
+    "split": "val",
+    "declared": "medium",
+    "operations": [
+      "rain",
+      "dark",
+      "blur"
+    ],
+    "reported": {
+      "rain": "medium",
+      "dark": "medium",
+      "blur": "medium"
+    },
+    "agenda": [
+      "motion deblurring",
+      "brightening",
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  },
+  {
+    "budget": 100352,
+    "case_id": "planes-crossing_rain+compression+noise_medium_002",
+    "split": "val",
+    "declared": "medium",
+    "operations": [
+      "rain",
+      "compression",
+      "noise"
+    ],
+    "reported": {
+      "rain": "medium",
+      "compression": "very low",
+      "noise": "medium"
+    },
+    "agenda": [
+      "denoising",
+      "deraining"
+    ],
+    "fires": true,
+    "peak_gib": 15.55
+  }
+]

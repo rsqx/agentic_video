@@ -1,0 +1,917 @@
+{
+  "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00024-c000-blur_lowres-medium",
+  "output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/reflection/s00024-c000-blur_lowres-medium/s00024-c000-blur_lowres-medium/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/reflection/s00024-c000-blur_lowres-medium/s00024-c000-blur_lowres-medium/result_frames",
+  "execution_mode": "reflection",
+  "quality_validated": false,
+  "mode": "model_agents",
+  "status": "complete",
+  "initial_plan": [
+    "motion deblurring",
+    "super-resolution"
+  ],
+  "completed_tasks": [
+    "super-resolution",
+    "motion deblurring"
+  ],
+  "pending_tasks": [],
+  "trials": [
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "vrt_deblur",
+      "seconds": {
+        "tool": 19.79240817995742,
+        "assessor": 10.68381415400654
+      },
+      "worker_cleanup": {
+        "tool": "vrt_deblur",
+        "pgid": 550270,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 34.0,
+        "quality_0_100": 34.0,
+        "severity": "high",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_dvd",
+      "seconds": {
+        "tool": 7.559945384040475,
+        "assessor": 0.15224584564566612
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_deblur_dvd",
+        "pgid": 551868,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 37.75,
+        "quality_0_100": 37.75,
+        "severity": "high",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_gopro",
+      "seconds": {
+        "tool": 7.80471581267193,
+        "assessor": 0.16188181610777974,
+        "identifier_verification": 2.0904153352603316
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_deblur_gopro",
+        "pgid": 552114,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 38.75,
+        "quality_0_100": 38.75,
+        "severity": "high",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "rejected",
+      "selected": true,
+      "severity": "medium",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "very low"
+          ],
+          [
+            "compression",
+            "very low"
+          ],
+          [
+            "blur",
+            "medium"
+          ],
+          [
+            "dark",
+            "very low"
+          ],
+          [
+            "low resolution",
+            "medium"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "very low"
+          ]
+        ]
+      ]
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "dstnet_gopro",
+      "seconds": {
+        "tool": 8.875011750962585,
+        "assessor": 0.1524558151140809
+      },
+      "worker_cleanup": {
+        "tool": "dstnet_gopro",
+        "pgid": 552627,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 36.25,
+        "quality_0_100": 36.25,
+        "severity": "high",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "dstnet_gopro_large",
+      "seconds": {
+        "tool": 9.198819695971906,
+        "assessor": 0.15481531294062734
+      },
+      "worker_cleanup": {
+        "tool": "dstnet_gopro_large",
+        "pgid": 553201,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 33.0,
+        "quality_0_100": 33.0,
+        "severity": "high",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "dstnet_dvd",
+      "seconds": {
+        "tool": 7.803425817284733,
+        "assessor": 0.14779072999954224
+      },
+      "worker_cleanup": {
+        "tool": "dstnet_dvd",
+        "pgid": 553466,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 28.75,
+        "quality_0_100": 28.749999999999996,
+        "severity": "high",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "dstnet_bsd",
+      "seconds": {
+        "tool": 7.6370326187461615,
+        "assessor": 0.14477701811119914
+      },
+      "worker_cleanup": {
+        "tool": "dstnet_bsd",
+        "pgid": 554837,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 24.75,
+        "quality_0_100": 24.75,
+        "severity": "high",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "vrt_sr",
+      "seconds": {
+        "tool": 28.43510377081111,
+        "assessor": 0.28557541128247976
+      },
+      "worker_cleanup": {
+        "tool": "vrt_sr",
+        "pgid": 555917,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 46.0,
+        "quality_0_100": 46.0,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bi_reds",
+      "seconds": {
+        "tool": 15.820233344100416,
+        "assessor": 0.2799287470988929
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_sr_bi_reds",
+        "pgid": 559892,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 42.0,
+        "quality_0_100": 42.0,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bi_vimeo",
+      "seconds": {
+        "tool": 15.405187418218702,
+        "assessor": 0.26781404996290803
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_sr_bi_vimeo",
+        "pgid": 560655,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 45.5,
+        "quality_0_100": 45.5,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bd_vimeo",
+      "seconds": {
+        "tool": 15.35154040902853,
+        "assessor": 0.2847364046610892,
+        "identifier_verification": 2.2198087237775326
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_sr_bd_vimeo",
+        "pgid": 561381,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 48.75,
+        "quality_0_100": 48.75,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "accepted",
+      "selected": true,
+      "severity": "very low",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "very low"
+          ],
+          [
+            "compression",
+            "very low"
+          ],
+          [
+            "blur",
+            "very low"
+          ],
+          [
+            "dark",
+            "very low"
+          ],
+          [
+            "low resolution",
+            "very low"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "very low"
+          ]
+        ]
+      ]
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "basicvsrpp",
+      "seconds": {
+        "tool": 8.998915601987392,
+        "assessor": 0.24728097673505545
+      },
+      "worker_cleanup": {
+        "tool": "basicvsrpp",
+        "pgid": 562211,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 41.75,
+        "quality_0_100": 41.75,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "vrt_deblur",
+      "seconds": {
+        "tool": 103.71522697200999,
+        "assessor": 0.2932649049907923
+      },
+      "worker_cleanup": {
+        "tool": "vrt_deblur",
+        "pgid": 562598,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 48.5,
+        "quality_0_100": 48.5,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_dvd",
+      "seconds": {
+        "tool": 17.640050604008138,
+        "assessor": 0.2834345819428563,
+        "identifier_verification": 2.282433711923659
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_deblur_dvd",
+        "pgid": 567915,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 49.5,
+        "quality_0_100": 49.5,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "accepted",
+      "selected": true,
+      "severity": "very low",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "very low"
+          ],
+          [
+            "compression",
+            "very low"
+          ],
+          [
+            "blur",
+            "very low"
+          ],
+          [
+            "dark",
+            "very low"
+          ],
+          [
+            "low resolution",
+            "very low"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "very low"
+          ]
+        ]
+      ]
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_gopro",
+      "seconds": {
+        "tool": 18.082578273955733,
+        "assessor": 0.2856182181276381
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_deblur_gopro",
+        "pgid": 569321,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 48.75,
+        "quality_0_100": 48.75,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "dstnet_gopro",
+      "seconds": {
+        "tool": 7.237014532089233
+      },
+      "worker_cleanup": {
+        "tool": "dstnet_gopro",
+        "pgid": 572086,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_gopro inference failed: vs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 102, in forward\n    x = rearrange(self.ffn(rearrange(x, 'b t c h w -> b c t h w')), 'b c t h w -> b t c h w')\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 85, in forward\n    x1 = rearrange(self.kerner_conv_channel(rearrange(x1, 'b c t h w -> (b t) c h w')), '(b t) c h w -> b c t h w', b=b)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_channel.py\", line 33, in forward\n    x = F.conv2d(x.reshape(1, -1, h, w), weight, self.bias.repeat(b), stride=self.stride, padding=self.padding, groups=b * self.groups)\ntorch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 576.00 MiB (GPU 0; 47.37 GiB total capacity; 8.71 GiB already allocated; 192.75 MiB free; 9.14 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF\n"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "dstnet_gopro_large",
+      "seconds": {
+        "tool": 7.085806351620704
+      },
+      "worker_cleanup": {
+        "tool": "dstnet_gopro_large",
+        "pgid": 572925,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_gopro_large inference failed: vs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 102, in forward\n    x = rearrange(self.ffn(rearrange(x, 'b t c h w -> b c t h w')), 'b c t h w -> b t c h w')\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 85, in forward\n    x1 = rearrange(self.kerner_conv_channel(rearrange(x1, 'b c t h w -> (b t) c h w')), '(b t) c h w -> b c t h w', b=b)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_channel.py\", line 33, in forward\n    x = F.conv2d(x.reshape(1, -1, h, w), weight, self.bias.repeat(b), stride=self.stride, padding=self.padding, groups=b * self.groups)\ntorch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 576.00 MiB (GPU 0; 47.37 GiB total capacity; 8.75 GiB already allocated; 156.75 MiB free; 9.18 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF\n"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "dstnet_dvd",
+      "seconds": {
+        "tool": 6.915169168729335
+      },
+      "worker_cleanup": {
+        "tool": "dstnet_dvd",
+        "pgid": 573610,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_dvd inference failed: vs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 102, in forward\n    x = rearrange(self.ffn(rearrange(x, 'b t c h w -> b c t h w')), 'b c t h w -> b t c h w')\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 85, in forward\n    x1 = rearrange(self.kerner_conv_channel(rearrange(x1, 'b c t h w -> (b t) c h w')), '(b t) c h w -> b c t h w', b=b)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_channel.py\", line 33, in forward\n    x = F.conv2d(x.reshape(1, -1, h, w), weight, self.bias.repeat(b), stride=self.stride, padding=self.padding, groups=b * self.groups)\ntorch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 576.00 MiB (GPU 0; 47.37 GiB total capacity; 8.71 GiB already allocated; 192.75 MiB free; 9.14 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF\n"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "dstnet_bsd",
+      "seconds": {
+        "tool": 6.941403795033693
+      },
+      "worker_cleanup": {
+        "tool": "dstnet_bsd",
+        "pgid": 573883,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_bsd inference failed: vs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 102, in forward\n    x = rearrange(self.ffn(rearrange(x, 'b t c h w -> b c t h w')), 'b c t h w -> b t c h w')\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 85, in forward\n    x1 = rearrange(self.kerner_conv_channel(rearrange(x1, 'b c t h w -> (b t) c h w')), '(b t) c h w -> b c t h w', b=b)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_channel.py\", line 33, in forward\n    x = F.conv2d(x.reshape(1, -1, h, w), weight, self.bias.repeat(b), stride=self.stride, padding=self.padding, groups=b * self.groups)\ntorch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 576.00 MiB (GPU 0; 47.37 GiB total capacity; 8.71 GiB already allocated; 192.75 MiB free; 9.14 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF\n"
+    }
+  ],
+  "evaluations": [
+    [
+      [
+        "noise",
+        "very low"
+      ],
+      [
+        "compression",
+        "very low"
+      ],
+      [
+        "blur",
+        "medium"
+      ],
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "low resolution",
+        "medium"
+      ],
+      [
+        "low frame rate",
+        "very low"
+      ],
+      [
+        "rain",
+        "very low"
+      ],
+      [
+        "haze",
+        "very low"
+      ]
+    ]
+  ],
+  "frame_count": 64,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 64,
+  "endpoint_span_seconds": 2.625,
+  "identifier_schema": "video8",
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "action": "rescheduled",
+      "prior_plan": [
+        "motion deblurring",
+        "super-resolution"
+      ],
+      "new_plan": [
+        "super-resolution",
+        "motion deblurring"
+      ],
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "action": "accepted",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "action": "accepted",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    }
+  ],
+  "timing": {
+    "total_seconds": 357.7467808080837,
+    "stages": {
+      "read_media": 0.02475723112002015,
+      "identifier_initial": 16.296232962980866,
+      "router": 2.8172973543405533e-05,
+      "tool": 320.2995895012282,
+      "assessor": 13.825433986727148,
+      "identifier_verification": 6.592657770961523
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

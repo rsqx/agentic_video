@@ -1,0 +1,17 @@
+{
+  "tools": 1,
+  "available": 1,
+  "results": [
+    {
+      "tool": "fastllve",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "low_light_enhancement"
+      ],
+      "seconds": 5.756721767829731,
+      "checked_at": "2026-10-16T17:34:42.903907+00:00"
+    }
+  ],
+  "quality_validated": false
+}

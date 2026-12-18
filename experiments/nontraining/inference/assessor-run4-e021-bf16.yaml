@@ -1,0 +1,27 @@
+# cosine LR 2e-5->0, best FineVD MAE
+assessor:
+  type: internlm_local
+  model_path: /data0/rrj/models/InternLM3-8B-Instruct
+  language_backend: internlm3_llama
+  spatial_encoder: clip
+  spatial_model_path: /data0/rrj/models/assessor/clip-vit-base-patch32-vision
+  motion_model_path: /data0/rrj/models/assessor/slowfast-r50-features.ts
+  regression_checkpoint: /data1/rrj/code/agentic_video/experiments/assessor-finevd-run4-cosine/epoch-021/assessor_regression.pt
+  lora_path: /data1/rrj/code/agentic_video/experiments/assessor-finevd-run4-cosine/epoch-021/language_adapter
+  spatial_lora_path: /data1/rrj/code/agentic_video/experiments/assessor-finevd-run4-cosine/epoch-021/spatial_adapter
+  device: cuda
+  dtype: bfloat16
+  trust_remote_code: true
+  motion_dim: 2304
+  sample_frames: 8
+  motion_frames: 32
+  slowfast_alpha: 4
+  motion_size: 224
+  motion_mean:
+  - 0.45
+  - 0.45
+  - 0.45
+  motion_std:
+  - 0.225
+  - 0.225
+  - 0.225

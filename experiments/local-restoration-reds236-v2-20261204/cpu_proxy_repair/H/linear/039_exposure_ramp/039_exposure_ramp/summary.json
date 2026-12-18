@@ -1,0 +1,446 @@
+{
+  "input": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/repair_controls/039_exposure_ramp",
+  "output": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy_repair/H/linear/039_exposure_ramp/039_exposure_ramp/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy_repair/H/linear/039_exposure_ramp/039_exposure_ramp/result_frames",
+  "execution_mode": "linear",
+  "quality_validated": false,
+  "mode": "stub_agents",
+  "status": "complete",
+  "orchestrator": {
+    "type": "local_restoration",
+    "window_frames": 8,
+    "halo_frames": 2,
+    "planning_scope": "state_change",
+    "coordination": {
+      "enabled": true,
+      "max_repairs_per_boundary": 2,
+      "seam_threshold": 0.02,
+      "min_seam_improvement": 0.005,
+      "quality_tolerance": 0.0,
+      "motion_compensation": true,
+      "min_alignment_fraction": 0.6
+    },
+    "max_tool_calls": 12,
+    "state_change": {
+      "severity_delta": 2,
+      "use_severity_rule": true,
+      "severity_direction": "up"
+    },
+    "adaptive_segmentation": {
+      "observation_frames": 4,
+      "confirmation_windows": 2,
+      "min_segment_frames": 4,
+      "severity_delta": 2,
+      "enabled": true,
+      "release_delta": 0,
+      "screening_threshold": 0.025,
+      "screening_stride": 4,
+      "refinement_frames": 3
+    }
+  },
+  "shots": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 16
+    }
+  ],
+  "shot_boundary_source": "single_shot",
+  "windows": [
+    {
+      "index": 0,
+      "shot": 0,
+      "core_start": 0,
+      "core_end": 8,
+      "input_start": 0,
+      "input_end": 10,
+      "halo_frames": 2,
+      "status": "complete",
+      "initial_plan": [
+        "brightening"
+      ],
+      "plan_source": "local",
+      "plan_decision": {
+        "action": "schedule",
+        "reason": "no_reference",
+        "reference_window": null,
+        "level_delta": null,
+        "level_direction": null,
+        "plan": null
+      },
+      "completed_tasks": [
+        "brightening"
+      ],
+      "pending_tasks": [],
+      "tool_calls": 1,
+      "budget_used": 1,
+      "budget_exhausted": false,
+      "timing": {
+        "total_seconds": 0.06901874195318669,
+        "stages": {
+          "identifier_initial": 0.018861568067222834,
+          "router": 1.44570367410779e-05,
+          "tool": 0.03586139599792659,
+          "assessor": 0.014118004008196294
+        },
+        "includes_lazy_model_load": true,
+        "clock": "wall_perf_counter"
+      }
+    },
+    {
+      "index": 1,
+      "shot": 0,
+      "core_start": 8,
+      "core_end": 16,
+      "input_start": 6,
+      "input_end": 16,
+      "halo_frames": 2,
+      "status": "complete",
+      "initial_plan": [],
+      "plan_source": "state_change",
+      "plan_decision": {
+        "action": "clean",
+        "reason": "agenda_empty",
+        "reference_window": null,
+        "level_delta": null,
+        "level_direction": null,
+        "plan": []
+      },
+      "completed_tasks": [],
+      "pending_tasks": [],
+      "tool_calls": 0,
+      "budget_used": 0,
+      "budget_exhausted": false,
+      "timing": {
+        "total_seconds": 0.014706699992530048,
+        "stages": {
+          "identifier_initial": 0.01461022300645709
+        },
+        "includes_lazy_model_load": true,
+        "clock": "wall_perf_counter"
+      }
+    }
+  ],
+  "budget": {
+    "max_tool_calls": 12,
+    "used": 2,
+    "remaining": 10
+  },
+  "budget_exhausted": false,
+  "cost": {
+    "tool_calls": 2,
+    "first_pass_tool_calls": 1,
+    "coordination_tool_calls": 1,
+    "identifier_calls": 7,
+    "assessor_calls": 6,
+    "router_calls": 1,
+    "router_schedule_calls": 1,
+    "router_reschedule_calls": 0,
+    "segmentation_identifier_calls": 5,
+    "coordination_identifier_calls": 0,
+    "coordination_assessor_calls": 5,
+    "coordination_router_reschedule_calls": 0
+  },
+  "segmentation": {
+    "segments": [
+      {
+        "shot": 0,
+        "start": 0,
+        "end": 8
+      },
+      {
+        "shot": 0,
+        "start": 8,
+        "end": 16
+      }
+    ],
+    "boundaries": [
+      {
+        "shot": 0,
+        "frame": 8,
+        "coarse_frame": 8,
+        "reason": "task_set_changed",
+        "reference_start": 0,
+        "confirmation_windows": 2,
+        "confirmation_end": 16
+      }
+    ],
+    "observations": [
+      {
+        "shot": 0,
+        "start": 0,
+        "end": 4,
+        "screen_signals": [
+          0.27647058823529413,
+          0.02055634423798206
+        ],
+        "task_severities": {
+          "brightening": "medium"
+        }
+      },
+      {
+        "shot": 0,
+        "start": 4,
+        "end": 8,
+        "screen_signals": [
+          0.29215686274509806,
+          0.021452409145878808
+        ],
+        "screen_difference": 0.01568627450980392,
+        "screened_out": true
+      },
+      {
+        "shot": 0,
+        "start": 8,
+        "end": 12,
+        "screen_signals": [
+          0.31176470588235294,
+          0.02295393289304247
+        ],
+        "screen_difference": 0.03529411764705881,
+        "task_severities": {}
+      },
+      {
+        "shot": 0,
+        "start": 12,
+        "end": 16,
+        "screen_signals": [
+          0.32745098039215687,
+          0.024552325641407687
+        ],
+        "task_severities": {}
+      }
+    ],
+    "refinement_observations": [
+      {
+        "shot": 0,
+        "boundary": 8,
+        "start": 6,
+        "end": 8,
+        "task_severities": {
+          "brightening": "medium"
+        },
+        "matched": "old"
+      },
+      {
+        "shot": 0,
+        "boundary": 8,
+        "start": 8,
+        "end": 10,
+        "task_severities": {},
+        "matched": "new"
+      }
+    ]
+  },
+  "coordination": [
+    {
+      "left_window": 0,
+      "right_window": 1,
+      "shot": 0,
+      "boundary": 8,
+      "status": "rejected",
+      "input_score": 0.0006500972231151536,
+      "output_score": 0.03232435695924283,
+      "increase": 0.031674259736127676,
+      "threshold": 0.02,
+      "introduced": true,
+      "method": "motion_compensated",
+      "alignment_fraction": 0.9596354166666666,
+      "alignment_status": "passed",
+      "input_components": {
+        "luminance": 0.0002583491150289774,
+        "chroma": 0.00012016465188935399,
+        "texture": 0.001037920592352748,
+        "motion": 0.0011839545331895351
+      },
+      "output_components": {
+        "luminance": 0.11783874500542879,
+        "chroma": 0.0025963267544284463,
+        "texture": 0.007606695406138897,
+        "motion": 0.001255660670975194
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "plan": [
+            "brightening"
+          ],
+          "kind": "full",
+          "replacement_range": [
+            0,
+            16
+          ],
+          "tool_calls": 1,
+          "budget_used": 1,
+          "pipeline_status": "complete",
+          "core_quality_before": [
+            96.47603013780382,
+            87.35261662801106
+          ],
+          "core_quality_after": [
+            95.26032977634006,
+            95.17734569973416
+          ],
+          "quality_guard": "regressed",
+          "seam_score_after": 0.0008004745472620957,
+          "seam_evidence_after": {
+            "status": "checked",
+            "input_score": 0.0006500972231151536,
+            "output_score": 0.0008004745472620957,
+            "increase": 0.00015037732414694208,
+            "threshold": 0.02,
+            "introduced": false,
+            "method": "motion_compensated",
+            "alignment_fraction": 0.9596354166666666,
+            "alignment_status": "passed",
+            "input_components": {
+              "luminance": 0.0002583491150289774,
+              "chroma": 0.00012016465188935399,
+              "texture": 0.001037920592352748,
+              "motion": 0.0011839545331895351
+            },
+            "output_components": {
+              "luminance": 0.0003840439021587372,
+              "chroma": 0.0001453396980650723,
+              "texture": 0.001300581730902195,
+              "motion": 0.0013719328579223785
+            }
+          },
+          "seam_guard": "passed",
+          "status": "rejected"
+        }
+      ],
+      "final_output_score": 0.03232435695924283,
+      "final_introduced": true,
+      "final_evidence": {
+        "status": "checked",
+        "input_score": 0.0006500972231151536,
+        "output_score": 0.03232435695924283,
+        "increase": 0.031674259736127676,
+        "threshold": 0.02,
+        "introduced": true,
+        "method": "motion_compensated",
+        "alignment_fraction": 0.9596354166666666,
+        "alignment_status": "passed",
+        "input_components": {
+          "luminance": 0.0002583491150289774,
+          "chroma": 0.00012016465188935399,
+          "texture": 0.001037920592352748,
+          "motion": 0.0011839545331895351
+        },
+        "output_components": {
+          "luminance": 0.11783874500542879,
+          "chroma": 0.0025963267544284463,
+          "texture": 0.007606695406138897,
+          "motion": 0.001255660670975194
+        }
+      }
+    }
+  ],
+  "pending_repairs": [],
+  "initial_stitch_preserved_on_rejection": true,
+  "shot_plan": null,
+  "initial_plan": [],
+  "no_op": false,
+  "tool_calls": 2,
+  "completed_tasks": [
+    "brightening"
+  ],
+  "pending_tasks": [],
+  "infeasible_tasks": [],
+  "trials": [
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "proxy_clip_gain",
+      "seconds": {
+        "tool": 0.03586139599792659,
+        "assessor": 0.014118004008196294
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "very low",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "raw_score": 96.47603013780382,
+        "quality_0_100": 96.47603013780382,
+        "severity": "very low"
+      },
+      "window": 0,
+      "frame_range": [
+        0,
+        10
+      ],
+      "core_range": [
+        0,
+        8
+      ]
+    },
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "proxy_clip_gain",
+      "seconds": {
+        "tool": 0.05056719295680523,
+        "assessor": 0.028322916943579912
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "very low",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "raw_score": 95.21883773803711,
+        "quality_0_100": 95.21883773803711,
+        "severity": "very low"
+      },
+      "window": 0,
+      "window_pair": [
+        0,
+        1
+      ],
+      "coordination_boundary": 8,
+      "coordination_attempt": 1,
+      "coordination_committed": false,
+      "frame_range": [
+        0,
+        16
+      ],
+      "core_range": [
+        0,
+        16
+      ]
+    }
+  ],
+  "state_transitions": [],
+  "frame_count": 16,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 16,
+  "endpoint_span_seconds": 0.625,
+  "identifier_schema": "video8",
+  "closed_loop_protocol": "engineering",
+  "protocol_resolution": {
+    "protocol": "engineering",
+    "acceptance": "identifier",
+    "execution_mode": "linear",
+    "with_rollback": false,
+    "with_reschedule": false,
+    "rollback_recovers_best": true
+  },
+  "timing": {
+    "total_seconds": 0.5873030941002071,
+    "stages": {
+      "segmentation": 0.054947462980635464,
+      "identifier_initial": 0.033471791073679924,
+      "router": 1.44570367410779e-05,
+      "tool": 0.03586139599792659,
+      "assessor": 0.014118004008196294,
+      "coordination": 0.16021023993380368
+    },
+    "clock": "wall_perf_counter"
+  }
+}

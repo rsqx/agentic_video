@@ -1,0 +1,396 @@
+{
+  "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00103-c000-noise_lowlight-medium",
+  "output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun/reflection/s00103-c000-noise_lowlight-medium/s00103-c000-noise_lowlight-medium/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun/reflection/s00103-c000-noise_lowlight-medium/s00103-c000-noise_lowlight-medium/result_frames",
+  "execution_mode": "reflection",
+  "quality_validated": false,
+  "mode": "model_agents",
+  "status": "incomplete",
+  "initial_plan": [
+    "denoising",
+    "brightening"
+  ],
+  "completed_tasks": [],
+  "pending_tasks": [
+    "brightening",
+    "denoising"
+  ],
+  "trials": [
+    {
+      "round": 1,
+      "task": "denoising",
+      "tool": "vrt_denoise",
+      "seconds": {
+        "tool": 144.11996108712628,
+        "assessor": 5.837174844928086
+      },
+      "worker_cleanup": {
+        "tool": "vrt_denoise",
+        "pgid": 1665066,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "error",
+      "error_type": "OutOfMemoryError",
+      "error": "CUDA out of memory. Tried to allocate 80.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 70.56 MiB is free. Process 1652815 has 15.86 GiB memory in use. Process 1652717 has 4.42 GiB memory in use. Including non-PyTorch memory, this process has 26.99 GiB memory in use. Of the allocated memory 26.43 GiB is allocated by PyTorch, and 104.53 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "round": 1,
+      "task": "denoising",
+      "tool": "rvrt_denoise_davis",
+      "seconds": {
+        "tool": 28.714349263813347
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_denoise_davis",
+        "pgid": 1673065,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "rvrt_denoise_davis inference failed: isystem /data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /data1/rrj/conda_envs/cuda118-build/include -isystem /data1/rrj/conda_envs/agentic_video/include/python3.11 -fPIC -std=c++20 -c /data1/rrj/code/prebuilt_models/RVRT-main/models/op/deform_attn_cuda_pt110.cpp -o deform_attn_cuda_pt110.o \n[3/4] c++ -MMD -MF deform_attn_ext.o.d -DTORCH_EXTENSION_NAME=deform_attn -DTORCH_API_INCLUDE_EXTENSION_H -isystem /data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/include -isystem /data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /data1/rrj/conda_envs/cuda118-build/include -isystem /data1/rrj/conda_envs/agentic_video/include/python3.11 -fPIC -std=c++20 -c /data1/rrj/code/prebuilt_models/RVRT-main/models/op/deform_attn_ext.cpp -o deform_attn_ext.o \nninja: build stopped: subcommand failed.\n\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 262, in main\n    _run_restoration_cli(cmd, repo, cfg, output, env, fps,\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 93, in _run_restoration_cli\n    subprocess.run(cmd, cwd=work, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/RVRT-main/main_test_rvrt.py', '--task', '006_RVRT_videodenoising_DAVIS_16frames', '--folder_lq', '/tmp/baseline-rvrt-input-wkzznrxa/input', '--save_result', '--num_workers', '0', '--tile', '0', '256', '256', '--tile_overlap', '0', '20', '20', '--sigma', '10', '--folder_gt', '/tmp/baseline-rvrt-input-wkzznrxa/input']' returned non-zero exit status 1.\n"
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "mirnet",
+      "seconds": {
+        "tool": 4.089820870663971
+      },
+      "worker_cleanup": {
+        "tool": "mirnet",
+        "pgid": 1675582,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "mirnet inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 265, in main\n    model = load_model(args.name, cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 344, in load_model\n    return model.to(cfg.get(\"device\", \"cuda\")).eval()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1383, in to\n    return self._apply(convert)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 933, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 964, in _apply\n    param_applied = fn(param)\n                    ^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1369, in convert\n    return t.to(\n           ^^^^^\ntorch.AcceleratorError: CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nFor more detailed error information, run with CUDA_LOG_FILE=stderr\n\n"
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "fastllve",
+      "seconds": {
+        "tool": 4.427789201959968
+      },
+      "worker_cleanup": {
+        "tool": "fastllve",
+        "pgid": 1675713,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "fastllve inference failed: rker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\n    run_video_worker(args.name, cfg, args.input, args.output)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 469, in run_video_worker\n    outputs = restore_video(name, cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 152, in restore_video\n    return restore_fastllve(cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 307, in restore_fastllve\n    model = load_model(\"fastllve\", settings)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 344, in load_model\n    return model.to(cfg.get(\"device\", \"cuda\")).eval()\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1160, in to\n    return self._apply(convert)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 810, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 810, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 810, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 833, in _apply\n    param_applied = fn(param)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1158, in convert\n    return t.to(device, dtype if t.is_floating_point() or t.is_complex() else None, non_blocking)\nRuntimeError: CUDA error: out of memory\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1.\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n\n"
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "rqllie_lolv1",
+      "seconds": {
+        "tool": 3.356343823019415
+      },
+      "worker_cleanup": {
+        "tool": "rqllie_lolv1",
+        "pgid": 1675825,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "rqllie_lolv1 inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 265, in main\n    model = load_model(args.name, cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 344, in load_model\n    return model.to(cfg.get(\"device\", \"cuda\")).eval()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1383, in to\n    return self._apply(convert)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 933, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 964, in _apply\n    param_applied = fn(param)\n                    ^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1369, in convert\n    return t.to(\n           ^^^^^\ntorch.AcceleratorError: CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nFor more detailed error information, run with CUDA_LOG_FILE=stderr\n\n"
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "rqllie_lolv2_real",
+      "seconds": {
+        "tool": 3.5709995538927615
+      },
+      "worker_cleanup": {
+        "tool": "rqllie_lolv2_real",
+        "pgid": 1675968,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "rqllie_lolv2_real inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 265, in main\n    model = load_model(args.name, cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 344, in load_model\n    return model.to(cfg.get(\"device\", \"cuda\")).eval()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1383, in to\n    return self._apply(convert)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 933, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 964, in _apply\n    param_applied = fn(param)\n                    ^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1369, in convert\n    return t.to(\n           ^^^^^\ntorch.AcceleratorError: CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nFor more detailed error information, run with CUDA_LOG_FILE=stderr\n\n"
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "rqllie_lolv2_syn",
+      "seconds": {
+        "tool": 3.489676467142999
+      },
+      "worker_cleanup": {
+        "tool": "rqllie_lolv2_syn",
+        "pgid": 1676098,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "rqllie_lolv2_syn inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 265, in main\n    model = load_model(args.name, cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 344, in load_model\n    return model.to(cfg.get(\"device\", \"cuda\")).eval()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1383, in to\n    return self._apply(convert)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 933, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 964, in _apply\n    param_applied = fn(param)\n                    ^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1369, in convert\n    return t.to(\n           ^^^^^\ntorch.AcceleratorError: CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nFor more detailed error information, run with CUDA_LOG_FILE=stderr\n\n"
+    },
+    {
+      "round": 3,
+      "task": "denoising",
+      "tool": "vrt_denoise",
+      "status": "cached_failure"
+    },
+    {
+      "round": 3,
+      "task": "denoising",
+      "tool": "rvrt_denoise_davis",
+      "status": "cached_failure"
+    },
+    {
+      "round": 4,
+      "task": "brightening",
+      "tool": "mirnet",
+      "status": "cached_failure"
+    },
+    {
+      "round": 4,
+      "task": "brightening",
+      "tool": "fastllve",
+      "status": "cached_failure"
+    },
+    {
+      "round": 4,
+      "task": "brightening",
+      "tool": "rqllie_lolv1",
+      "status": "cached_failure"
+    },
+    {
+      "round": 4,
+      "task": "brightening",
+      "tool": "rqllie_lolv2_real",
+      "status": "cached_failure"
+    },
+    {
+      "round": 4,
+      "task": "brightening",
+      "tool": "rqllie_lolv2_syn",
+      "status": "cached_failure"
+    },
+    {
+      "round": 5,
+      "task": "denoising",
+      "tool": "vrt_denoise",
+      "status": "cached_failure"
+    },
+    {
+      "round": 5,
+      "task": "denoising",
+      "tool": "rvrt_denoise_davis",
+      "status": "cached_failure"
+    }
+  ],
+  "evaluations": [
+    [
+      [
+        "noise",
+        "medium"
+      ],
+      [
+        "compression",
+        "very low"
+      ],
+      [
+        "blur",
+        "very low"
+      ],
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "low resolution",
+        "very low"
+      ],
+      [
+        "low frame rate",
+        "very low"
+      ],
+      [
+        "rain",
+        "very low"
+      ],
+      [
+        "haze",
+        "very low"
+      ]
+    ]
+  ],
+  "frame_count": 64,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 64,
+  "endpoint_span_seconds": 2.625,
+  "identifier_schema": "video8",
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "denoising",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 1,
+      "task": "denoising",
+      "action": "rescheduled",
+      "prior_plan": [
+        "denoising",
+        "brightening"
+      ],
+      "new_plan": [
+        "brightening",
+        "denoising"
+      ],
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "action": "rescheduled",
+      "prior_plan": [
+        "brightening",
+        "denoising"
+      ],
+      "new_plan": [
+        "denoising",
+        "brightening"
+      ],
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 3,
+      "task": "denoising",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 3,
+      "task": "denoising",
+      "action": "rescheduled",
+      "prior_plan": [
+        "denoising",
+        "brightening"
+      ],
+      "new_plan": [
+        "brightening",
+        "denoising"
+      ],
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 4,
+      "task": "brightening",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 4,
+      "task": "brightening",
+      "action": "rescheduled",
+      "prior_plan": [
+        "brightening",
+        "denoising"
+      ],
+      "new_plan": [
+        "denoising",
+        "brightening"
+      ],
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 5,
+      "task": "denoising",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 5,
+      "task": "denoising",
+      "action": "rescheduled",
+      "prior_plan": [
+        "denoising",
+        "brightening"
+      ],
+      "new_plan": [
+        "brightening",
+        "denoising"
+      ],
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    }
+  ],
+  "timing": {
+    "total_seconds": 216.16098058596253,
+    "stages": {
+      "read_media": 0.1988816000521183,
+      "identifier_initial": 17.590253130998462,
+      "router": 5.113380029797554e-05,
+      "tool": 191.76894026761875,
+      "assessor": 5.837174844928086
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

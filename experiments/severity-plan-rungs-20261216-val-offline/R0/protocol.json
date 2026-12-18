@@ -1,0 +1,100 @@
+{
+  "dataset": "/data1/rrj/code/agentic_video/data/benchmark/moavd-inspired-reds-severity-v1",
+  "split": "val",
+  "rungs": {
+    "R0": {
+      "planning_scope": "local"
+    },
+    "R1": {
+      "planning_scope": "state_change",
+      "use_severity_rule": false
+    },
+    "R2": {
+      "planning_scope": "state_change",
+      "use_severity_rule": true
+    },
+    "R3": {
+      "planning_scope": "state_change",
+      "use_severity_rule": true,
+      "router_context": true
+    }
+  },
+  "differ_by": "each rung adds exactly one switch to the one below",
+  "fixed": {
+    "window_frames": 16,
+    "halo_frames": 0,
+    "max_tool_calls": 18,
+    "workload_before_exhaustion": 14,
+    "rationale": "windows x tasks, plus one spare window",
+    "coordination": false,
+    "adaptive_segmentation": false,
+    "execution_mode": "linear",
+    "trigger_level": "low",
+    "levels": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "severity_delta": 1,
+    "router_backend": "offline",
+    "tools": {
+      "brightening": "rung_exposure_gain",
+      "denoising": "rung_bilateral"
+    }
+  },
+  "calibration": {
+    "windows": {
+      "dark": {
+        "high": 6,
+        "low": 6,
+        "medium": 12,
+        "none": 24
+      },
+      "noise": {
+        "high": 6,
+        "low": 6,
+        "medium": 12,
+        "none": 24
+      }
+    },
+    "straddling_windows_skipped": 4,
+    "frames_per_window": 100
+  },
+  "calibration_fit_error": {
+    "errors": 6,
+    "total": 96,
+    "accuracy": 0.9375
+  },
+  "severity_reachability": {
+    "reachable": true,
+    "max_change": 2,
+    "span": [
+      "low",
+      "high"
+    ],
+    "levels": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "trigger_level": "low",
+    "severity_delta": 1
+  },
+  "trigger_index": 1,
+  "model_quality_validated": false,
+  "metric": "pooled pixel MSE / PSNR / SSIM + seam error",
+  "limitation": [
+    "The proxy diagnoses only dark/noise from pixel statistics; these numbers do not transfer to the Qwen Identifier.",
+    "With the offline Router the plan is the agenda order, so the executed order cannot change between rungs and `reordered` is structurally zero. Offline separates the rungs on `observed`, `triggered` and Router cost only; an order-effect claim needs an online backend (--router-backend)."
+  ],
+  "cases": 4,
+  "disk": {
+    "per_case_mb": 213.1,
+    "planned_mb": 3410.1,
+    "allowed_mb": 2652367.2,
+    "free_mb": 2947074.7
+  },
+  "rung": "R0"
+}

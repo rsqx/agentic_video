@@ -1,0 +1,183 @@
+{
+  "moved_paths": [
+    "src/pipeline",
+    "src/exploration",
+    "src/executor",
+    "src/dataset",
+    "src/evaluation",
+    "src/llm/gpt4.py",
+    "src/llm/depictqa.py",
+    "src/llm/llama.py",
+    "src/llm/local_model.py",
+    "src/utils/img_tree.py",
+    "src/utils/scorer.py",
+    "src/utils/custom_types.py"
+  ],
+  "files": [
+    {
+      "path": "src/pipeline/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/pipeline/infer.py",
+      "sha256": "a51097bfe58b33efe0cd2ea6439033c00b6d61d9cef7c6cf08fb61919489e4dc"
+    },
+    {
+      "path": "src/pipeline/iragent.py",
+      "sha256": "67863ac30426af09fa64bb48ce2ce5d8fbd46dae03195ee4c38d677b8ebe225f"
+    },
+    {
+      "path": "src/pipeline/prompts.py",
+      "sha256": "57d867c960adaac998fee0f2c92c23394daf6d3b55388f8ffee2dfb6b4169319"
+    },
+    {
+      "path": "src/exploration/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/exploration/distill.py",
+      "sha256": "d8fc0aa437bf3220270f5f5c6475dda77df7d80a57947004d2a1fd259e0483a9"
+    },
+    {
+      "path": "src/exploration/exhaust_seq.py",
+      "sha256": "25cbb91a4fa0361d3146efc3975b6c4bee757ffd5d857eadb0cf88f82dbf079e"
+    },
+    {
+      "path": "src/exploration/explore.py",
+      "sha256": "53a3536fdce0cf118ad90e5f0be868eaaab98d462b6c75cf944b4ce0585af8fa"
+    },
+    {
+      "path": "src/exploration/playground.py",
+      "sha256": "87f47be51fd8fc9c5c878830871666b131ffa79c384e85d9035361279d80d14f"
+    },
+    {
+      "path": "src/executor/__init__.py",
+      "sha256": "8ef93cb0f861e870df86caa23f246efdcb12f535fcea07e0bc88c130e1593dea"
+    },
+    {
+      "path": "src/executor/brightening/__init__.py",
+      "sha256": "f008ffa36ba8981aa2c840d03f27a2de89b12d5702a43469c173cd65133b8905"
+    },
+    {
+      "path": "src/executor/defocus_deblurring/__init__.py",
+      "sha256": "64ad52a994ec69eec80652ee50d7acee5e9ee950dd8f296e1e610e0650647693"
+    },
+    {
+      "path": "src/executor/dehazing/__init__.py",
+      "sha256": "ad939bf413bc5d8dbc518611ebc0a3cc6895cea03faf20e9522ade92c96e7276"
+    },
+    {
+      "path": "src/executor/dehazing/configs/xrestormer.yml",
+      "sha256": "0146c8634a6425ca6e874f7c05bce2c507dda1c623e1902407997b7cc84cc807"
+    },
+    {
+      "path": "src/executor/denoising/__init__.py",
+      "sha256": "bbdf17103d81f42d20ed3aa03daf509278a1356538f5d0627121fe7897d9edbf"
+    },
+    {
+      "path": "src/executor/denoising/configs/xrestormer.yml",
+      "sha256": "023e7741b631e958aa9286b9ac5a74cd7db214818442f8c9e48adc0d932db2ec"
+    },
+    {
+      "path": "src/executor/deraining/__init__.py",
+      "sha256": "4e03f0afb1f7b6a36900accdbba1a2624aae76ad5dfd11dd489ba9bee8707fa2"
+    },
+    {
+      "path": "src/executor/deraining/configs/xrestormer.yml",
+      "sha256": "5d1b4a302f659ac58f8fb09bbb1249a780c67488db9574b3e6ec76095c9beec9"
+    },
+    {
+      "path": "src/executor/jpeg_compression_artifact_removal/__init__.py",
+      "sha256": "a0c81cf5544dda52d7bd070c88299b7d154c2d3931bce6404284bdda3bea2278"
+    },
+    {
+      "path": "src/executor/motion_deblurring/__init__.py",
+      "sha256": "f1ae29772dfc17813629b5eca8215fbc2dc5fab5fa2b30adb4b820bc5aa1962c"
+    },
+    {
+      "path": "src/executor/motion_deblurring/configs/xrestormer.yml",
+      "sha256": "28f97fc50f17bcb89c3baf20b540d98d4a6b0d373a8710da0833bb82e5e5cd5e"
+    },
+    {
+      "path": "src/executor/multitask_tools.py",
+      "sha256": "4cf525ff925839cd81e35f849a0a482db727a721f7d05ee9cf1c62a243416908"
+    },
+    {
+      "path": "src/executor/super_resolution/__init__.py",
+      "sha256": "e939481386dac6f70550957f0b3eebfde8415b904b832c0fb9ac28d919a0c4c3"
+    },
+    {
+      "path": "src/executor/super_resolution/configs/diffbir.yml",
+      "sha256": "fa4d0c5496646708b152b6f5aa9cc313f00c25e40e5fe8958e188e154a8e1131"
+    },
+    {
+      "path": "src/executor/super_resolution/configs/hat.yml",
+      "sha256": "90a32f6e8699e5c29a024c84172242eb26079533b5bab54af6b8c33104ddc154"
+    },
+    {
+      "path": "src/executor/super_resolution/configs/xrestormer.yml",
+      "sha256": "e5e2b9e5a6c1fa198f6c912850810d7e739a04520e5a16661a1fcc84097ebb15"
+    },
+    {
+      "path": "src/executor/tool.py",
+      "sha256": "7610a22ccb3b903a3a381de3d562526a933494bff067b851d2be7e6cd0181aae"
+    },
+    {
+      "path": "src/dataset/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/dataset/add_single_degradation.py",
+      "sha256": "c97450a05acb805e59291a1335a743c77eca3db36f26a444b4033c7f6fe6369c"
+    },
+    {
+      "path": "src/dataset/synthesize.py",
+      "sha256": "6ba3b908d341a35ef11c59a779e8a68fce0589fb248f0044830d386826d08728"
+    },
+    {
+      "path": "src/evaluation/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/evaluation/compare_methods.py",
+      "sha256": "a246b8656744649ed5adfd5f482491f89006ef7bec1ce9923b5971a1da3d856a"
+    },
+    {
+      "path": "src/evaluation/compute_scores.py",
+      "sha256": "ce1a35f9f110a67c4581885f631dae6c283e438bcaf2749199fb9d19fa440548"
+    },
+    {
+      "path": "src/llm/gpt4.py",
+      "sha256": "2631417b1cc71c7d0268e72c553f034ee844da2a082749e1437d1185ca73933e"
+    },
+    {
+      "path": "src/llm/depictqa.py",
+      "sha256": "dc0d1c32b0c2c6bea8c9884162b5cb0a35232cf5fea3d662083750652f878e85"
+    },
+    {
+      "path": "src/llm/llama.py",
+      "sha256": "a29b15732cff812336ea39d61bf8f0c77892ce616c997388a6e47511ab8f4778"
+    },
+    {
+      "path": "src/llm/local_model.py",
+      "sha256": "04b5d6ddb46581ea06b52d1a1b7ec21c4961aec50889a9d112848598ced5283a"
+    },
+    {
+      "path": "src/utils/img_tree.py",
+      "sha256": "575425b54db03eb983de4e7a1949d964f984d832bb5dbf5a06fb10dd895128b0"
+    },
+    {
+      "path": "src/utils/scorer.py",
+      "sha256": "b6eee989575ee17d2cbf9e38fbab0a996b54a5260ae205246c718c08facab830"
+    },
+    {
+      "path": "src/utils/custom_types.py",
+      "sha256": "a14d0c71078c5ba0c58d6d88ca786920be8825cdb8d3d8892e09876bf53226f5"
+    }
+  ],
+  "originals": [
+    "src/llm/__init__.py",
+    "src/baseline/tools/__init__.py",
+    "tests/test_pipeline.py"
+  ]
+}

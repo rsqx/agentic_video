@@ -1,0 +1,28 @@
+{
+  "tools": 2,
+  "available": 1,
+  "results": [
+    {
+      "tool": "realbasicvsr",
+      "status": "unavailable",
+      "reason": "realbasicvsr inference failed: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 228, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 98, in main\n    run_video_worker(args.name, cfg, args.input, args.output)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 342, in run_video_worker\n    outputs = restore_video(name, cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 126, in restore_video\n    model = load_model(name, cfg)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 178, in load_model\n    state = torch.load(resolve_path(cfg[\"checkpoint\"]), map_location=\"cpu\", weights_only=True)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/serialization.py\", line 788, in load\n    raise pickle.UnpicklingError(UNSAFE_MESSAGE + str(e)) from None\n_pickle.UnpicklingError: Weights only load failed. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution.Do it only if you get the file from a trusted source. WeightsUnpickler error: Unsupported operand 71\n",
+      "error_type": "RuntimeError",
+      "tasks": [
+        "super-resolution"
+      ],
+      "seconds": 4.805222979048267,
+      "checked_at": "2026-10-16T11:12:04.316226+00:00"
+    },
+    {
+      "tool": "griddehaze",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "dehazing"
+      ],
+      "seconds": 6.883121201070026,
+      "checked_at": "2026-10-16T11:12:11.199674+00:00"
+    }
+  ],
+  "quality_validated": false
+}

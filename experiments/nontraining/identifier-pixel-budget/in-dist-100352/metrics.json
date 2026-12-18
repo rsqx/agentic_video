@@ -1,0 +1,406 @@
+{
+  "samples": 200,
+  "parse_failures": 0,
+  "exact_match": 1.0,
+  "severity_accuracy": 1.0,
+  "confusion_columns": [
+    "very low",
+    "low",
+    "medium",
+    "high",
+    "very high",
+    "invalid"
+  ],
+  "per_category": {
+    "noise": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "active_severity_accuracy": 1.0,
+      "ordinal_mae_valid_only": 0.0,
+      "confusion": [
+        [
+          164,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ]
+      ]
+    },
+    "compression": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "active_severity_accuracy": 1.0,
+      "ordinal_mae_valid_only": 0.0,
+      "confusion": [
+        [
+          180,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ]
+      ]
+    },
+    "blur": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "active_severity_accuracy": 1.0,
+      "ordinal_mae_valid_only": 0.0,
+      "confusion": [
+        [
+          164,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ]
+      ]
+    },
+    "dark": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "active_severity_accuracy": 1.0,
+      "ordinal_mae_valid_only": 0.0,
+      "confusion": [
+        [
+          164,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ]
+      ]
+    },
+    "low resolution": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "active_severity_accuracy": 1.0,
+      "ordinal_mae_valid_only": 0.0,
+      "confusion": [
+        [
+          165,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0
+        ]
+      ]
+    },
+    "low frame rate": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "active_severity_accuracy": 1.0,
+      "ordinal_mae_valid_only": 0.0,
+      "confusion": [
+        [
+          184,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ]
+      ]
+    },
+    "rain": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "active_severity_accuracy": 1.0,
+      "ordinal_mae_valid_only": 0.0,
+      "confusion": [
+        [
+          168,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0
+        ]
+      ]
+    },
+    "haze": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "active_severity_accuracy": 1.0,
+      "ordinal_mae_valid_only": 0.0,
+      "confusion": [
+        [
+          168,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  "manifest": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/test.jsonl",
+  "config": "/data1/rrj/code/agentic_video/experiments/nontraining/identifier-pixel-budget/configs/identifier-100352.yaml",
+  "smoke_run": true,
+  "training_smoke_run": null,
+  "evaluation_subset": true,
+  "source_isolation_checked": true
+}

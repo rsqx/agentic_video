@@ -1,0 +1,354 @@
+[
+  {
+    "budget": 100352,
+    "case_id": "aerobatics_noise_medium_000",
+    "declared": "medium",
+    "operations": [
+      "noise"
+    ],
+    "reported": {
+      "noise": "low"
+    },
+    "fires": false,
+    "full": {
+      "noise": "low",
+      "compression": "very low",
+      "blur": "very low",
+      "dark": "very low",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 100352,
+    "case_id": "chamaleon_blur_medium_000",
+    "declared": "medium",
+    "operations": [
+      "blur"
+    ],
+    "reported": {
+      "blur": "low"
+    },
+    "fires": false,
+    "full": {
+      "noise": "very low",
+      "compression": "very low",
+      "blur": "low",
+      "dark": "very low",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 100352,
+    "case_id": "golf_compression_medium_000",
+    "declared": "medium",
+    "operations": [
+      "compression"
+    ],
+    "reported": {
+      "compression": "medium"
+    },
+    "fires": true,
+    "full": {
+      "noise": "very low",
+      "compression": "medium",
+      "blur": "very low",
+      "dark": "very low",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 100352,
+    "case_id": "gym_dark_medium_000",
+    "declared": "medium",
+    "operations": [
+      "dark"
+    ],
+    "reported": {
+      "dark": "medium"
+    },
+    "fires": true,
+    "full": {
+      "noise": "very low",
+      "compression": "very low",
+      "blur": "very low",
+      "dark": "medium",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 147456,
+    "case_id": "aerobatics_noise_medium_000",
+    "declared": "medium",
+    "operations": [
+      "noise"
+    ],
+    "reported": {
+      "noise": "low"
+    },
+    "fires": false,
+    "full": {
+      "noise": "low",
+      "compression": "very low",
+      "blur": "very low",
+      "dark": "very low",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 147456,
+    "case_id": "chamaleon_blur_medium_000",
+    "declared": "medium",
+    "operations": [
+      "blur"
+    ],
+    "reported": {
+      "blur": "low"
+    },
+    "fires": false,
+    "full": {
+      "noise": "very low",
+      "compression": "very low",
+      "blur": "low",
+      "dark": "very low",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 147456,
+    "case_id": "golf_compression_medium_000",
+    "declared": "medium",
+    "operations": [
+      "compression"
+    ],
+    "reported": {
+      "compression": "medium"
+    },
+    "fires": true,
+    "full": {
+      "noise": "very low",
+      "compression": "medium",
+      "blur": "very low",
+      "dark": "very low",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 147456,
+    "case_id": "gym_dark_medium_000",
+    "declared": "medium",
+    "operations": [
+      "dark"
+    ],
+    "reported": {
+      "dark": "medium"
+    },
+    "fires": true,
+    "full": {
+      "noise": "very low",
+      "compression": "very low",
+      "blur": "very low",
+      "dark": "medium",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 200704,
+    "case_id": "aerobatics_noise_medium_000",
+    "declared": "medium",
+    "operations": [
+      "noise"
+    ],
+    "reported": {
+      "noise": "low"
+    },
+    "fires": false,
+    "full": {
+      "noise": "low",
+      "compression": "very low",
+      "blur": "very low",
+      "dark": "very low",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 200704,
+    "case_id": "chamaleon_blur_medium_000",
+    "declared": "medium",
+    "operations": [
+      "blur"
+    ],
+    "reported": {
+      "blur": "low"
+    },
+    "fires": false,
+    "full": {
+      "noise": "very low",
+      "compression": "very low",
+      "blur": "low",
+      "dark": "very low",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 200704,
+    "case_id": "golf_compression_medium_000",
+    "declared": "medium",
+    "operations": [
+      "compression"
+    ],
+    "reported": {
+      "compression": "medium"
+    },
+    "fires": true,
+    "full": {
+      "noise": "very low",
+      "compression": "medium",
+      "blur": "very low",
+      "dark": "very low",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 200704,
+    "case_id": "gym_dark_medium_000",
+    "declared": "medium",
+    "operations": [
+      "dark"
+    ],
+    "reported": {
+      "dark": "medium"
+    },
+    "fires": true,
+    "full": {
+      "noise": "very low",
+      "compression": "very low",
+      "blur": "very low",
+      "dark": "medium",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 275000,
+    "case_id": "aerobatics_noise_medium_000",
+    "declared": "medium",
+    "operations": [
+      "noise"
+    ],
+    "reported": {
+      "noise": "medium"
+    },
+    "fires": true,
+    "full": {
+      "noise": "medium",
+      "compression": "very low",
+      "blur": "very low",
+      "dark": "very low",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 275000,
+    "case_id": "chamaleon_blur_medium_000",
+    "declared": "medium",
+    "operations": [
+      "blur"
+    ],
+    "reported": {
+      "blur": "medium"
+    },
+    "fires": true,
+    "full": {
+      "noise": "very low",
+      "compression": "very low",
+      "blur": "medium",
+      "dark": "very low",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 275000,
+    "case_id": "golf_compression_medium_000",
+    "declared": "medium",
+    "operations": [
+      "compression"
+    ],
+    "reported": {
+      "compression": "medium"
+    },
+    "fires": true,
+    "full": {
+      "noise": "very low",
+      "compression": "medium",
+      "blur": "very low",
+      "dark": "very low",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  },
+  {
+    "budget": 275000,
+    "case_id": "gym_dark_medium_000",
+    "declared": "medium",
+    "operations": [
+      "dark"
+    ],
+    "reported": {
+      "dark": "medium"
+    },
+    "fires": true,
+    "full": {
+      "noise": "very low",
+      "compression": "very low",
+      "blur": "very low",
+      "dark": "medium",
+      "low resolution": "very low",
+      "low frame rate": "very low",
+      "rain": "very low",
+      "haze": "very low"
+    }
+  }
+]

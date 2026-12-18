@@ -1,0 +1,626 @@
+{
+  "input": "/data1/rrj/code/agentic_video/data/benchmark/local-restoration-reds-temporal-v1/inputs/039__dark_to_noise_aligned",
+  "output": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds-temporal-v1-20261204/ablation/A/linear/039__dark_to_noise_aligned/039__dark_to_noise_aligned/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds-temporal-v1-20261204/ablation/A/linear/039__dark_to_noise_aligned/039__dark_to_noise_aligned/result_frames",
+  "execution_mode": "linear",
+  "quality_validated": false,
+  "mode": "stub_agents",
+  "status": "complete",
+  "initial_plan": [
+    "brightening",
+    "denoising"
+  ],
+  "plan_source": "local",
+  "task_severities": {
+    "brightening": "medium",
+    "denoising": "medium"
+  },
+  "core_range": null,
+  "completed_tasks": [
+    "brightening",
+    "denoising"
+  ],
+  "infeasible_tasks": [],
+  "task_order": {
+    "policy": "router",
+    "seed": null,
+    "changes_order_only": true,
+    "agenda": [
+      "brightening",
+      "denoising"
+    ],
+    "planned_order": [
+      "brightening",
+      "denoising"
+    ],
+    "policy_record": {
+      "policy": "router",
+      "changes_order_only": true,
+      "affects": [
+        "task_order"
+      ],
+      "fixed": [
+        "diagnosis",
+        "task_set",
+        "candidate_tools",
+        "budget",
+        "reflection",
+        "rollback",
+        "reschedule"
+      ],
+      "effective_order": [
+        "brightening",
+        "denoising"
+      ]
+    },
+    "executed_order": [
+      "brightening",
+      "denoising"
+    ]
+  },
+  "experience": {
+    "domain": null,
+    "kind": "disabled"
+  },
+  "pending_tasks": [],
+  "trials": [
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "proxy_clip_gain",
+      "seconds": {
+        "tool": 0.17606905801221728,
+        "assessor": 0.09293658891692758
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "very low",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "raw_score": 81.29109481528954,
+        "quality_0_100": 81.29109481528954,
+        "severity": "very low"
+      }
+    },
+    {
+      "round": 2,
+      "task": "denoising",
+      "tool": "proxy_bilateral",
+      "seconds": {
+        "tool": 0.12897991901263595,
+        "assessor": 0.09565044508781284
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "very low",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "raw_score": 84.0826810201009,
+        "quality_0_100": 84.0826810201009,
+        "severity": "very low"
+      }
+    }
+  ],
+  "evaluations": [
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "very low"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ]
+  ],
+  "frame_count": 48,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 48,
+  "endpoint_span_seconds": 1.9583333333333333,
+  "identifier_schema": "video8",
+  "closed_loop_protocol": "engineering",
+  "protocol_resolution": {
+    "protocol": "engineering",
+    "acceptance": "identifier",
+    "execution_mode": "linear",
+    "with_rollback": false,
+    "with_reschedule": false,
+    "rollback_recovers_best": true
+  },
+  "state_transitions": [],
+  "budget": null,
+  "budget_exhausted": false,
+  "call_counts": {
+    "identifier": 1,
+    "router": 1,
+    "router_schedule": 1,
+    "assessor": 2
+  },
+  "timing": {
+    "total_seconds": 9.344868476036936,
+    "stages": {
+      "read_media": 3.7959867619210854,
+      "identifier_initial": 0.7512268010759726,
+      "router": 1.57100148499012e-05,
+      "tool": 0.30504897702485323,
+      "assessor": 0.18858703400474042
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

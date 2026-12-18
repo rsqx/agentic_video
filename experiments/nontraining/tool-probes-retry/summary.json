@@ -1,0 +1,178 @@
+{
+  "tools": 13,
+  "available": 10,
+  "results": [
+    {
+      "tool": "hat",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "super-resolution"
+      ],
+      "seconds": 20.213759185979143,
+      "checked_at": "2026-10-16T10:57:35.640361+00:00"
+    },
+    {
+      "tool": "realbasicvsr",
+      "status": "unavailable",
+      "reason": "realbasicvsr inference failed: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.\n  warnings.warn(\nusage: inference_realbasicvsr.py [-h] [--max_seq_len MAX_SEQ_LEN]\n                                 [--is_save_as_png IS_SAVE_AS_PNG] [--fps FPS]\n                                 config checkpoint input_dir output_dir\ninference_realbasicvsr.py: error: argument --is_save_as_png: expected one argument\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 228, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 136, in main\n    subprocess.run(cmd, cwd=repo, check=True, env=env)\n  File \"/data1/rrj/conda_envs/mmcv-env/lib/python3.10/subprocess.py\", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/video-legacy/bin/python', '/data1/rrj/code/agentic_video/external/RealBasicVSR/inference_realbasicvsr.py', '/data1/rrj/code/agentic_video/external/RealBasicVSR/configs/realbasicvsr_x4.py', '/data0/rrj/checkpoints/realbasicvsr/RealBasicVSR_x4.pth', '/tmp/baseline-local-jxw47_bj/input', '/tmp/baseline-local-jxw47_bj/output', '--is_save_as_png']' returned non-zero exit status 2.\n",
+      "error_type": "RuntimeError",
+      "tasks": [
+        "super-resolution"
+      ],
+      "seconds": 3.5843406189233065,
+      "checked_at": "2026-10-16T10:57:39.225109+00:00"
+    },
+    {
+      "tool": "realesrgan",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        256,
+        256,
+        3
+      ],
+      "tasks": [
+        "super-resolution"
+      ],
+      "seconds": 13.370006669079885,
+      "checked_at": "2026-10-16T10:57:52.595348+00:00"
+    },
+    {
+      "tool": "basicvsrpp",
+      "status": "unavailable",
+      "reason": "basicvsrpp inference failed: init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n  File \"<frozen importlib._bootstrap>\", line 1050, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1027, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 992, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1050, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1027, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 992, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1050, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1027, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 992, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1050, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1027, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 992, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1050, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1027, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1006, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 688, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 883, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/data1/rrj/code/agentic_video/external/BasicVSR_PlusPlus/mmedit/__init__.py\", line 30, in <module>\n    assert (mmcv_min_version <= mmcv_version <= mmcv_max_version), \\\nAssertionError: mmcv==1.7.2 is used but incompatible. Please install mmcv-full>=(1, 3, 13, 0, 0, 0), <=(1, 6, 0, 0, 0, 0).\n",
+      "tasks": [
+        "super-resolution",
+        "video_super_resolution"
+      ],
+      "seconds": 2.843113168841228,
+      "checked_at": "2026-10-16T10:57:55.438677+00:00"
+    },
+    {
+      "tool": "nafnet",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "denoising"
+      ],
+      "seconds": 10.90567501517944,
+      "checked_at": "2026-10-16T10:58:06.344631+00:00"
+    },
+    {
+      "tool": "drbnet",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "tasks": [
+        "defocus deblurring"
+      ],
+      "seconds": 12.704308830900118,
+      "checked_at": "2026-10-16T10:58:19.049195+00:00"
+    },
+    {
+      "tool": "dehazeformer",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "dehazing",
+        "video_dehazing"
+      ],
+      "seconds": 10.443635917967185,
+      "checked_at": "2026-10-16T10:58:29.493380+00:00"
+    },
+    {
+      "tool": "mirnet",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "low_light_enhancement"
+      ],
+      "seconds": 7.482145508052781,
+      "checked_at": "2026-10-16T10:58:36.975858+00:00"
+    },
+    {
+      "tool": "avernet",
+      "status": "unavailable",
+      "reason": "avernet inference failed: _bootstrap>\", line 992, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1050, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1027, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 992, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1050, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1027, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1006, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 688, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 883, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/data1/rrj/code/agentic_video/external/AverNet/basicsr/__init__.py\", line 2, in <module>\n    from .data import *\n  File \"/data1/rrj/code/agentic_video/external/AverNet/basicsr/data/__init__.py\", line 22, in <module>\n    _dataset_modules = [importlib.import_module(f'basicsr.data.{file_name}') for file_name in dataset_filenames]\n  File \"/data1/rrj/code/agentic_video/external/AverNet/basicsr/data/__init__.py\", line 22, in <listcomp>\n    _dataset_modules = [importlib.import_module(f'basicsr.data.{file_name}') for file_name in dataset_filenames]\n  File \"/data1/rrj/conda_envs/mmcv-env/lib/python3.10/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n  File \"/data1/rrj/code/agentic_video/external/AverNet/basicsr/data/video_test_dataset.py\", line 6, in <module>\n    from basicsr.data.data_util import duf_downsample, generate_frame_indices, read_img_seq, read_img_seq_iqa\n  File \"/data1/rrj/code/agentic_video/external/AverNet/basicsr/data/data_util.py\", line 9, in <module>\n    from pyiqa.utils.img_util import imread2tensor\nModuleNotFoundError: No module named 'pyiqa'\n",
+      "tasks": [
+        "all_in_one",
+        "video_decompression"
+      ],
+      "seconds": 3.88015044410713,
+      "checked_at": "2026-10-16T10:58:40.856283+00:00"
+    },
+    {
+      "tool": "rvrt_denoise_davis",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        256,
+        256,
+        3
+      ],
+      "tasks": [
+        "video_denoising"
+      ],
+      "seconds": 10.405590717913583,
+      "checked_at": "2026-10-16T10:58:51.262183+00:00"
+    },
+    {
+      "tool": "rvrt_deblur_dvd",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        256,
+        256,
+        3
+      ],
+      "tasks": [
+        "video_deblurring"
+      ],
+      "seconds": 8.718790433835238,
+      "checked_at": "2026-10-16T10:58:59.981161+00:00"
+    },
+    {
+      "tool": "rvrt_deblur_gopro",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        256,
+        256,
+        3
+      ],
+      "tasks": [
+        "video_deblurring"
+      ],
+      "seconds": 10.184088530018926,
+      "checked_at": "2026-10-16T10:59:10.165464+00:00"
+    },
+    {
+      "tool": "vrt_denoise",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "tasks": [
+        "denoising",
+        "video_denoising"
+      ],
+      "seconds": 11.72186790802516,
+      "checked_at": "2026-10-16T10:59:21.887582+00:00"
+    }
+  ],
+  "quality_validated": false
+}

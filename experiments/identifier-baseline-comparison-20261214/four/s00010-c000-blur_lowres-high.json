@@ -1,0 +1,307 @@
+{
+  "id": "s00010-c000-blur_lowres-high",
+  "source_id": "012",
+  "operations": [
+    "blur",
+    "low resolution"
+  ],
+  "severity": "high",
+  "input_mse": [
+    486.39471435546875,
+    487.42059326171875,
+    510.8564046223958,
+    527.537174931279,
+    526.0932504159433,
+    522.7356160481771,
+    515.1484668872974,
+    517.2962827329283,
+    544.169822410301,
+    546.6123408564815,
+    550.8181581850405,
+    554.564697265625,
+    566.7795997902199,
+    559.1662326388889,
+    565.1624936704283,
+    573.9809321650753,
+    579.8967782479746,
+    590.3579282407408,
+    603.7299691659433,
+    606.0637048791956,
+    618.2927268699364,
+    625.7148957429109,
+    627.156164098669,
+    614.3426423249422,
+    607.6061650028935,
+    587.0758893048322,
+    582.7546816225405,
+    566.3728569878472,
+    565.9704476815683,
+    557.1836367006655,
+    561.583905255353,
+    555.2180763527199,
+    563.784014666522,
+    571.0525806568287,
+    579.3495980721933,
+    580.2477914315683,
+    593.2219012225115,
+    601.1003621419271,
+    615.2755940755209,
+    619.7965336552372,
+    616.4625424985533,
+    607.3697826244213,
+    592.7308304398148,
+    566.6614605938947,
+    544.6067482277199,
+    537.1973176179109,
+    551.1381632486979,
+    553.6383440936053,
+    552.5859804506655,
+    556.784265588831,
+    551.7642234519676,
+    552.8824779369213,
+    543.0754846643518,
+    539.8940746166088,
+    529.9662136501736,
+    514.7971033166956,
+    497.42143871166087,
+    480.30871808087386,
+    463.54526774088544,
+    444.0206683123553,
+    442.2699607566551,
+    445.48759403935185,
+    438.3480970594618,
+    430.26435230396413
+  ],
+  "output_mse": [
+    449.0398898654514,
+    453.3420319733796,
+    473.9171413845486,
+    501.36662914134837,
+    483.1737309208623,
+    514.4365980360243,
+    509.173016583478,
+    515.0102199978298,
+    523.1663773148148,
+    522.275132921007,
+    528.0018310546875,
+    536.0274138274016,
+    572.8136506257234,
+    562.8034509729456,
+    552.2207234700521,
+    585.7699607566551,
+    554.8925894278067,
+    561.3374792028357,
+    576.304377803096,
+    597.99740713614,
+    602.0590142144097,
+    603.5570249204283,
+    581.5213939525463,
+    574.0515521014178,
+    556.4994032118055,
+    545.6832546657986,
+    537.960435655382,
+    523.8514901620371,
+    463.25679976851853,
+    452.384765625,
+    536.2864357277199,
+    528.202227557147,
+    541.7502418800636,
+    545.6282958984375,
+    525.8729948820891,
+    542.5487761320891,
+    564.3218067310474,
+    582.8573043258102,
+    603.7400083188658,
+    613.4670862268518,
+    620.539227520978,
+    603.1291097005209,
+    584.7245845088253,
+    564.4803512008102,
+    573.2228416160301,
+    575.8354514793114,
+    598.6164731626158,
+    598.0993064597801,
+    596.0662186234085,
+    602.9912448459202,
+    595.3894856770834,
+    600.7240758825232,
+    603.8077844690393,
+    615.7741857458044,
+    590.9776114004629,
+    559.2376505533854,
+    535.8945809823496,
+    519.921954119647,
+    524.9975269458912,
+    500.8759675202546,
+    465.48923972800924,
+    448.94044099030674,
+    435.84535499855326,
+    440.00855848524304
+  ],
+  "status": "complete",
+  "evaluations": [
+    [
+      [
+        "noise",
+        "none"
+      ],
+      [
+        "compression",
+        "none"
+      ],
+      [
+        "blur",
+        "high"
+      ],
+      [
+        "dark",
+        "none"
+      ],
+      [
+        "low resolution",
+        "high"
+      ],
+      [
+        "low frame rate",
+        "none"
+      ],
+      [
+        "rain",
+        "none"
+      ],
+      [
+        "haze",
+        "none"
+      ]
+    ]
+  ],
+  "initial_plan": [
+    "motion deblurring",
+    "super-resolution"
+  ],
+  "completed_tasks": [
+    "motion deblurring",
+    "super-resolution"
+  ],
+  "infeasible_tasks": [],
+  "trials": [
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "vrt_deblur",
+      "availability": {
+        "tool": "vrt_deblur",
+        "status": "ready_unverified",
+        "reason": "Assets found; use --probe to verify model loading"
+      },
+      "seconds": {
+        "tool": 6.350846866000211
+      },
+      "worker_cleanup": {
+        "tool": "vrt_deblur",
+        "pgid": 3557294,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "vrt_deblur inference failed: ^\n  File \"/data1/rrj/code/prebuilt_models/VRT-main/models/network_vrt.py\", line 810, in forward_part1\n    attn_windows = self.attn(x_windows, mask=attn_mask)  # B*nW, Wd*Wh*Ww, C\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/prebuilt_models/VRT-main/models/network_vrt.py\", line 643, in forward\n    qkv = self.qkv_mut(x + self.position_bias.repeat(1, 2, 1)).reshape(B_, N, 3, self.num_heads,\n                       ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nRuntimeError: The size of tensor a (96) must match the size of tensor b (128) at non-singleton dimension 1\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 302, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 226, in main\n    _run_restoration_cli(cmd, repo, cfg, output, env, fps)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 98, in _run_restoration_cli\n    subprocess.run(cmd, cwd=work, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/VRT-main/main_test_vrt.py', '--task', '006_VRT_videodeblurring_GoPro', '--folder_lq', '/tmp/baseline-local-yiuu2b52/input', '--save_result', '--num_workers', '0', '--tile', '40', '64', '64', '--tile_overlap', '2', '8', '8']' returned non-zero exit status 1.\n"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_dvd",
+      "availability": {
+        "tool": "rvrt_deblur_dvd",
+        "status": "ready_unverified",
+        "reason": "Assets found; use --probe to verify model loading"
+      },
+      "seconds": {
+        "tool": 7.165567910997197,
+        "assessor": 7.395201828330755e-05
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_deblur_dvd",
+        "pgid": 3557737,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      }
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "vrt_sr",
+      "availability": {
+        "tool": "vrt_sr",
+        "status": "ready_unverified",
+        "reason": "Assets found; use --probe to verify model loading"
+      },
+      "seconds": {
+        "tool": 6.953688409994356
+      },
+      "worker_cleanup": {
+        "tool": "vrt_sr",
+        "pgid": 3558277,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "vrt_sr inference failed:  File \"/data1/rrj/code/prebuilt_models/VRT-main/models/network_vrt.py\", line 810, in forward_part1\n    attn_windows = self.attn(x_windows, mask=attn_mask)  # B*nW, Wd*Wh*Ww, C\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/prebuilt_models/VRT-main/models/network_vrt.py\", line 643, in forward\n    qkv = self.qkv_mut(x + self.position_bias.repeat(1, 2, 1)).reshape(B_, N, 3, self.num_heads,\n                       ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nRuntimeError: The size of tensor a (96) must match the size of tensor b (128) at non-singleton dimension 1\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 302, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 226, in main\n    _run_restoration_cli(cmd, repo, cfg, output, env, fps)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 98, in _run_restoration_cli\n    subprocess.run(cmd, cwd=work, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/VRT-main/main_test_vrt.py', '--task', '003_VRT_videosr_bi_Vimeo_7frames', '--folder_lq', '/tmp/baseline-local-_n5ksdvy/input', '--save_result', '--num_workers', '0', '--tile', '40', '64', '64', '--tile_overlap', '2', '8', '8']' returned non-zero exit status 1.\n"
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bi_reds",
+      "availability": {
+        "tool": "rvrt_sr_bi_reds",
+        "status": "ready_unverified",
+        "reason": "Assets found; use --probe to verify model loading"
+      },
+      "seconds": {
+        "tool": 8.949627670022892,
+        "assessor": 5.211998359300196e-05
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_sr_bi_reds",
+        "pgid": 3558521,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      }
+    }
+  ],
+  "alignment": {
+    "spatial": "bicubic_to_gt",
+    "temporal": "native"
+  }
+}

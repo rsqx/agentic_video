@@ -1,0 +1,78 @@
+{
+  "id": "128__dark_pulse",
+  "variant": "linear",
+  "input": "/data1/rrj/code/agentic_video/data/benchmark/local-restoration-reds-temporal-v1/inputs/128__dark_pulse",
+  "gt": "/data1/rrj/code/agentic_video/data/benchmark/local-restoration-reds-temporal-v1/gt/128",
+  "has_reference": true,
+  "order_policy": null,
+  "status": "complete",
+  "config_sha256": "7a30bec7954a7e631bfd84eac78327808260a17bcfd122ca3470e2a93d94ed76",
+  "shot_boundaries": [],
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/local_restoration_proxy_worker.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds-temporal-v1-20261204/ablation/A/linear/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/data/benchmark/local-restoration-reds-temporal-v1/inputs/128__dark_pulse",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds-temporal-v1-20261204/ablation/A/linear/128__dark_pulse"
+  ],
+  "returncode": 0,
+  "pipeline_seconds": 2.968937168014236,
+  "summary": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds-temporal-v1-20261204/ablation/A/linear/128__dark_pulse/128__dark_pulse/summary.json",
+  "timing": {
+    "total_seconds": 2.727361126919277,
+    "stages": {
+      "read_media": 2.0512078220490366,
+      "identifier_initial": 0.13084976898971945,
+      "router": 1.3094046153128147e-05
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  },
+  "trials": [],
+  "mode": "stub_agents",
+  "initial_plan": [],
+  "completed_tasks": [],
+  "pending_tasks": [],
+  "no_op": true,
+  "state_transitions": [],
+  "task_order": {
+    "policy": "router",
+    "seed": null,
+    "changes_order_only": true,
+    "agenda": [],
+    "planned_order": [],
+    "policy_record": {
+      "policy": "router",
+      "changes_order_only": true,
+      "affects": [
+        "task_order"
+      ],
+      "fixed": [
+        "diagnosis",
+        "task_set",
+        "candidate_tools",
+        "budget",
+        "reflection",
+        "rollback",
+        "reschedule"
+      ],
+      "effective_order": []
+    },
+    "executed_order": []
+  },
+  "output_metrics": {
+    "metrics": {
+      "psnr": 24.543209108460026
+    },
+    "mse": 228.43331909179688,
+    "psnr_infinite": false,
+    "reference": "present",
+    "aggregation": "pooled_pixel_mse_per_clip"
+  },
+  "metrics_seconds": 0.3768084169132635
+}

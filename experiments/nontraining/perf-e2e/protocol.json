@@ -1,0 +1,18 @@
+{
+  "manifest": "/data1/rrj/code/agentic_video/experiments/nontraining/perf-manifest/manifest.json",
+  "total_cases": 8,
+  "selected_cases": 8,
+  "variants": [
+    "linear"
+  ],
+  "planned_runs": 8,
+  "subset": false,
+  "tools": null,
+  "offline_router": true,
+  "training": false,
+  "quality_validated": false,
+  "metric_device": "cpu",
+  "alignment": "strict",
+  "sample_stride": 1,
+  "seed": 0
+}

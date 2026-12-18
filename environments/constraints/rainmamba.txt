@@ -1,0 +1,29 @@
+# Verified direct dependencies, 2026-10-16. See ../snapshots/rainmamba.json.
+# Custom extensions must be installed from locally built wheels, never PyPI.
+addict==2.4.0
+av==17.1.0
+causal-conv1d==1.0.0+rainmamba
+einops==0.8.2
+facexlib==0.3.0
+huggingface-hub==0.36.2
+lmdb==3.0.0
+mamba-ssm==1.0.1+rainmamba
+mmcv-full==1.7.2
+ninja==1.11.1.1
+numpy==1.26.4
+opencv-python==4.11.0.86
+packaging==26.3
+Pillow==11.3.0
+PyYAML==6.0.3
+requests==2.34.2
+scikit-image==0.25.2
+scipy==1.15.3
+tensorboard==2.21.0
+timm==0.9.12
+tokenizers==0.15.1
+torch==2.1.1
+torchvision==0.16.1
+tqdm==4.70.1
+transformers==4.37.2
+wheel==0.48.0
+yapf==0.32.0

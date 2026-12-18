@@ -1,0 +1,51 @@
+{
+  "manifest": {
+    "path": "/data0/rrj/datasets/agentic-video-identifier-reds-v2/test.jsonl",
+    "bytes": 2550800,
+    "sha256": "c848f291b5dc37fc9f5b3838503c61c1d303f37061d4a958f95c097e0df9d2d1"
+  },
+  "script": {
+    "path": "/data1/rrj/code/agentic_video/scripts/run/compare_identifier_baselines.py",
+    "bytes": 14777,
+    "sha256": "101fe5bea699b8fefe9129bf1caa0c51bf0c35e2d8d08786cb0c053518c645b6"
+  },
+  "pipeline": {
+    "path": "/data1/rrj/code/agentic_video/configs/moa_vr.yaml",
+    "bytes": 3659,
+    "sha256": "bebcc433ce6e8bdf7b11e670f2847048706bb331f0b4893efb901c6e17965272"
+  },
+  "toolbox": {
+    "path": "/data1/rrj/code/agentic_video/configs/baseline_p0.yaml",
+    "bytes": 27298,
+    "sha256": "0bf9fe26280eb03869faca8af5faa78758ac452ce08b9e721f644d72ffe837e8"
+  },
+  "checkpoints": {
+    "four": {
+      "config": {
+        "path": "/data1/rrj/code/agentic_video/experiments/identifier-qwen-reds236-run2-fourlevel/epoch-010/identifier.yaml",
+        "bytes": 541,
+        "sha256": "3bc61a91930d6b696045a186861c91ee78ca2926e441706fdd8ded3b8fe498ca"
+      },
+      "adapter": {
+        "path": "/data1/rrj/code/agentic_video/experiments/identifier-qwen-reds236-run2-fourlevel/epoch-010/adapter/adapter_model.safetensors",
+        "bytes": 35947552,
+        "sha256": "23ae22190402a328c7431de5a7e313951f9d96fd5127e7a1f3fcc1bcc599dfde"
+      }
+    },
+    "five": {
+      "config": {
+        "path": "/data1/rrj/code/agentic_video/configs/identifier_e011_fivelevel.yaml",
+        "bytes": 830,
+        "sha256": "9ec243b9dce630a813cfdbc6c62dea60b7b69739aadc8263ca9e0d59f72a1720"
+      },
+      "adapter": {
+        "path": "/data1/rrj/code/agentic_video/experiments/identifier-qwen-reds236-run1/epoch-011/adapter/adapter_model.safetensors",
+        "bytes": 35947552,
+        "sha256": "437ef510e8cd293680a72b74caced70d03025ffa6a5b97fcba7524ad0068605d"
+      }
+    }
+  },
+  "mode": "whole clip linear baseline; offline Router; low trigger; real tools; diagnostic Assessor stub",
+  "geometry": "bicubic resize to GT; GIMM target 24 fps; linear fallback if still on retained frames",
+  "psnr": "mean frame RGB PSNR, epsilon 1e-8, then mean across paired clips"
+}

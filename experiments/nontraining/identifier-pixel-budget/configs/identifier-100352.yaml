@@ -1,0 +1,16 @@
+identifier:
+  type: qwen_vl_local
+  schema: video8
+  model_path: /data0/rrj/models/Qwen2.5-VL-7B-Instruct
+  lora_path: /data1/rrj/code/agentic_video/experiments/identifier-qwen-reds236-run1/epoch-011/adapter
+  device: cuda
+  dtype: bfloat16
+  sample_stride: 8
+  max_video_frames: 16
+  reference_fps: 24
+  min_pixels: 3136
+  max_pixels: 100352
+  max_new_tokens: 512
+  max_parse_attempts: 1
+  lora_trainable: true
+  processor_path: /data1/rrj/code/agentic_video/experiments/identifier-qwen-reds236-run1/epoch-011/processor

@@ -1,0 +1,27 @@
+# Verified direct dependencies, 2026-10-17. See ../snapshots/video-legacy.json.
+addict==2.4.0
+av==17.1.0
+basicsr==1.4.2
+cupy-cuda11x==11.6.0
+einops==0.8.2
+facexlib==0.3.0
+future==1.0.0
+lmdb==3.0.0
+mmedit==0.16.0
+mmcv-full==1.7.2
+numpy==1.26.4
+opencv-python==4.11.0.86
+packaging==26.3
+Pillow==11.3.0
+ptflops==0.7.2.2
+PyYAML==6.0.3
+requests==2.34.2
+scikit-image==0.25.2
+scipy==1.15.3
+tb-nightly==2.21.0a20251023
+tensorboard==2.21.0
+thop==0.1.1-2209072238
+torch==1.13.1
+torchvision==0.14.1
+tqdm==4.70.1
+yapf==0.32.0

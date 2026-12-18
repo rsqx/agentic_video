@@ -1,0 +1,846 @@
+{
+  "generated_at": "2026-10-17T11:22:38.359253+00:00",
+  "config": "/data1/rrj/code/agentic_video/configs/baseline_p0.yaml",
+  "sources": [
+    "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-fastllve",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-fastllve-pad",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-fix2",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-fix3",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-padfix",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-padfix2",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-realbasicvsr",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-retry",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-rvrt-consistency"
+  ],
+  "configured_tools": 39,
+  "probed_tools": 39,
+  "available": 39,
+  "unavailable": 0,
+  "missing": 0,
+  "available_tools": [
+    "avernet",
+    "basicvsrpp",
+    "constant_shift",
+    "dehazeformer",
+    "drbnet",
+    "dstnet_bsd",
+    "dstnet_dvd",
+    "dstnet_gopro",
+    "dstnet_gopro_large",
+    "fastllve",
+    "fbcnn_5",
+    "gimmvfi_f_arb",
+    "gimmvfi_r_arb",
+    "griddehaze",
+    "hat",
+    "mapnet",
+    "mirnet",
+    "nafnet",
+    "rainmamba_lwdds",
+    "rainmamba_vidss",
+    "rainmamba_vrds",
+    "realbasicvsr",
+    "realesrgan",
+    "restormer",
+    "restormer_derain",
+    "rqllie_lolv1",
+    "rqllie_lolv2_real",
+    "rqllie_lolv2_syn",
+    "rvrt_deblur_dvd",
+    "rvrt_deblur_gopro",
+    "rvrt_denoise_davis",
+    "rvrt_sr_bd_vimeo",
+    "rvrt_sr_bi_reds",
+    "rvrt_sr_bi_vimeo",
+    "swinir_15",
+    "swinir_jpeg",
+    "vrt_deblur",
+    "vrt_denoise",
+    "vrt_sr"
+  ],
+  "unavailable_tools": [],
+  "missing_tools": [],
+  "unconfigured_tools": [
+    "rainmamba_synall100"
+  ],
+  "tools": {
+    "hat": {
+      "tool": "hat",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "super-resolution"
+      ],
+      "seconds": 20.213759185979143,
+      "checked_at": "2026-10-16T10:57:35.640361+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-retry"
+    },
+    "swinir_15": {
+      "tool": "swinir_15",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "denoising"
+      ],
+      "seconds": 11.308123952941969,
+      "checked_at": "2026-10-16T10:29:35.721273+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "fbcnn_5": {
+      "tool": "fbcnn_5",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "jpeg compression artifact removal"
+      ],
+      "seconds": 6.8826080691069365,
+      "checked_at": "2026-10-16T10:29:58.555032+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "restormer": {
+      "tool": "restormer",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "motion deblurring"
+      ],
+      "seconds": 6.19304494606331,
+      "checked_at": "2026-10-16T10:30:14.588964+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "restormer_derain": {
+      "tool": "restormer_derain",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "deraining"
+      ],
+      "seconds": 7.251259453129023,
+      "checked_at": "2026-10-16T10:30:36.474169+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "drbnet": {
+      "tool": "drbnet",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "tasks": [
+        "defocus deblurring"
+      ],
+      "seconds": 12.704308830900118,
+      "checked_at": "2026-10-16T10:58:19.049195+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-retry"
+    },
+    "dehazeformer": {
+      "tool": "dehazeformer",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "dehazing",
+        "video_dehazing"
+      ],
+      "seconds": 10.443635917967185,
+      "checked_at": "2026-10-16T10:58:29.493380+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-retry"
+    },
+    "constant_shift": {
+      "tool": "constant_shift",
+      "status": "available",
+      "reason": "CPU; no weights",
+      "tasks": [
+        "brightening"
+      ],
+      "seconds": 1.343502663075924e-05,
+      "checked_at": "2026-10-16T10:31:05.906999+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "realbasicvsr": {
+      "tool": "realbasicvsr",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        256,
+        256,
+        3
+      ],
+      "tasks": [
+        "super-resolution"
+      ],
+      "seconds": 9.750414319103584,
+      "checked_at": "2026-10-16T17:12:11.214838+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-padfix2"
+    },
+    "vrt_denoise": {
+      "tool": "vrt_denoise",
+      "status": "available",
+      "reason": "Real three-frame CLI inference at production settings",
+      "checks": [
+        {
+          "input_size": 72,
+          "output_count": 3,
+          "output_shape": [
+            72,
+            72,
+            3
+          ],
+          "fps": 25.0
+        }
+      ],
+      "input_size": 72,
+      "output_count": 3,
+      "output_shape": [
+        72,
+        72,
+        3
+      ],
+      "scale": 1,
+      "fps": 25.0,
+      "tile": null,
+      "tile_overlap": null,
+      "min_input_size": null,
+      "tasks": [
+        "denoising",
+        "video_denoising"
+      ],
+      "seconds": 7.82019510678947,
+      "checked_at": "2026-10-17T11:16:22.242035+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-rvrt-consistency"
+    },
+    "vrt_deblur": {
+      "tool": "vrt_deblur",
+      "status": "available",
+      "reason": "Real three-frame CLI inference at production settings",
+      "checks": [
+        {
+          "input_size": 72,
+          "output_count": 3,
+          "output_shape": [
+            72,
+            72,
+            3
+          ],
+          "fps": 25.0
+        }
+      ],
+      "input_size": 72,
+      "output_count": 3,
+      "output_shape": [
+        72,
+        72,
+        3
+      ],
+      "scale": 1,
+      "fps": 25.0,
+      "tile": null,
+      "tile_overlap": null,
+      "min_input_size": null,
+      "tasks": [
+        "motion deblurring",
+        "video_deblurring"
+      ],
+      "seconds": 6.853614437859505,
+      "checked_at": "2026-10-17T11:16:29.095848+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-rvrt-consistency"
+    },
+    "vrt_sr": {
+      "tool": "vrt_sr",
+      "status": "available",
+      "reason": "Real three-frame CLI inference at production settings",
+      "checks": [
+        {
+          "input_size": 72,
+          "output_count": 3,
+          "output_shape": [
+            288,
+            288,
+            3
+          ],
+          "fps": 25.0
+        }
+      ],
+      "input_size": 72,
+      "output_count": 3,
+      "output_shape": [
+        288,
+        288,
+        3
+      ],
+      "scale": 4,
+      "fps": 25.0,
+      "tile": null,
+      "tile_overlap": null,
+      "min_input_size": null,
+      "tasks": [
+        "super-resolution",
+        "video_super_resolution"
+      ],
+      "seconds": 7.7759974140208215,
+      "checked_at": "2026-10-17T11:16:36.872056+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-rvrt-consistency"
+    },
+    "avernet": {
+      "tool": "avernet",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "all_in_one",
+        "video_decompression"
+      ],
+      "seconds": 10.40018312097527,
+      "checked_at": "2026-10-16T17:12:21.615415+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-padfix2"
+    },
+    "basicvsrpp": {
+      "tool": "basicvsrpp",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "super-resolution",
+        "video_super_resolution"
+      ],
+      "seconds": 10.165253598010167,
+      "checked_at": "2026-10-16T17:12:31.781013+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-padfix2"
+    },
+    "fastllve": {
+      "tool": "fastllve",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "low_light_enhancement"
+      ],
+      "seconds": 5.756721767829731,
+      "checked_at": "2026-10-16T17:34:42.903907+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-fastllve-pad"
+    },
+    "realesrgan": {
+      "tool": "realesrgan",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        256,
+        256,
+        3
+      ],
+      "tasks": [
+        "super-resolution"
+      ],
+      "seconds": 13.370006669079885,
+      "checked_at": "2026-10-16T10:57:52.595348+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-retry"
+    },
+    "nafnet": {
+      "tool": "nafnet",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "denoising"
+      ],
+      "seconds": 10.90567501517944,
+      "checked_at": "2026-10-16T10:58:06.344631+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-retry"
+    },
+    "swinir_jpeg": {
+      "tool": "swinir_jpeg",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "jpeg compression artifact removal"
+      ],
+      "seconds": 9.8403057041578,
+      "checked_at": "2026-10-16T10:30:08.395682+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "mirnet": {
+      "tool": "mirnet",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "low_light_enhancement"
+      ],
+      "seconds": 7.482145508052781,
+      "checked_at": "2026-10-16T10:58:36.975858+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-retry"
+    },
+    "griddehaze": {
+      "tool": "griddehaze",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "dehazing"
+      ],
+      "seconds": 6.883121201070026,
+      "checked_at": "2026-10-16T11:12:11.199674+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-fix3"
+    },
+    "rvrt_sr_bi_reds": {
+      "tool": "rvrt_sr_bi_reds",
+      "status": "available",
+      "reason": "Real three-frame CLI inference at production settings",
+      "checks": [
+        {
+          "input_size": 72,
+          "output_count": 3,
+          "output_shape": [
+            288,
+            288,
+            3
+          ],
+          "fps": 25.0
+        },
+        {
+          "input_size": 32,
+          "output_count": 3,
+          "output_shape": [
+            128,
+            128,
+            3
+          ],
+          "fps": 25.0
+        }
+      ],
+      "input_size": 72,
+      "output_count": 3,
+      "output_shape": [
+        288,
+        288,
+        3
+      ],
+      "scale": 4,
+      "fps": 25.0,
+      "tile": [
+        30,
+        64,
+        64
+      ],
+      "tile_overlap": [
+        2,
+        8,
+        8
+      ],
+      "min_input_size": 40,
+      "tasks": [
+        "video_super_resolution"
+      ],
+      "seconds": 25.836286690086126,
+      "checked_at": "2026-10-17T11:15:10.514676+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-rvrt-consistency"
+    },
+    "rvrt_sr_bi_vimeo": {
+      "tool": "rvrt_sr_bi_vimeo",
+      "status": "available",
+      "reason": "Real three-frame CLI inference at production settings",
+      "checks": [
+        {
+          "input_size": 72,
+          "output_count": 3,
+          "output_shape": [
+            288,
+            288,
+            3
+          ],
+          "fps": 25.0
+        },
+        {
+          "input_size": 32,
+          "output_count": 3,
+          "output_shape": [
+            128,
+            128,
+            3
+          ],
+          "fps": 25.0
+        }
+      ],
+      "input_size": 72,
+      "output_count": 3,
+      "output_shape": [
+        288,
+        288,
+        3
+      ],
+      "scale": 4,
+      "fps": 25.0,
+      "tile": [
+        14,
+        64,
+        64
+      ],
+      "tile_overlap": [
+        2,
+        8,
+        8
+      ],
+      "min_input_size": 40,
+      "tasks": [
+        "video_super_resolution"
+      ],
+      "seconds": 12.905834534903988,
+      "checked_at": "2026-10-17T11:15:23.424627+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-rvrt-consistency"
+    },
+    "rvrt_sr_bd_vimeo": {
+      "tool": "rvrt_sr_bd_vimeo",
+      "status": "available",
+      "reason": "Real three-frame CLI inference at production settings",
+      "checks": [
+        {
+          "input_size": 72,
+          "output_count": 3,
+          "output_shape": [
+            288,
+            288,
+            3
+          ],
+          "fps": 25.0
+        },
+        {
+          "input_size": 32,
+          "output_count": 3,
+          "output_shape": [
+            128,
+            128,
+            3
+          ],
+          "fps": 25.0
+        }
+      ],
+      "input_size": 72,
+      "output_count": 3,
+      "output_shape": [
+        288,
+        288,
+        3
+      ],
+      "scale": 4,
+      "fps": 25.0,
+      "tile": [
+        14,
+        64,
+        64
+      ],
+      "tile_overlap": [
+        2,
+        8,
+        8
+      ],
+      "min_input_size": 40,
+      "tasks": [
+        "video_super_resolution"
+      ],
+      "seconds": 12.65505591291003,
+      "checked_at": "2026-10-17T11:15:36.079931+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-rvrt-consistency"
+    },
+    "rvrt_deblur_dvd": {
+      "tool": "rvrt_deblur_dvd",
+      "status": "available",
+      "reason": "Real three-frame CLI inference at production settings",
+      "checks": [
+        {
+          "input_size": 144,
+          "output_count": 3,
+          "output_shape": [
+            144,
+            144,
+            3
+          ],
+          "fps": 25.0
+        },
+        {
+          "input_size": 96,
+          "output_count": 3,
+          "output_shape": [
+            96,
+            96,
+            3
+          ],
+          "fps": 25.0
+        }
+      ],
+      "input_size": 144,
+      "output_count": 3,
+      "output_shape": [
+        144,
+        144,
+        3
+      ],
+      "scale": 1,
+      "fps": 25.0,
+      "tile": [
+        16,
+        256,
+        256
+      ],
+      "tile_overlap": [
+        2,
+        20,
+        20
+      ],
+      "min_input_size": 136,
+      "tasks": [
+        "video_deblurring"
+      ],
+      "seconds": 12.575452325865626,
+      "checked_at": "2026-10-17T11:15:48.655686+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-rvrt-consistency"
+    },
+    "rvrt_deblur_gopro": {
+      "tool": "rvrt_deblur_gopro",
+      "status": "available",
+      "reason": "Real three-frame CLI inference at production settings",
+      "checks": [
+        {
+          "input_size": 144,
+          "output_count": 3,
+          "output_shape": [
+            144,
+            144,
+            3
+          ],
+          "fps": 25.0
+        },
+        {
+          "input_size": 96,
+          "output_count": 3,
+          "output_shape": [
+            96,
+            96,
+            3
+          ],
+          "fps": 25.0
+        }
+      ],
+      "input_size": 144,
+      "output_count": 3,
+      "output_shape": [
+        144,
+        144,
+        3
+      ],
+      "scale": 1,
+      "fps": 25.0,
+      "tile": [
+        16,
+        256,
+        256
+      ],
+      "tile_overlap": [
+        2,
+        20,
+        20
+      ],
+      "min_input_size": 136,
+      "tasks": [
+        "video_deblurring"
+      ],
+      "seconds": 12.82835322082974,
+      "checked_at": "2026-10-17T11:16:01.484336+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-rvrt-consistency"
+    },
+    "rvrt_denoise_davis": {
+      "tool": "rvrt_denoise_davis",
+      "status": "available",
+      "reason": "Real three-frame CLI inference at production settings",
+      "checks": [
+        {
+          "input_size": 144,
+          "output_count": 3,
+          "output_shape": [
+            144,
+            144,
+            3
+          ],
+          "fps": 25.0
+        },
+        {
+          "input_size": 96,
+          "output_count": 3,
+          "output_shape": [
+            96,
+            96,
+            3
+          ],
+          "fps": 25.0
+        }
+      ],
+      "input_size": 144,
+      "output_count": 3,
+      "output_shape": [
+        144,
+        144,
+        3
+      ],
+      "scale": 1,
+      "fps": 25.0,
+      "tile": [
+        0,
+        256,
+        256
+      ],
+      "tile_overlap": [
+        0,
+        20,
+        20
+      ],
+      "min_input_size": 136,
+      "tasks": [
+        "video_denoising"
+      ],
+      "seconds": 12.936987834051251,
+      "checked_at": "2026-10-17T11:16:14.421642+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes-rvrt-consistency"
+    },
+    "mapnet": {
+      "tool": "mapnet",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_dehazing"
+      ],
+      "seconds": 17.88619398395531,
+      "checked_at": "2026-10-16T10:34:19.951878+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "dstnet_gopro": {
+      "tool": "dstnet_gopro",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_deblurring"
+      ],
+      "seconds": 43.677888517966494,
+      "checked_at": "2026-10-16T10:32:51.407384+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "dstnet_gopro_large": {
+      "tool": "dstnet_gopro_large",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_deblurring"
+      ],
+      "seconds": 17.012764445040375,
+      "checked_at": "2026-10-16T10:33:08.420442+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "dstnet_dvd": {
+      "tool": "dstnet_dvd",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_deblurring"
+      ],
+      "seconds": 14.036381580168381,
+      "checked_at": "2026-10-16T10:33:22.457405+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "dstnet_bsd": {
+      "tool": "dstnet_bsd",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_deblurring"
+      ],
+      "seconds": 13.691745046991855,
+      "checked_at": "2026-10-16T10:33:36.149414+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "rainmamba_lwdds": {
+      "tool": "rainmamba_lwdds",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_deraining"
+      ],
+      "seconds": 44.251528842840344,
+      "checked_at": "2026-10-16T10:35:04.203677+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "rainmamba_vidss": {
+      "tool": "rainmamba_vidss",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_deraining"
+      ],
+      "seconds": 14.271448543062434,
+      "checked_at": "2026-10-16T10:35:30.224075+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "rainmamba_vrds": {
+      "tool": "rainmamba_vrds",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_deraining"
+      ],
+      "seconds": 15.09069801797159,
+      "checked_at": "2026-10-16T10:35:45.315079+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "gimmvfi_r_arb": {
+      "tool": "gimmvfi_r_arb",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_frame_interpolation"
+      ],
+      "seconds": 41.248999604955316,
+      "checked_at": "2026-10-16T10:36:26.564382+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "gimmvfi_f_arb": {
+      "tool": "gimmvfi_f_arb",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_frame_interpolation"
+      ],
+      "seconds": 16.91261997912079,
+      "checked_at": "2026-10-16T10:36:43.477305+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "rqllie_lolv1": {
+      "tool": "rqllie_lolv1",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "low_light_enhancement"
+      ],
+      "seconds": 5.632563631050289,
+      "checked_at": "2026-10-16T10:30:53.869507+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "rqllie_lolv2_real": {
+      "tool": "rqllie_lolv2_real",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "low_light_enhancement"
+      ],
+      "seconds": 6.8652370809577405,
+      "checked_at": "2026-10-16T10:31:00.735021+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    },
+    "rqllie_lolv2_syn": {
+      "tool": "rqllie_lolv2_syn",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "low_light_enhancement"
+      ],
+      "seconds": 5.1715064640156925,
+      "checked_at": "2026-10-16T10:31:05.906770+00:00",
+      "source": "/data1/rrj/code/agentic_video/experiments/nontraining/tool-probes"
+    }
+  }
+}

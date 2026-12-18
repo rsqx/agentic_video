@@ -1,0 +1,658 @@
+{
+  "boundary_detection": {
+    "all_test": {
+      "clips": 400,
+      "exact": {
+        "truth": 591,
+        "predicted": 249,
+        "matched": 94,
+        "precision": 0.37751004016064255,
+        "recall": 0.15905245346869712,
+        "f1": 0.22380952380952382,
+        "mean_signed_error_frames": 0.0,
+        "mean_absolute_error_frames": 0.0,
+        "signed_offsets_frames": {
+          "0": 94
+        },
+        "dark_or_noise_changed": {
+          "truth": 232,
+          "matched": 79,
+          "recall": 0.34051724137931033
+        },
+        "other_changes": {
+          "truth": 359,
+          "matched": 15
+        },
+        "changes_by_operation": {
+          "blur": {
+            "truth": 112,
+            "matched": 13
+          },
+          "compression": {
+            "truth": 142,
+            "matched": 13
+          },
+          "dark": {
+            "truth": 138,
+            "matched": 62
+          },
+          "haze": {
+            "truth": 106,
+            "matched": 10
+          },
+          "noise": {
+            "truth": 104,
+            "matched": 22
+          },
+          "rain": {
+            "truth": 147,
+            "matched": 16
+          }
+        }
+      },
+      "within_2_input_frames": {
+        "truth": 591,
+        "predicted": 249,
+        "matched": 198,
+        "precision": 0.7951807228915663,
+        "recall": 0.3350253807106599,
+        "f1": 0.4714285714285714,
+        "mean_signed_error_frames": -0.025252525252525252,
+        "mean_absolute_error_frames": 0.5404040404040404,
+        "signed_offsets_frames": {
+          "-2": 1,
+          "-1": 54,
+          "0": 94,
+          "1": 47,
+          "2": 2
+        },
+        "dark_or_noise_changed": {
+          "truth": 232,
+          "matched": 163,
+          "recall": 0.7025862068965517
+        },
+        "other_changes": {
+          "truth": 359,
+          "matched": 35
+        },
+        "changes_by_operation": {
+          "blur": {
+            "truth": 112,
+            "matched": 24
+          },
+          "compression": {
+            "truth": 142,
+            "matched": 29
+          },
+          "dark": {
+            "truth": 138,
+            "matched": 125
+          },
+          "haze": {
+            "truth": 106,
+            "matched": 20
+          },
+          "noise": {
+            "truth": 104,
+            "matched": 46
+          },
+          "rain": {
+            "truth": 147,
+            "matched": 40
+          }
+        }
+      },
+      "within_2_source_frames": {
+        "truth": 591,
+        "predicted": 249,
+        "matched": 189,
+        "precision": 0.7590361445783133,
+        "recall": 0.3197969543147208,
+        "f1": 0.45,
+        "mean_signed_error_frames": -0.037037037037037035,
+        "mean_absolute_error_frames": 0.5661375661375662,
+        "signed_offsets_frames": {
+          "-2": 3,
+          "-1": 51,
+          "0": 88,
+          "1": 44,
+          "2": 3
+        },
+        "dark_or_noise_changed": {
+          "truth": 232,
+          "matched": 155,
+          "recall": 0.6681034482758621
+        },
+        "other_changes": {
+          "truth": 359,
+          "matched": 34
+        },
+        "changes_by_operation": {
+          "blur": {
+            "truth": 112,
+            "matched": 23
+          },
+          "compression": {
+            "truth": 142,
+            "matched": 29
+          },
+          "dark": {
+            "truth": 138,
+            "matched": 118
+          },
+          "haze": {
+            "truth": 106,
+            "matched": 20
+          },
+          "noise": {
+            "truth": 104,
+            "matched": 42
+          },
+          "rain": {
+            "truth": 147,
+            "matched": 39
+          }
+        }
+      },
+      "identifier_calls": 6111
+    },
+    "same_geometry": {
+      "clips": 222,
+      "exact": {
+        "truth": 328,
+        "predicted": 141,
+        "matched": 56,
+        "precision": 0.3971631205673759,
+        "recall": 0.17073170731707318,
+        "f1": 0.23880597014925373,
+        "mean_signed_error_frames": 0.0,
+        "mean_absolute_error_frames": 0.0,
+        "signed_offsets_frames": {
+          "0": 56
+        },
+        "dark_or_noise_changed": {
+          "truth": 139,
+          "matched": 50,
+          "recall": 0.3597122302158273
+        },
+        "other_changes": {
+          "truth": 189,
+          "matched": 6
+        },
+        "changes_by_operation": {
+          "blur": {
+            "truth": 68,
+            "matched": 9
+          },
+          "compression": {
+            "truth": 86,
+            "matched": 10
+          },
+          "dark": {
+            "truth": 105,
+            "matched": 45
+          },
+          "haze": {
+            "truth": 66,
+            "matched": 7
+          },
+          "noise": {
+            "truth": 38,
+            "matched": 7
+          },
+          "rain": {
+            "truth": 81,
+            "matched": 7
+          }
+        }
+      },
+      "within_2_input_frames": {
+        "truth": 328,
+        "predicted": 141,
+        "matched": 120,
+        "precision": 0.851063829787234,
+        "recall": 0.36585365853658536,
+        "f1": 0.511727078891258,
+        "mean_signed_error_frames": -0.008333333333333333,
+        "mean_absolute_error_frames": 0.5416666666666666,
+        "signed_offsets_frames": {
+          "-1": 33,
+          "0": 56,
+          "1": 30,
+          "2": 1
+        },
+        "dark_or_noise_changed": {
+          "truth": 139,
+          "matched": 104,
+          "recall": 0.7482014388489209
+        },
+        "other_changes": {
+          "truth": 189,
+          "matched": 16
+        },
+        "changes_by_operation": {
+          "blur": {
+            "truth": 68,
+            "matched": 18
+          },
+          "compression": {
+            "truth": 86,
+            "matched": 23
+          },
+          "dark": {
+            "truth": 105,
+            "matched": 96
+          },
+          "haze": {
+            "truth": 66,
+            "matched": 13
+          },
+          "noise": {
+            "truth": 38,
+            "matched": 11
+          },
+          "rain": {
+            "truth": 81,
+            "matched": 18
+          }
+        }
+      },
+      "within_2_source_frames": {
+        "truth": 328,
+        "predicted": 141,
+        "matched": 120,
+        "precision": 0.851063829787234,
+        "recall": 0.36585365853658536,
+        "f1": 0.511727078891258,
+        "mean_signed_error_frames": -0.008333333333333333,
+        "mean_absolute_error_frames": 0.5416666666666666,
+        "signed_offsets_frames": {
+          "-1": 33,
+          "0": 56,
+          "1": 30,
+          "2": 1
+        },
+        "dark_or_noise_changed": {
+          "truth": 139,
+          "matched": 104,
+          "recall": 0.7482014388489209
+        },
+        "other_changes": {
+          "truth": 189,
+          "matched": 16
+        },
+        "changes_by_operation": {
+          "blur": {
+            "truth": 68,
+            "matched": 18
+          },
+          "compression": {
+            "truth": 86,
+            "matched": 23
+          },
+          "dark": {
+            "truth": 105,
+            "matched": 96
+          },
+          "haze": {
+            "truth": 66,
+            "matched": 13
+          },
+          "noise": {
+            "truth": 38,
+            "matched": 11
+          },
+          "rain": {
+            "truth": 81,
+            "matched": 18
+          }
+        }
+      },
+      "identifier_calls": 3909
+    },
+    "changed_geometry": {
+      "clips": 178,
+      "exact": {
+        "truth": 263,
+        "predicted": 108,
+        "matched": 38,
+        "precision": 0.35185185185185186,
+        "recall": 0.1444866920152091,
+        "f1": 0.20485175202156333,
+        "mean_signed_error_frames": 0.0,
+        "mean_absolute_error_frames": 0.0,
+        "signed_offsets_frames": {
+          "0": 38
+        },
+        "dark_or_noise_changed": {
+          "truth": 93,
+          "matched": 29,
+          "recall": 0.3118279569892473
+        },
+        "other_changes": {
+          "truth": 170,
+          "matched": 9
+        },
+        "changes_by_operation": {
+          "blur": {
+            "truth": 44,
+            "matched": 4
+          },
+          "compression": {
+            "truth": 56,
+            "matched": 3
+          },
+          "dark": {
+            "truth": 33,
+            "matched": 17
+          },
+          "haze": {
+            "truth": 40,
+            "matched": 3
+          },
+          "noise": {
+            "truth": 66,
+            "matched": 15
+          },
+          "rain": {
+            "truth": 66,
+            "matched": 9
+          }
+        }
+      },
+      "within_2_input_frames": {
+        "truth": 263,
+        "predicted": 108,
+        "matched": 78,
+        "precision": 0.7222222222222222,
+        "recall": 0.2965779467680608,
+        "f1": 0.42048517520215634,
+        "mean_signed_error_frames": -0.05128205128205128,
+        "mean_absolute_error_frames": 0.5384615384615384,
+        "signed_offsets_frames": {
+          "-2": 1,
+          "-1": 21,
+          "0": 38,
+          "1": 17,
+          "2": 1
+        },
+        "dark_or_noise_changed": {
+          "truth": 93,
+          "matched": 59,
+          "recall": 0.6344086021505376
+        },
+        "other_changes": {
+          "truth": 170,
+          "matched": 19
+        },
+        "changes_by_operation": {
+          "blur": {
+            "truth": 44,
+            "matched": 6
+          },
+          "compression": {
+            "truth": 56,
+            "matched": 6
+          },
+          "dark": {
+            "truth": 33,
+            "matched": 29
+          },
+          "haze": {
+            "truth": 40,
+            "matched": 7
+          },
+          "noise": {
+            "truth": 66,
+            "matched": 35
+          },
+          "rain": {
+            "truth": 66,
+            "matched": 22
+          }
+        }
+      },
+      "within_2_source_frames": {
+        "truth": 263,
+        "predicted": 108,
+        "matched": 69,
+        "precision": 0.6388888888888888,
+        "recall": 0.2623574144486692,
+        "f1": 0.3719676549865229,
+        "mean_signed_error_frames": -0.08695652173913043,
+        "mean_absolute_error_frames": 0.6086956521739131,
+        "signed_offsets_frames": {
+          "-2": 3,
+          "-1": 18,
+          "0": 32,
+          "1": 14,
+          "2": 2
+        },
+        "dark_or_noise_changed": {
+          "truth": 93,
+          "matched": 51,
+          "recall": 0.5483870967741935
+        },
+        "other_changes": {
+          "truth": 170,
+          "matched": 18
+        },
+        "changes_by_operation": {
+          "blur": {
+            "truth": 44,
+            "matched": 5
+          },
+          "compression": {
+            "truth": 56,
+            "matched": 6
+          },
+          "dark": {
+            "truth": 33,
+            "matched": 22
+          },
+          "haze": {
+            "truth": 40,
+            "matched": 7
+          },
+          "noise": {
+            "truth": 66,
+            "matched": 31
+          },
+          "rain": {
+            "truth": 66,
+            "matched": 21
+          }
+        }
+      },
+      "identifier_calls": 2202
+    }
+  },
+  "constant_controls": {
+    "all": {
+      "clips": 27,
+      "clips_with_false_split": 1,
+      "false_boundaries": 2
+    },
+    "same_geometry": {
+      "clips": 15,
+      "clips_with_false_split": 1,
+      "false_boundaries": 2
+    }
+  },
+  "restoration": {
+    "same_geometry_test": {
+      "clips": 222,
+      "input_psnr_db": 17.626385247716232,
+      "groups": {
+        "E": {
+          "identifier_calls": 2886,
+          "router_schedule_calls": 169,
+          "tool_calls": 1319,
+          "budget_exhausted": 0,
+          "segmentation_identifier_calls": 0,
+          "statuses": {
+            "complete": 222
+          }
+        },
+        "F": {
+          "identifier_calls": 6823,
+          "router_schedule_calls": 171,
+          "tool_calls": 1320,
+          "budget_exhausted": 0,
+          "segmentation_identifier_calls": 3909,
+          "statuses": {
+            "complete": 222
+          }
+        }
+      },
+      "E_psnr_db": 20.638846620058278,
+      "F_psnr_db": 20.714555887914255,
+      "F_minus_E_psnr_db": 0.07570926785597576,
+      "improved": 64,
+      "decreased": 29,
+      "unchanged": 129,
+      "near_boundary": {
+        "clips": 222,
+        "E_psnr_db": 19.098520156263724,
+        "F_psnr_db": 20.026469081444226,
+        "F_minus_E_psnr_db": 0.927948925180502,
+        "F_minus_E_by_offset_db": {
+          "-2": 1.1262630601392076,
+          "-1": 0.41476790856541207,
+          "0": 0.5306302978165574,
+          "1": 1.171113357294993,
+          "2": 0.7804688903337612
+        }
+      }
+    },
+    "same_geometry_controls": {
+      "clips": 15,
+      "input_psnr_db": 15.078935245305136,
+      "groups": {
+        "E": {
+          "identifier_calls": 195,
+          "router_schedule_calls": 8,
+          "tool_calls": 92,
+          "budget_exhausted": 0,
+          "segmentation_identifier_calls": 0,
+          "statuses": {
+            "complete": 15
+          }
+        },
+        "F": {
+          "identifier_calls": 396,
+          "router_schedule_calls": 8,
+          "tool_calls": 92,
+          "budget_exhausted": 0,
+          "segmentation_identifier_calls": 201,
+          "statuses": {
+            "complete": 15
+          }
+        }
+      },
+      "E_psnr_db": 18.471294862938404,
+      "F_psnr_db": 18.471294862938404,
+      "F_minus_E_psnr_db": 0.0,
+      "improved": 0,
+      "decreased": 0,
+      "unchanged": 15,
+      "near_boundary": {
+        "clips": 0,
+        "E_psnr_db": null,
+        "F_psnr_db": null,
+        "F_minus_E_psnr_db": null,
+        "F_minus_E_by_offset_db": {}
+      }
+    },
+    "dark_or_noise_changed": {
+      "clips": 135,
+      "input_psnr_db": 16.817585714522263,
+      "groups": {
+        "E": {
+          "identifier_calls": 1755,
+          "router_schedule_calls": 141,
+          "tool_calls": 1081,
+          "budget_exhausted": 0,
+          "segmentation_identifier_calls": 0,
+          "statuses": {
+            "complete": 135
+          }
+        },
+        "F": {
+          "identifier_calls": 4101,
+          "router_schedule_calls": 142,
+          "tool_calls": 1084,
+          "budget_exhausted": 0,
+          "segmentation_identifier_calls": 2320,
+          "statuses": {
+            "complete": 135
+          }
+        }
+      },
+      "E_psnr_db": 21.398599361450508,
+      "F_psnr_db": 21.524170771031486,
+      "F_minus_E_psnr_db": 0.12557140958098012,
+      "improved": 58,
+      "decreased": 23,
+      "unchanged": 54,
+      "near_boundary": {
+        "clips": 135,
+        "E_psnr_db": 19.00006843257265,
+        "F_psnr_db": 20.582120645219153,
+        "F_minus_E_psnr_db": 1.582052212646503,
+        "F_minus_E_by_offset_db": {
+          "-2": 1.8536188435860825,
+          "-1": 0.7061475301341296,
+          "0": 0.9983720655251745,
+          "1": 2.0213277128130582,
+          "2": 1.2962874978930958
+        }
+      }
+    },
+    "other_changes_only": {
+      "clips": 87,
+      "input_psnr_db": 18.88141900612067,
+      "groups": {
+        "E": {
+          "identifier_calls": 1131,
+          "router_schedule_calls": 28,
+          "tool_calls": 238,
+          "budget_exhausted": 0,
+          "segmentation_identifier_calls": 0,
+          "statuses": {
+            "complete": 87
+          }
+        },
+        "F": {
+          "identifier_calls": 2722,
+          "router_schedule_calls": 29,
+          "tool_calls": 236,
+          "budget_exhausted": 0,
+          "segmentation_identifier_calls": 1589,
+          "statuses": {
+            "complete": 87
+          }
+        }
+      },
+      "E_psnr_db": 19.459919952380684,
+      "F_psnr_db": 19.458256931353034,
+      "F_minus_E_psnr_db": -0.001663021027651715,
+      "improved": 6,
+      "decreased": 6,
+      "unchanged": 75,
+      "near_boundary": {
+        "clips": 87,
+        "E_psnr_db": 19.25129007233608,
+        "F_psnr_db": 19.164251137655544,
+        "F_minus_E_psnr_db": -0.08703893468053397,
+        "F_minus_E_by_offset_db": {
+          "-2": -0.010230351496534444,
+          "-1": -0.0405127501357091,
+          "0": -0.2002162142281571,
+          "1": -0.1573465732019841,
+          "2": -0.025497683977699137
+        }
+      }
+    }
+  }
+}

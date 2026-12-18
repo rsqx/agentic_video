@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "action": "launch_non_training_reproduction",
+  "training": false,
+  "quality_validated": false,
+  "paper_comparable": false,
+  "snapshot": "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-agent2-v2/snapshot.json",
+  "snapshot_sha256": "c472de0d396a2760c9e3f0f8004b22916c2d9a78aa5562999c35096eb52d93ce",
+  "snapshot_weight_freeze": "full_sha256",
+  "manifest": "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-agent2-v2/manifest.json",
+  "manifest_sha256": "3378040c8d18b36e8821d0834b09d3afe422f9af0d312aabdbc4997382c33d7d",
+  "config": "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-agent2-v2/config.yaml",
+  "config_sha256": "b27093f0b62171077bc7b9d88da44a34fab6104fc513d97b7350e9d0967e5ec2",
+  "cases": 11,
+  "variants": [
+    "reflection"
+  ],
+  "subset": true,
+  "tools_reduced": false,
+  "output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v2-smoke",
+  "launcher_dir": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v2-smoke.launcher",
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/run_experiments.py",
+    "--manifest",
+    "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-agent2-v2/manifest.json",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-agent2-v2/config.yaml",
+    "--snapshot",
+    "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-agent2-v2/snapshot.json",
+    "--output",
+    "experiments/reproduction/p1-agent2-v2-smoke",
+    "--variants",
+    "reflection",
+    "--device",
+    "cpu",
+    "--alignment",
+    "strict",
+    "--sample-stride",
+    "1",
+    "--seed",
+    "0",
+    "--timeout",
+    "3600.0",
+    "--max-samples",
+    "1"
+  ],
+  "effective_settings": {
+    "identifier_type": "qwen_vl_local",
+    "identifier_schema": "video8",
+    "identifier_lora": "/data1/rrj/code/agentic_video/experiments/identifier-qwen-reds236-run1/epoch-011/adapter",
+    "assessor_type": "internlm_local",
+    "assessor_lora": "/data1/rrj/code/agentic_video/experiments/assessor-finevd-run2-auto/epoch-007/language_adapter",
+    "assessor_dtype": "bfloat16",
+    "router_type": "offline",
+    "router_flags": {
+      "execution_mode": "reflection",
+      "with_retrieval": false,
+      "with_rollback": true,
+      "with_reschedule": true
+    },
+    "candidate_counts": {
+      "low_light_enhancement": 5,
+      "video_decompression": 1,
+      "video_denoising": 2,
+      "video_deblurring": 7,
+      "video_super_resolution": 5,
+      "video_dehazing": 2,
+      "video_deraining": 3,
+      "video_frame_interpolation": 2
+    },
+    "overlay": {
+      "variants": [
+        "reflection"
+      ],
+      "assessor_config": "",
+      "identifier_config": "",
+      "llm": "",
+      "offline_router": false,
+      "tools": null,
+      "max_rounds": null,
+      "max_samples": 1,
+      "device": "cpu",
+      "alignment": "strict",
+      "sample_stride": 1,
+      "seed": 0,
+      "timeout": 3600.0
+    },
+    "overlay_sha256": "7bf7543e5cd8b843b0cf6348cf2619b566ed3d57069d15933f23c39eb2fa9b62"
+  },
+  "gpu_policy": {
+    "requested_uuid": null,
+    "poll_seconds": 30.0,
+    "idle_confirmations": 2,
+    "require_zero_compute_processes": true,
+    "reservation": "none; cross-user race cannot be eliminated",
+    "device_pin": "CUDA_VISIBLE_DEVICES=<uuid>",
+    "max_wait_seconds": null
+  },
+  "note": "Snapshot verification runs before any idle check; a timeout is resource blockage, not success. No model is loaded while waiting.",
+  "status": "finished",
+  "launcher_pid": 2300767,
+  "created_at": "2026-10-29T13:12:42.245334+00:00",
+  "samples": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v2-smoke.launcher/gpu_samples.jsonl",
+  "log": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v2-smoke.launcher/run.log",
+  "gpu_uuid": "GPU-88ea3be5-692d-e98f-f9b4-a1f8754661ba",
+  "gpu_index": 1,
+  "idle_confirmations_observed": 36,
+  "launched_at": "2026-10-29T13:30:36.790588+00:00",
+  "child_pid": 2384151,
+  "interrupted_by": null,
+  "returncode": 2,
+  "elapsed_seconds": 7356.12,
+  "finished_at": "2026-10-29T15:33:12.993168+00:00",
+  "resource_report": {
+    "available": true,
+    "window_seconds": 300.0,
+    "windows": [
+      {
+        "start_offset_seconds": 0.0,
+        "samples": 10,
+        "mean_utilization_percent": 29.8
+      },
+      {
+        "start_offset_seconds": 300.0,
+        "samples": 10,
+        "mean_utilization_percent": 35.3
+      },
+      {
+        "start_offset_seconds": 600.0,
+        "samples": 10,
+        "mean_utilization_percent": 28.4
+      },
+      {
+        "start_offset_seconds": 900.0,
+        "samples": 9,
+        "mean_utilization_percent": 18.444444444444443
+      },
+      {
+        "start_offset_seconds": 1200.0,
+        "samples": 10,
+        "mean_utilization_percent": 63.1
+      },
+      {
+        "start_offset_seconds": 1500.0,
+        "samples": 10,
+        "mean_utilization_percent": 100.0
+      },
+      {
+        "start_offset_seconds": 1800.0,
+        "samples": 9,
+        "mean_utilization_percent": 99.66666666666667
+      },
+      {
+        "start_offset_seconds": 2100.0,
+        "samples": 10,
+        "mean_utilization_percent": 29.7
+      },
+      {
+        "start_offset_seconds": 2400.0,
+        "samples": 10,
+        "mean_utilization_percent": 42.0
+      },
+      {
+        "start_offset_seconds": 2700.0,
+        "samples": 10,
+        "mean_utilization_percent": 0.2
+      },
+      {
+        "start_offset_seconds": 3000.0,
+        "samples": 9,
+        "mean_utilization_percent": 0.0
+      },
+      {
+        "start_offset_seconds": 3300.0,
+        "samples": 10,
+        "mean_utilization_percent": 52.8
+      },
+      {
+        "start_offset_seconds": 3600.0,
+        "samples": 10,
+        "mean_utilization_percent": 92.5
+      },
+      {
+        "start_offset_seconds": 3900.0,
+        "samples": 10,
+        "mean_utilization_percent": 92.6
+      },
+      {
+        "start_offset_seconds": 4200.0,
+        "samples": 9,
+        "mean_utilization_percent": 98.88888888888889
+      },
+      {
+        "start_offset_seconds": 4500.0,
+        "samples": 10,
+        "mean_utilization_percent": 92.7
+      },
+      {
+        "start_offset_seconds": 4800.0,
+        "samples": 9,
+        "mean_utilization_percent": 72.66666666666667
+      },
+      {
+        "start_offset_seconds": 5100.0,
+        "samples": 10,
+        "mean_utilization_percent": 77.7
+      },
+      {
+        "start_offset_seconds": 5400.0,
+        "samples": 9,
+        "mean_utilization_percent": 84.22222222222223
+      },
+      {
+        "start_offset_seconds": 5700.0,
+        "samples": 9,
+        "mean_utilization_percent": 95.88888888888889
+      },
+      {
+        "start_offset_seconds": 6000.0,
+        "samples": 10,
+        "mean_utilization_percent": 97.1
+      },
+      {
+        "start_offset_seconds": 6300.0,
+        "samples": 10,
+        "mean_utilization_percent": 95.6
+      },
+      {
+        "start_offset_seconds": 6600.0,
+        "samples": 10,
+        "mean_utilization_percent": 96.2
+      },
+      {
+        "start_offset_seconds": 6900.0,
+        "samples": 9,
+        "mean_utilization_percent": 96.66666666666667
+      }
+    ],
+    "max_own_memory_mib": 37758,
+    "max_card_memory_used_mib": 44743,
+    "card_memory_total_mib": 49140,
+    "combined_fraction": 0.9105,
+    "utilization_ok": false,
+    "memory_ok": true,
+    "compliant": false,
+    "reasons": [
+      "a 5-minute window fell to 0.0% <= 25.0%"
+    ]
+  },
+  "note_success": "exit code alone is not quality or coverage evidence; run scripts/audit_reproduction_run.py on the output"
+}

@@ -1,0 +1,455 @@
+{
+  "tools": 40,
+  "available": 25,
+  "results": [
+    {
+      "tool": "hat",
+      "status": "unavailable",
+      "reason": "hat inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 216, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 194, in main\n    model = load_model(args.name, cfg)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 130, in load_model\n    spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 883, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/data1/rrj/code/agentic_video/external/HAT/hat/archs/hat_arch.py\", line 6, in <module>\n    from basicsr.utils.registry import ARCH_REGISTRY\nModuleNotFoundError: No module named 'basicsr'\n",
+      "tasks": [
+        "super-resolution"
+      ],
+      "seconds": 12.070167186902836,
+      "checked_at": "2026-10-16T10:29:05.630112+00:00"
+    },
+    {
+      "tool": "realbasicvsr",
+      "status": "unavailable",
+      "reason": "realbasicvsr inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/external/RealBasicVSR/inference_realbasicvsr.py\", line 6, in <module>\n    import mmcv\nModuleNotFoundError: No module named 'mmcv'\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 216, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 121, in main\n    subprocess.run(cmd, cwd=repo, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/RealBasicVSR/inference_realbasicvsr.py', '/data1/rrj/code/agentic_video/external/RealBasicVSR/configs/realbasicvsr_x4.py', '/data0/rrj/checkpoints/realbasicvsr/RealBasicVSR_x4.pth', '/tmp/baseline-local-2rrzb5cx/input', '/tmp/baseline-local-2rrzb5cx/output', '--is_save_as_png']' returned non-zero exit status 1.\n",
+      "error_type": "RuntimeError",
+      "tasks": [
+        "super-resolution"
+      ],
+      "seconds": 0.32025231490843,
+      "checked_at": "2026-10-16T10:29:05.950699+00:00"
+    },
+    {
+      "tool": "realesrgan",
+      "status": "unavailable",
+      "reason": "realesrgan inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/external/RealESRGAN/inference_realesrgan.py\", line 5, in <module>\n    from basicsr.archs.rrdbnet_arch import RRDBNet\nModuleNotFoundError: No module named 'basicsr'\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 216, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\n    subprocess.run(cmd, cwd=repo, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/RealESRGAN/inference_realesrgan.py', '-i', '/tmp/baseline-local-lmr0gmqw/input', '-o', '/tmp/baseline-local-lmr0gmqw/output', '-n', 'RealESRGAN_x4plus', '-s', '4']' returned non-zero exit status 1.\n",
+      "error_type": "RuntimeError",
+      "tasks": [
+        "super-resolution"
+      ],
+      "seconds": 0.26850954606197774,
+      "checked_at": "2026-10-16T10:29:06.219439+00:00"
+    },
+    {
+      "tool": "vrt_sr",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        256,
+        256,
+        3
+      ],
+      "tasks": [
+        "super-resolution",
+        "video_super_resolution"
+      ],
+      "seconds": 16.128638667985797,
+      "checked_at": "2026-10-16T10:29:22.348393+00:00"
+    },
+    {
+      "tool": "basicvsrpp",
+      "status": "unavailable",
+      "reason": "basicvsrpp inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 216, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 194, in main\n    model = load_model(args.name, cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 130, in load_model\n    spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/data1/rrj/code/agentic_video/external/BasicVSR_PlusPlus/mmedit/models/backbones/sr_backbones/basicvsr_pp.py\", line 5, in <module>\n    from mmcv.cnn import constant_init\nModuleNotFoundError: No module named 'mmcv'\n",
+      "tasks": [
+        "super-resolution",
+        "video_super_resolution"
+      ],
+      "seconds": 2.064255694160238,
+      "checked_at": "2026-10-16T10:29:24.412842+00:00"
+    },
+    {
+      "tool": "swinir_15",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "denoising"
+      ],
+      "seconds": 11.308123952941969,
+      "checked_at": "2026-10-16T10:29:35.721273+00:00"
+    },
+    {
+      "tool": "nafnet",
+      "status": "unavailable",
+      "reason": "nafnet inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 216, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 194, in main\n    model = load_model(args.name, cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 130, in load_model\n    spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/data1/rrj/code/agentic_video/external/NAFNet/basicsr/models/archs/NAFNet_arch.py\", line 19, in <module>\n    from basicsr.models.archs.arch_util import LayerNorm2d\n  File \"/data1/rrj/code/agentic_video/external/NAFNet/basicsr/models/__init__.py\", line 10, in <module>\n    from basicsr.utils import get_root_logger, scandir\n  File \"/data1/rrj/code/agentic_video/external/NAFNet/basicsr/utils/__init__.py\", line 13, in <module>\n    from .create_lmdb import (create_lmdb_for_reds, create_lmdb_for_gopro, create_lmdb_for_rain13k)\n  File \"/data1/rrj/code/agentic_video/external/NAFNet/basicsr/utils/create_lmdb.py\", line 11, in <module>\n    from basicsr.utils.lmdb_util import make_lmdb_from_imgs\n  File \"/data1/rrj/code/agentic_video/external/NAFNet/basicsr/utils/lmdb_util.py\", line 8, in <module>\n    import lmdb\nModuleNotFoundError: No module named 'lmdb'\n",
+      "tasks": [
+        "denoising"
+      ],
+      "seconds": 4.025180853204802,
+      "checked_at": "2026-10-16T10:29:39.746783+00:00"
+    },
+    {
+      "tool": "vrt_denoise",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "tasks": [
+        "denoising",
+        "video_denoising"
+      ],
+      "seconds": 11.925087179988623,
+      "checked_at": "2026-10-16T10:29:51.672156+00:00"
+    },
+    {
+      "tool": "fbcnn_5",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "jpeg compression artifact removal"
+      ],
+      "seconds": 6.8826080691069365,
+      "checked_at": "2026-10-16T10:29:58.555032+00:00"
+    },
+    {
+      "tool": "swinir_jpeg",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "jpeg compression artifact removal"
+      ],
+      "seconds": 9.8403057041578,
+      "checked_at": "2026-10-16T10:30:08.395682+00:00"
+    },
+    {
+      "tool": "restormer",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "motion deblurring"
+      ],
+      "seconds": 6.19304494606331,
+      "checked_at": "2026-10-16T10:30:14.588964+00:00"
+    },
+    {
+      "tool": "vrt_deblur",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        64,
+        64,
+        3
+      ],
+      "tasks": [
+        "motion deblurring",
+        "video_deblurring"
+      ],
+      "seconds": 10.690939696040004,
+      "checked_at": "2026-10-16T10:30:25.280393+00:00"
+    },
+    {
+      "tool": "drbnet",
+      "status": "unavailable",
+      "reason": "drbnet inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/external/DRBNet/run.py\", line 14, in <module>\n    from ptflops import get_model_complexity_info\nModuleNotFoundError: No module named 'ptflops'\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 216, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 94, in main\n    subprocess.run([sys.executable, str(repo / cfg[\"script\"]), \"--eval_data\", \"CUHK\",\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/DRBNet/run.py', '--eval_data', 'CUHK', '--dataroot_cuhk', '/tmp/baseline-local-6b9qbp1q/input', '--results_dir', '/tmp/baseline-local-6b9qbp1q/output', '--ckpt_path', '/data0/rrj/checkpoints/DRBNet/single_image_defocus_deblurring.pth', '--net_mode', 'single', '--save_images']' returned non-zero exit status 1.\n",
+      "error_type": "RuntimeError",
+      "tasks": [
+        "defocus deblurring"
+      ],
+      "seconds": 3.9421238449867815,
+      "checked_at": "2026-10-16T10:30:29.222702+00:00"
+    },
+    {
+      "tool": "restormer_derain",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "deraining"
+      ],
+      "seconds": 7.251259453129023,
+      "checked_at": "2026-10-16T10:30:36.474169+00:00"
+    },
+    {
+      "tool": "dehazeformer",
+      "status": "unavailable",
+      "reason": "dehazeformer inference failed: /data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers\n  warnings.warn(f\"Importing from {__name__} is deprecated, please import via timm.layers\", FutureWarning)\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 216, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 194, in main\n    model = load_model(args.name, cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 131, in load_model\n    model = getattr(module, cfg[\"class_name\"])(**cfg.get(\"model_kwargs\", {}))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: DehazeFormer.__init__() got an unexpected keyword argument 'embed_dim'\n",
+      "tasks": [
+        "dehazing",
+        "video_dehazing"
+      ],
+      "seconds": 4.546817124821246,
+      "checked_at": "2026-10-16T10:30:41.021262+00:00"
+    },
+    {
+      "tool": "griddehaze",
+      "status": "unavailable",
+      "reason": "griddehaze inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 216, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 194, in main\n    model = load_model(args.name, cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 130, in load_model\n    spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/data1/rrj/code/agentic_video/external/GridDehazeNet/model.py\", line 14, in <module>\n    from residual_dense_block import RDB\nModuleNotFoundError: No module named 'residual_dense_block'\n",
+      "tasks": [
+        "dehazing"
+      ],
+      "seconds": 2.2472034469246864,
+      "checked_at": "2026-10-16T10:30:43.268673+00:00"
+    },
+    {
+      "tool": "mirnet",
+      "status": "unavailable",
+      "reason": "mirnet inference failed: .2.blocks.1.up.256_4.blocks.1.branch1.5.weight\", \"msrb_blocks.2.blocks.1.up.256_4.blocks.1.branch2.1.weight\", \"msrb_blocks.2.blocks.1.up.256_2.blocks.0.branch1.0.weight\", \"msrb_blocks.2.blocks.1.up.256_2.blocks.0.branch1.1.weight\", \"msrb_blocks.2.blocks.1.up.256_2.blocks.0.branch1.2.weight\", \"msrb_blocks.2.blocks.1.up.256_2.blocks.0.branch1.3.weight\", \"msrb_blocks.2.blocks.1.up.256_2.blocks.0.branch1.5.weight\", \"msrb_blocks.2.blocks.1.up.256_2.blocks.0.branch2.1.weight\", \"msrb_blocks.2.blocks.1.up.128_2.blocks.0.branch1.0.weight\", \"msrb_blocks.2.blocks.1.up.128_2.blocks.0.branch1.1.weight\", \"msrb_blocks.2.blocks.1.up.128_2.blocks.0.branch1.2.weight\", \"msrb_blocks.2.blocks.1.up.128_2.blocks.0.branch1.3.weight\", \"msrb_blocks.2.blocks.1.up.128_2.blocks.0.branch1.5.weight\", \"msrb_blocks.2.blocks.1.up.128_2.blocks.0.branch2.1.weight\", \"msrb_blocks.2.blocks.1.out_conv.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.0.convolution.0.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.0.convolution.1.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.0.attention_convs.0.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.0.attention_convs.1.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.0.attention_convs.2.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.1.convolution.0.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.1.convolution.1.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.1.attention_convs.0.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.1.attention_convs.1.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.1.attention_convs.2.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.2.convolution.0.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.2.convolution.1.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.2.attention_convs.0.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.2.attention_convs.1.weight\", \"msrb_blocks.2.blocks.1.skff_blocks.2.attention_convs.2.weight\", \"msrb_blocks.2.blocks.2.weight\", \"conv_end.weight\". \n\tUnexpected key(s) in state_dict: \"epoch\", \"model_state_dict\", \"optimizer_state_dict\", \"scheduler_state_dict\". \n",
+      "tasks": [
+        "low_light_enhancement"
+      ],
+      "seconds": 2.9680471611209214,
+      "checked_at": "2026-10-16T10:30:46.237010+00:00"
+    },
+    {
+      "tool": "fastllve",
+      "status": "unavailable",
+      "reason": "fastllve inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 216, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 194, in main\n    model = load_model(args.name, cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 130, in load_model\n    spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/data1/rrj/code/agentic_video/external/FastLLVE/models/IALUT/IALUT_model.py\", line 4, in <module>\n    from .backbone import LightBackbone3D, denoise\nImportError: attempted relative import with no known parent package\n",
+      "tasks": [
+        "low_light_enhancement"
+      ],
+      "seconds": 1.999358105007559,
+      "checked_at": "2026-10-16T10:30:48.236655+00:00"
+    },
+    {
+      "tool": "rqllie_lolv1",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "low_light_enhancement"
+      ],
+      "seconds": 5.632563631050289,
+      "checked_at": "2026-10-16T10:30:53.869507+00:00"
+    },
+    {
+      "tool": "rqllie_lolv2_real",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "low_light_enhancement"
+      ],
+      "seconds": 6.8652370809577405,
+      "checked_at": "2026-10-16T10:31:00.735021+00:00"
+    },
+    {
+      "tool": "rqllie_lolv2_syn",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "low_light_enhancement"
+      ],
+      "seconds": 5.1715064640156925,
+      "checked_at": "2026-10-16T10:31:05.906770+00:00"
+    },
+    {
+      "tool": "constant_shift",
+      "status": "available",
+      "reason": "CPU; no weights",
+      "tasks": [
+        "brightening"
+      ],
+      "seconds": 1.343502663075924e-05,
+      "checked_at": "2026-10-16T10:31:05.906999+00:00"
+    },
+    {
+      "tool": "avernet",
+      "status": "unavailable",
+      "reason": "avernet inference failed: Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 216, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 194, in main\n    model = load_model(args.name, cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 130, in load_model\n    spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/data1/rrj/code/agentic_video/external/AverNet/basicsr/archs/avernet_arch.py\", line 5, in <module>\n    from basicsr.utils.registry import ARCH_REGISTRY\n  File \"/data1/rrj/code/agentic_video/external/AverNet/basicsr/__init__.py\", line 1, in <module>\n    from .archs import *\n  File \"/data1/rrj/code/agentic_video/external/AverNet/basicsr/archs/__init__.py\", line 15, in <module>\n    _arch_modules = [importlib.import_module(f'basicsr.archs.{file_name}') for file_name in arch_filenames]\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/external/AverNet/basicsr/archs/__init__.py\", line 15, in <listcomp>\n    _arch_modules = [importlib.import_module(f'basicsr.archs.{file_name}') for file_name in arch_filenames]\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/external/AverNet/basicsr/archs/avernet_arch.py\", line 9, in <module>\n    from mmcv.ops.deform_conv import DeformConv2dFunction\nModuleNotFoundError: No module named 'mmcv'\n",
+      "tasks": [
+        "all_in_one",
+        "video_decompression"
+      ],
+      "seconds": 3.5050558249931782,
+      "checked_at": "2026-10-16T10:31:09.412155+00:00"
+    },
+    {
+      "tool": "rvrt_denoise_davis",
+      "status": "unavailable",
+      "reason": "rvrt_denoise_davis inference failed: wargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/prebuilt_models/RVRT-main/models/network_rvrt.py\", line 174, in forward\n    flow_list = self.process(ref, supp, w, h, w_floor, h_floor)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/prebuilt_models/RVRT-main/models/network_rvrt.py\", line 140, in process\n    upsampled_flow = F.interpolate(input=flow, scale_factor=2, mode='bilinear', align_corners=True) * 2.0\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/functional.py\", line 5248, in interpolate\n    return torch._C._nn.upsample_bilinear2d(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Input and output sizes should be greater than 0, but got input (H: 0, W: 0) output (H: 0, W: 0)\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 216, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 191, in main\n    subprocess.run(cmd, cwd=repo, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/RVRT-main/main_test_rvrt.py', '--task', '006_RVRT_videodenoising_DAVIS_16frames', '--folder_lq', '/tmp/baseline-local-6rp3u1h0/input', '--save_result', '--num_workers', '0', '--tile', '0', '0', '0', '--tile_overlap', '0', '8', '8', '--sigma', '10', '--folder_gt', '/tmp/baseline-local-6rp3u1h0/input']' returned non-zero exit status 1.\n",
+      "error_type": "RuntimeError",
+      "tasks": [
+        "video_denoising"
+      ],
+      "seconds": 41.01311555807479,
+      "checked_at": "2026-10-16T10:31:50.425515+00:00"
+    },
+    {
+      "tool": "rvrt_deblur_dvd",
+      "status": "unavailable",
+      "reason": "rvrt_deblur_dvd inference failed: ne 1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/prebuilt_models/RVRT-main/models/network_rvrt.py\", line 174, in forward\n    flow_list = self.process(ref, supp, w, h, w_floor, h_floor)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/prebuilt_models/RVRT-main/models/network_rvrt.py\", line 140, in process\n    upsampled_flow = F.interpolate(input=flow, scale_factor=2, mode='bilinear', align_corners=True) * 2.0\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/functional.py\", line 5248, in interpolate\n    return torch._C._nn.upsample_bilinear2d(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Input and output sizes should be greater than 0, but got input (H: 0, W: 0) output (H: 0, W: 0)\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 216, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 191, in main\n    subprocess.run(cmd, cwd=repo, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/RVRT-main/main_test_rvrt.py', '--task', '004_RVRT_videodeblurring_DVD_16frames', '--folder_lq', '/tmp/baseline-local-8igre919/input', '--save_result', '--num_workers', '0', '--tile', '16', '64', '64', '--tile_overlap', '2', '8', '8']' returned non-zero exit status 1.\n",
+      "error_type": "RuntimeError",
+      "tasks": [
+        "video_deblurring"
+      ],
+      "seconds": 8.875397502211854,
+      "checked_at": "2026-10-16T10:31:59.301222+00:00"
+    },
+    {
+      "tool": "rvrt_deblur_gopro",
+      "status": "unavailable",
+      "reason": "rvrt_deblur_gopro inference failed:  1778, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/prebuilt_models/RVRT-main/models/network_rvrt.py\", line 174, in forward\n    flow_list = self.process(ref, supp, w, h, w_floor, h_floor)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/prebuilt_models/RVRT-main/models/network_rvrt.py\", line 140, in process\n    upsampled_flow = F.interpolate(input=flow, scale_factor=2, mode='bilinear', align_corners=True) * 2.0\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/functional.py\", line 5248, in interpolate\n    return torch._C._nn.upsample_bilinear2d(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Input and output sizes should be greater than 0, but got input (H: 0, W: 0) output (H: 0, W: 0)\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 216, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 191, in main\n    subprocess.run(cmd, cwd=repo, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/RVRT-main/main_test_rvrt.py', '--task', '005_RVRT_videodeblurring_GoPro_16frames', '--folder_lq', '/tmp/baseline-local-61gt1dgo/input', '--save_result', '--num_workers', '0', '--tile', '16', '64', '64', '--tile_overlap', '2', '8', '8']' returned non-zero exit status 1.\n",
+      "error_type": "RuntimeError",
+      "tasks": [
+        "video_deblurring"
+      ],
+      "seconds": 8.427843910874799,
+      "checked_at": "2026-10-16T10:32:07.729284+00:00"
+    },
+    {
+      "tool": "dstnet_gopro",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_deblurring"
+      ],
+      "seconds": 43.677888517966494,
+      "checked_at": "2026-10-16T10:32:51.407384+00:00"
+    },
+    {
+      "tool": "dstnet_gopro_large",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_deblurring"
+      ],
+      "seconds": 17.012764445040375,
+      "checked_at": "2026-10-16T10:33:08.420442+00:00"
+    },
+    {
+      "tool": "dstnet_dvd",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_deblurring"
+      ],
+      "seconds": 14.036381580168381,
+      "checked_at": "2026-10-16T10:33:22.457405+00:00"
+    },
+    {
+      "tool": "dstnet_bsd",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_deblurring"
+      ],
+      "seconds": 13.691745046991855,
+      "checked_at": "2026-10-16T10:33:36.149414+00:00"
+    },
+    {
+      "tool": "rvrt_sr_bi_reds",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        256,
+        256,
+        3
+      ],
+      "tasks": [
+        "video_super_resolution"
+      ],
+      "seconds": 8.970710244961083,
+      "checked_at": "2026-10-16T10:33:45.120458+00:00"
+    },
+    {
+      "tool": "rvrt_sr_bi_vimeo",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        256,
+        256,
+        3
+      ],
+      "tasks": [
+        "video_super_resolution"
+      ],
+      "seconds": 7.93661521980539,
+      "checked_at": "2026-10-16T10:33:53.057302+00:00"
+    },
+    {
+      "tool": "rvrt_sr_bd_vimeo",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        256,
+        256,
+        3
+      ],
+      "tasks": [
+        "video_super_resolution"
+      ],
+      "seconds": 9.00776032707654,
+      "checked_at": "2026-10-16T10:34:02.065253+00:00"
+    },
+    {
+      "tool": "mapnet",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_dehazing"
+      ],
+      "seconds": 17.88619398395531,
+      "checked_at": "2026-10-16T10:34:19.951878+00:00"
+    },
+    {
+      "tool": "rainmamba_lwdds",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_deraining"
+      ],
+      "seconds": 44.251528842840344,
+      "checked_at": "2026-10-16T10:35:04.203677+00:00"
+    },
+    {
+      "tool": "rainmamba_synall100",
+      "status": "unavailable",
+      "reason": "rainmamba_synall100 inference failed: /data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 216, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 81, in main\n    print(json.dumps(probe_video_model(args.name, cfg)))\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 352, in probe_video_model\n    runner(name, cfg, source, output)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 330, in run_video_worker\n    outputs = restore_video(name, cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 177, in restore_video\n    strict_weights(model, checkpoint, key=cfg.get(\"state_key\", \"state_dict\"))\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 70, in strict_weights\n    state = torch.load(path, map_location=\"cpu\", weights_only=True)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/serialization.py\", line 993, in load\n    with _open_zipfile_reader(opened_file) as opened_zipfile:\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/serialization.py\", line 447, in __init__\n    super().__init__(torch._C.PyTorchFileReader(name_or_buffer))\nRuntimeError: PytorchStreamReader failed reading zip archive: failed finding central directory\n",
+      "tasks": [
+        "video_deraining"
+      ],
+      "seconds": 11.74839950306341,
+      "checked_at": "2026-10-16T10:35:15.952297+00:00"
+    },
+    {
+      "tool": "rainmamba_vidss",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_deraining"
+      ],
+      "seconds": 14.271448543062434,
+      "checked_at": "2026-10-16T10:35:30.224075+00:00"
+    },
+    {
+      "tool": "rainmamba_vrds",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_deraining"
+      ],
+      "seconds": 15.09069801797159,
+      "checked_at": "2026-10-16T10:35:45.315079+00:00"
+    },
+    {
+      "tool": "gimmvfi_r_arb",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_frame_interpolation"
+      ],
+      "seconds": 41.248999604955316,
+      "checked_at": "2026-10-16T10:36:26.564382+00:00"
+    },
+    {
+      "tool": "gimmvfi_f_arb",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "video_frame_interpolation"
+      ],
+      "seconds": 16.91261997912079,
+      "checked_at": "2026-10-16T10:36:43.477305+00:00"
+    }
+  ],
+  "quality_validated": false
+}

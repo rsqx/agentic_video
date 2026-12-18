@@ -1,0 +1,33 @@
+{
+  "variants": {
+    "reflection": {
+      "attempted": 1,
+      "status_counts": {
+        "error": 1
+      },
+      "metrics": {
+        "psnr": null,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "metric_valid_videos": {
+        "psnr": 0,
+        "ssim": 0,
+        "lpips": 0,
+        "maniqa": 0,
+        "clipiqa": 0,
+        "musiq": 0
+      },
+      "pipeline_seconds_mean": 3.5309870149940252,
+      "pipeline_seconds_total": 3.5309870149940252,
+      "metric_errors": 0,
+      "psnr_infinite_videos": 0
+    }
+  },
+  "aggregation": "macro_mean_per_video_on_valid_values",
+  "quality_validated": false,
+  "failure_policy": "All cases counted; metric-specific valid denominators; perfect PSNR retained as null+flag"
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 2,
+  "kind": "paired_proxy_order_prior",
+  "source_split": "val",
+  "records": [
+    {
+      "source_key": "174-severity-flat",
+      "source_id": "174",
+      "split": "val",
+      "half": "first",
+      "state": {
+        "brightening": "medium",
+        "denoising": "medium"
+      },
+      "psnr_delta": -3.420599638986367,
+      "ssim_delta": -0.13770465892961004,
+      "ab_seconds": 0.19669638405321166,
+      "ba_seconds": 0.21115500706946477
+    },
+    {
+      "source_key": "174-severity-flat",
+      "source_id": "174",
+      "split": "val",
+      "half": "second",
+      "state": {
+        "brightening": "medium",
+        "denoising": "medium"
+      },
+      "psnr_delta": -2.7030334770167457,
+      "ssim_delta": -0.07889166230493072,
+      "ab_seconds": 0.2068677779752761,
+      "ba_seconds": 0.2243190089939162
+    },
+    {
+      "source_key": "174-severity-dark_up",
+      "source_id": "174",
+      "split": "val",
+      "half": "first",
+      "state": {
+        "brightening": "low",
+        "denoising": "medium"
+      },
+      "psnr_delta": -1.7140620373563742,
+      "ssim_delta": -0.06553974132149998,
+      "ab_seconds": 0.2034023049636744,
+      "ba_seconds": 0.22961346298689023
+    },
+    {
+      "source_key": "174-severity-dark_up",
+      "source_id": "174",
+      "split": "val",
+      "half": "second",
+      "state": {
+        "brightening": "high",
+        "denoising": "medium"
+      },
+      "psnr_delta": -0.7375414511749376,
+      "ssim_delta": -0.11317409081363344,
+      "ab_seconds": 0.20338802301557735,
+      "ba_seconds": 0.20381310395896435
+    },
+    {
+      "source_key": "174-severity-noise_up",
+      "source_id": "174",
+      "split": "val",
+      "half": "first",
+      "state": {
+        "brightening": "medium",
+        "denoising": "low"
+      },
+      "psnr_delta": -0.5945808876431968,
+      "ssim_delta": 0.012831055683872217,
+      "ab_seconds": 0.21907866199035197,
+      "ba_seconds": 0.2338551429565996
+    },
+    {
+      "source_key": "174-severity-noise_up",
+      "source_id": "174",
+      "split": "val",
+      "half": "second",
+      "state": {
+        "brightening": "medium",
+        "denoising": "high"
+      },
+      "psnr_delta": -2.997440524440133,
+      "ssim_delta": -0.1236956916533769,
+      "ab_seconds": 0.2119997880072333,
+      "ba_seconds": 0.2265976050402969
+    },
+    {
+      "source_key": "174-severity-opposite",
+      "source_id": "174",
+      "split": "val",
+      "half": "first",
+      "state": {
+        "brightening": "low",
+        "denoising": "high"
+      },
+      "psnr_delta": -1.1097339098690178,
+      "ssim_delta": -0.0435350287640508,
+      "ab_seconds": 0.18648420297540724,
+      "ba_seconds": 0.19910049898317084
+    },
+    {
+      "source_key": "174-severity-opposite",
+      "source_id": "174",
+      "split": "val",
+      "half": "second",
+      "state": {
+        "brightening": "high",
+        "denoising": "low"
+      },
+      "psnr_delta": 0.03459404890607942,
+      "ssim_delta": 0.050963853013443194,
+      "ab_seconds": 0.20715676702093333,
+      "ba_seconds": 0.23301555501529947
+    }
+  ],
+  "content_sha256": "6830392a39fb445bb5c2e84e7aab2ba6a000fcf4b84c20d535324b479843c525"
+}

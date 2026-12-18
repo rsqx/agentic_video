@@ -1,0 +1,41 @@
+# FineVD-only, raw overall MOS; run prepare_finevd_data.py first.
+# Fresh training run. KoNViD resume state is incompatible with this dataset.
+assessor:
+  type: internlm_local
+  model_path: /data0/rrj/models/InternLM3-8B-Instruct
+  language_backend: internlm3_llama
+  spatial_encoder: clip
+  spatial_model_path: /data0/rrj/models/assessor/clip-vit-base-patch32-vision
+  motion_model_path: /data0/rrj/models/assessor/slowfast-r50-features.ts
+  regression_checkpoint: null
+  lora_path: null
+  spatial_lora_path: null
+  device: cuda
+  dtype: bfloat16
+  trust_remote_code: true
+  motion_dim: 2304
+  sample_frames: 8
+  motion_frames: 32
+  slowfast_alpha: 4
+  motion_size: 224
+  motion_mean: [0.45, 0.45, 0.45]
+  motion_std: [0.225, 0.225, 0.225]
+training:
+  train_manifest: data/assessor-finevd/train.jsonl
+  val_manifest: data/assessor-finevd/val.jsonl
+  output_dir: experiments/assessor-internlm-finevd-run1
+  epochs: 3
+  gradient_accumulation: 4
+  learning_rate: 0.00002
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  seed: 0
+  language_lora: true
+  spatial_lora: true
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  language_target_modules: [q_proj, v_proj]
+  spatial_target_modules: [q_proj, v_proj]
+  gradient_checkpointing: true
+  log_every_updates: 10

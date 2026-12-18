@@ -1,0 +1,24 @@
+torch==2.4.1
+torchvision==0.19.1
+transformers==4.37.2
+tokenizers==0.15.1
+peft==0.10.0
+accelerate==0.27.2
+huggingface-hub==0.36.2
+safetensors>=0.4.3
+pytorchvideo==0.1.5
+timm==0.9.12
+einops==0.6.1
+sentencepiece==0.1.99
+numpy==1.26.4
+Pillow>=10,<12
+opencv-python==4.11.0.86
+imageio>=2.33
+# API-compatible decord fork with correct wheel platform tags.
+eva-decord==0.6.1
+scipy>=1.10,<1.16
+iopath==0.1.10
+fvcore==0.1.5.post20221221
+yacs==0.1.8
+PyYAML>=6
+packaging>=24

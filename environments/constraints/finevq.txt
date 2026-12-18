@@ -1,0 +1,24 @@
+# Verified direct dependencies, 2026-10-16. See ../snapshots/finevq.json.
+accelerate==0.27.2
+einops==0.6.1
+eva-decord==0.6.1
+fvcore==0.1.5.post20221221
+huggingface-hub==0.36.2
+imageio==2.38.1
+iopath==0.1.10
+numpy==1.26.4
+opencv-python==4.11.0.86
+packaging==26.3
+peft==0.10.0
+Pillow==11.3.0
+pytorchvideo==0.1.5
+PyYAML==6.0.3
+safetensors==0.8.0
+scipy==1.15.3
+sentencepiece==0.1.99
+timm==0.9.12
+tokenizers==0.15.1
+torch==2.4.1
+torchvision==0.19.1
+transformers==4.37.2
+yacs==0.1.8

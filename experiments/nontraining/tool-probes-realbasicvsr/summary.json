@@ -1,0 +1,23 @@
+{
+  "tools": 1,
+  "available": 1,
+  "results": [
+    {
+      "tool": "realbasicvsr",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        256,
+        256,
+        3
+      ],
+      "tasks": [
+        "super-resolution"
+      ],
+      "seconds": 7.666265656007454,
+      "checked_at": "2026-10-16T16:49:34.479153+00:00"
+    }
+  ],
+  "quality_validated": false
+}

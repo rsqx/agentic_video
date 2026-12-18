@@ -1,0 +1,551 @@
+{
+  "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00024-c000-blur_lowres-medium",
+  "output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun/reflection/s00024-c000-blur_lowres-medium/s00024-c000-blur_lowres-medium/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun/reflection/s00024-c000-blur_lowres-medium/s00024-c000-blur_lowres-medium/result_frames",
+  "execution_mode": "reflection",
+  "quality_validated": false,
+  "mode": "model_agents",
+  "status": "incomplete",
+  "initial_plan": [
+    "motion deblurring",
+    "super-resolution"
+  ],
+  "completed_tasks": [],
+  "pending_tasks": [
+    "super-resolution",
+    "motion deblurring"
+  ],
+  "trials": [
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "vrt_deblur",
+      "seconds": {
+        "tool": 24.978620958980173,
+        "assessor": 5.819877392146736
+      },
+      "worker_cleanup": {
+        "tool": "vrt_deblur",
+        "pgid": 1681580,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "error",
+      "error_type": "OutOfMemoryError",
+      "error": "CUDA out of memory. Tried to allocate 80.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 46.56 MiB is free. Process 1652815 has 15.90 GiB memory in use. Process 1652717 has 4.42 GiB memory in use. Including non-PyTorch memory, this process has 26.97 GiB memory in use. Of the allocated memory 26.43 GiB is allocated by PyTorch, and 88.66 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_dvd",
+      "seconds": {
+        "tool": 4.762436557095498
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_deblur_dvd",
+        "pgid": 1682939,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "rvrt_deblur_dvd inference failed: a.o \nFAILED: [code=1] deform_attn_cuda_kernel.cuda.o \n/data1/rrj/conda_envs/cuda118-build/bin/nvcc -MD -MF deform_attn_cuda_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=deform_attn -DTORCH_API_INCLUDE_EXTENSION_H -isystem /data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/include -isystem /data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /data1/rrj/conda_envs/cuda118-build/include -isystem /data1/rrj/conda_envs/agentic_video/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_89,code=compute_89 -gencode=arch=compute_89,code=sm_89 --compiler-options '-fPIC' -std=c++20 -c /data1/rrj/code/prebuilt_models/RVRT-main/models/op/deform_attn_cuda_kernel.cu -o deform_attn_cuda_kernel.cuda.o \nnvcc fatal   : Value 'c++20' is not defined for option 'std'\nninja: build stopped: subcommand failed.\n\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 262, in main\n    _run_restoration_cli(cmd, repo, cfg, output, env, fps,\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 93, in _run_restoration_cli\n    subprocess.run(cmd, cwd=work, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/RVRT-main/main_test_rvrt.py', '--task', '004_RVRT_videodeblurring_DVD_16frames', '--folder_lq', '/tmp/baseline-rvrt-input-1lvr98ac/input', '--save_result', '--num_workers', '0', '--tile', '16', '256', '256', '--tile_overlap', '2', '20', '20']' returned non-zero exit status 1.\n"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_gopro",
+      "seconds": {
+        "tool": 4.457221266813576
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_deblur_gopro",
+        "pgid": 1683206,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "rvrt_deblur_gopro inference failed: o \nFAILED: [code=1] deform_attn_cuda_kernel.cuda.o \n/data1/rrj/conda_envs/cuda118-build/bin/nvcc -MD -MF deform_attn_cuda_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=deform_attn -DTORCH_API_INCLUDE_EXTENSION_H -isystem /data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/include -isystem /data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /data1/rrj/conda_envs/cuda118-build/include -isystem /data1/rrj/conda_envs/agentic_video/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_89,code=compute_89 -gencode=arch=compute_89,code=sm_89 --compiler-options '-fPIC' -std=c++20 -c /data1/rrj/code/prebuilt_models/RVRT-main/models/op/deform_attn_cuda_kernel.cu -o deform_attn_cuda_kernel.cuda.o \nnvcc fatal   : Value 'c++20' is not defined for option 'std'\nninja: build stopped: subcommand failed.\n\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 262, in main\n    _run_restoration_cli(cmd, repo, cfg, output, env, fps,\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 93, in _run_restoration_cli\n    subprocess.run(cmd, cwd=work, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/RVRT-main/main_test_rvrt.py', '--task', '005_RVRT_videodeblurring_GoPro_16frames', '--folder_lq', '/tmp/baseline-rvrt-input-ru1j40yw/input', '--save_result', '--num_workers', '0', '--tile', '16', '256', '256', '--tile_overlap', '2', '20', '20']' returned non-zero exit status 1.\n"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "dstnet_gopro",
+      "seconds": {
+        "tool": 6.709030786063522
+      },
+      "worker_cleanup": {
+        "tool": "dstnet_gopro",
+        "pgid": 1683509,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_gopro inference failed: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\n    run_video_worker(args.name, cfg, args.input, args.output)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 469, in run_video_worker\n    outputs = restore_video(name, cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 250, in restore_video\n    model.to(device).eval()\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 989, in to\n    return self._apply(convert)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 641, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 664, in _apply\n    param_applied = fn(param)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 987, in convert\n    return t.to(device, dtype if t.is_floating_point() or t.is_complex() else None, non_blocking)\nRuntimeError: CUDA error: out of memory\nCUDA kernel errors might be asynchronously reported at some other API call,so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1.\n"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "dstnet_gopro_large",
+      "seconds": {
+        "tool": 3.9032993521541357
+      },
+      "worker_cleanup": {
+        "tool": "dstnet_gopro_large",
+        "pgid": 1683940,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_gopro_large inference failed: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\n    run_video_worker(args.name, cfg, args.input, args.output)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 469, in run_video_worker\n    outputs = restore_video(name, cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 250, in restore_video\n    model.to(device).eval()\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 989, in to\n    return self._apply(convert)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 641, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 664, in _apply\n    param_applied = fn(param)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 987, in convert\n    return t.to(device, dtype if t.is_floating_point() or t.is_complex() else None, non_blocking)\nRuntimeError: CUDA error: out of memory\nCUDA kernel errors might be asynchronously reported at some other API call,so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1.\n"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "dstnet_dvd",
+      "seconds": {
+        "tool": 3.7553083589300513
+      },
+      "worker_cleanup": {
+        "tool": "dstnet_dvd",
+        "pgid": 1684071,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_dvd inference failed: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\n    run_video_worker(args.name, cfg, args.input, args.output)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 469, in run_video_worker\n    outputs = restore_video(name, cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 250, in restore_video\n    model.to(device).eval()\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 989, in to\n    return self._apply(convert)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 641, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 664, in _apply\n    param_applied = fn(param)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 987, in convert\n    return t.to(device, dtype if t.is_floating_point() or t.is_complex() else None, non_blocking)\nRuntimeError: CUDA error: out of memory\nCUDA kernel errors might be asynchronously reported at some other API call,so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1.\n"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "dstnet_bsd",
+      "seconds": {
+        "tool": 3.553362318314612
+      },
+      "worker_cleanup": {
+        "tool": "dstnet_bsd",
+        "pgid": 1684244,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_bsd inference failed: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\n    run_video_worker(args.name, cfg, args.input, args.output)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 469, in run_video_worker\n    outputs = restore_video(name, cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 250, in restore_video\n    model.to(device).eval()\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 989, in to\n    return self._apply(convert)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 641, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 664, in _apply\n    param_applied = fn(param)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 987, in convert\n    return t.to(device, dtype if t.is_floating_point() or t.is_complex() else None, non_blocking)\nRuntimeError: CUDA error: out of memory\nCUDA kernel errors might be asynchronously reported at some other API call,so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1.\n"
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "vrt_sr",
+      "seconds": {
+        "tool": 6.6922583328559995
+      },
+      "worker_cleanup": {
+        "tool": "vrt_sr",
+        "pgid": 1684360,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "vrt_sr inference failed: VRT-main/main_test_vrt.py\", line 44, in main\n    model = model.to(device)\n            ^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1383, in to\n    return self._apply(convert)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 933, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 964, in _apply\n    param_applied = fn(param)\n                    ^^^^^^^^^\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1369, in convert\n    return t.to(\n           ^^^^^\ntorch.AcceleratorError: CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nFor more detailed error information, run with CUDA_LOG_FILE=stderr\n\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 220, in main\n    _run_restoration_cli(cmd, repo, cfg, output, env, fps)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 93, in _run_restoration_cli\n    subprocess.run(cmd, cwd=work, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/VRT-main/main_test_vrt.py', '--task', '003_VRT_videosr_bi_Vimeo_7frames', '--folder_lq', '/tmp/baseline-local-6cjq5h9z/input', '--save_result', '--num_workers', '0', '--tile', '40', '64', '64', '--tile_overlap', '2', '8', '8']' returned non-zero exit status 1.\n"
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bi_reds",
+      "seconds": {
+        "tool": 4.550905496347696
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_sr_bi_reds",
+        "pgid": 1684561,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "rvrt_sr_bi_reds inference failed: rnel.cuda.o \nFAILED: [code=1] deform_attn_cuda_kernel.cuda.o \n/data1/rrj/conda_envs/cuda118-build/bin/nvcc -MD -MF deform_attn_cuda_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=deform_attn -DTORCH_API_INCLUDE_EXTENSION_H -isystem /data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/include -isystem /data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /data1/rrj/conda_envs/cuda118-build/include -isystem /data1/rrj/conda_envs/agentic_video/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_89,code=compute_89 -gencode=arch=compute_89,code=sm_89 --compiler-options '-fPIC' -std=c++20 -c /data1/rrj/code/prebuilt_models/RVRT-main/models/op/deform_attn_cuda_kernel.cu -o deform_attn_cuda_kernel.cuda.o \nnvcc fatal   : Value 'c++20' is not defined for option 'std'\nninja: build stopped: subcommand failed.\n\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 262, in main\n    _run_restoration_cli(cmd, repo, cfg, output, env, fps,\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 93, in _run_restoration_cli\n    subprocess.run(cmd, cwd=work, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/RVRT-main/main_test_rvrt.py', '--task', '001_RVRT_videosr_bi_REDS_30frames', '--folder_lq', '/tmp/baseline-rvrt-input-o09y2lt5/input', '--save_result', '--num_workers', '0', '--tile', '30', '64', '64', '--tile_overlap', '2', '8', '8']' returned non-zero exit status 1.\n"
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bi_vimeo",
+      "seconds": {
+        "tool": 4.446375870145857
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_sr_bi_vimeo",
+        "pgid": 1684782,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "rvrt_sr_bi_vimeo inference failed: nel.cuda.o \nFAILED: [code=1] deform_attn_cuda_kernel.cuda.o \n/data1/rrj/conda_envs/cuda118-build/bin/nvcc -MD -MF deform_attn_cuda_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=deform_attn -DTORCH_API_INCLUDE_EXTENSION_H -isystem /data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/include -isystem /data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /data1/rrj/conda_envs/cuda118-build/include -isystem /data1/rrj/conda_envs/agentic_video/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_89,code=compute_89 -gencode=arch=compute_89,code=sm_89 --compiler-options '-fPIC' -std=c++20 -c /data1/rrj/code/prebuilt_models/RVRT-main/models/op/deform_attn_cuda_kernel.cu -o deform_attn_cuda_kernel.cuda.o \nnvcc fatal   : Value 'c++20' is not defined for option 'std'\nninja: build stopped: subcommand failed.\n\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 262, in main\n    _run_restoration_cli(cmd, repo, cfg, output, env, fps,\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 93, in _run_restoration_cli\n    subprocess.run(cmd, cwd=work, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/RVRT-main/main_test_rvrt.py', '--task', '002_RVRT_videosr_bi_Vimeo_14frames', '--folder_lq', '/tmp/baseline-rvrt-input-gy500k3w/input', '--save_result', '--num_workers', '0', '--tile', '14', '64', '64', '--tile_overlap', '2', '8', '8']' returned non-zero exit status 1.\n"
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bd_vimeo",
+      "seconds": {
+        "tool": 5.099358092993498
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_sr_bd_vimeo",
+        "pgid": 1685359,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "rvrt_sr_bd_vimeo inference failed: nel.cuda.o \nFAILED: [code=1] deform_attn_cuda_kernel.cuda.o \n/data1/rrj/conda_envs/cuda118-build/bin/nvcc -MD -MF deform_attn_cuda_kernel.cuda.o.d -DTORCH_EXTENSION_NAME=deform_attn -DTORCH_API_INCLUDE_EXTENSION_H -isystem /data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/include -isystem /data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/include/torch/csrc/api/include -isystem /data1/rrj/conda_envs/cuda118-build/include -isystem /data1/rrj/conda_envs/agentic_video/include/python3.11 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_89,code=compute_89 -gencode=arch=compute_89,code=sm_89 --compiler-options '-fPIC' -std=c++20 -c /data1/rrj/code/prebuilt_models/RVRT-main/models/op/deform_attn_cuda_kernel.cu -o deform_attn_cuda_kernel.cuda.o \nnvcc fatal   : Value 'c++20' is not defined for option 'std'\nninja: build stopped: subcommand failed.\n\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 262, in main\n    _run_restoration_cli(cmd, repo, cfg, output, env, fps,\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 93, in _run_restoration_cli\n    subprocess.run(cmd, cwd=work, check=True, env=env)\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/external/RVRT-main/main_test_rvrt.py', '--task', '003_RVRT_videosr_bd_Vimeo_14frames', '--folder_lq', '/tmp/baseline-rvrt-input-2vp0e7ah/input', '--save_result', '--num_workers', '0', '--tile', '14', '64', '64', '--tile_overlap', '2', '8', '8']' returned non-zero exit status 1.\n"
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "basicvsrpp",
+      "seconds": {
+        "tool": 3.699002095963806
+      },
+      "worker_cleanup": {
+        "tool": "basicvsrpp",
+        "pgid": 1685593,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "basicvsrpp inference failed: mmcv/blob/master/docs/en/compatibility.md for more details.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\n    run_video_worker(args.name, cfg, args.input, args.output)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 469, in run_video_worker\n    outputs = restore_video(name, cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 171, in restore_video\n    model = load_model(name, cfg)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 344, in load_model\n    return model.to(cfg.get(\"device\", \"cuda\")).eval()\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 989, in to\n    return self._apply(convert)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 641, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 641, in _apply\n    module._apply(fn)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 641, in _apply\n    module._apply(fn)\n  [Previous line repeated 3 more times]\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 664, in _apply\n    param_applied = fn(param)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 987, in convert\n    return t.to(device, dtype if t.is_floating_point() or t.is_complex() else None, non_blocking)\nRuntimeError: CUDA error: out of memory\nCUDA kernel errors might be asynchronously reported at some other API call,so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1.\n"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "vrt_deblur",
+      "status": "cached_failure"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_dvd",
+      "status": "cached_failure"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_gopro",
+      "status": "cached_failure"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "dstnet_gopro",
+      "status": "cached_failure"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "dstnet_gopro_large",
+      "status": "cached_failure"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "dstnet_dvd",
+      "status": "cached_failure"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "dstnet_bsd",
+      "status": "cached_failure"
+    },
+    {
+      "round": 4,
+      "task": "super-resolution",
+      "tool": "vrt_sr",
+      "status": "cached_failure"
+    },
+    {
+      "round": 4,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bi_reds",
+      "status": "cached_failure"
+    },
+    {
+      "round": 4,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bi_vimeo",
+      "status": "cached_failure"
+    },
+    {
+      "round": 4,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bd_vimeo",
+      "status": "cached_failure"
+    },
+    {
+      "round": 4,
+      "task": "super-resolution",
+      "tool": "basicvsrpp",
+      "status": "cached_failure"
+    },
+    {
+      "round": 5,
+      "task": "motion deblurring",
+      "tool": "vrt_deblur",
+      "status": "cached_failure"
+    },
+    {
+      "round": 5,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_dvd",
+      "status": "cached_failure"
+    },
+    {
+      "round": 5,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_gopro",
+      "status": "cached_failure"
+    },
+    {
+      "round": 5,
+      "task": "motion deblurring",
+      "tool": "dstnet_gopro",
+      "status": "cached_failure"
+    },
+    {
+      "round": 5,
+      "task": "motion deblurring",
+      "tool": "dstnet_gopro_large",
+      "status": "cached_failure"
+    },
+    {
+      "round": 5,
+      "task": "motion deblurring",
+      "tool": "dstnet_dvd",
+      "status": "cached_failure"
+    },
+    {
+      "round": 5,
+      "task": "motion deblurring",
+      "tool": "dstnet_bsd",
+      "status": "cached_failure"
+    }
+  ],
+  "evaluations": [
+    [
+      [
+        "noise",
+        "very low"
+      ],
+      [
+        "compression",
+        "very low"
+      ],
+      [
+        "blur",
+        "medium"
+      ],
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "low resolution",
+        "medium"
+      ],
+      [
+        "low frame rate",
+        "very low"
+      ],
+      [
+        "rain",
+        "very low"
+      ],
+      [
+        "haze",
+        "very low"
+      ]
+    ]
+  ],
+  "frame_count": 64,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 64,
+  "endpoint_span_seconds": 2.625,
+  "identifier_schema": "video8",
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "action": "rescheduled",
+      "prior_plan": [
+        "motion deblurring",
+        "super-resolution"
+      ],
+      "new_plan": [
+        "super-resolution",
+        "motion deblurring"
+      ],
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "action": "rescheduled",
+      "prior_plan": [
+        "super-resolution",
+        "motion deblurring"
+      ],
+      "new_plan": [
+        "motion deblurring",
+        "super-resolution"
+      ],
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "action": "rescheduled",
+      "prior_plan": [
+        "motion deblurring",
+        "super-resolution"
+      ],
+      "new_plan": [
+        "super-resolution",
+        "motion deblurring"
+      ],
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 4,
+      "task": "super-resolution",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 4,
+      "task": "super-resolution",
+      "action": "rescheduled",
+      "prior_plan": [
+        "super-resolution",
+        "motion deblurring"
+      ],
+      "new_plan": [
+        "motion deblurring",
+        "super-resolution"
+      ],
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 5,
+      "task": "motion deblurring",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 5,
+      "task": "motion deblurring",
+      "action": "rescheduled",
+      "prior_plan": [
+        "motion deblurring",
+        "super-resolution"
+      ],
+      "new_plan": [
+        "super-resolution",
+        "motion deblurring"
+      ],
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    }
+  ],
+  "timing": {
+    "total_seconds": 100.01055734790862,
+    "stages": {
+      "read_media": 0.025410235859453678,
+      "identifier_initial": 17.258988371584564,
+      "router": 5.2516814321279526e-05,
+      "tool": 76.60717948665842,
+      "assessor": 5.819877392146736
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

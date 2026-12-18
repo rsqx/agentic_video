@@ -1,0 +1,3 @@
+{"tool": "realbasicvsr", "status": "available", "reason": "Real three-frame CLI inference", "output_count": 3, "output_shape": [256, 256, 3], "tasks": ["super-resolution"], "seconds": 10.19178788503632, "checked_at": "2026-10-16T17:11:15.770031+00:00"}
+{"tool": "avernet", "status": "available", "reason": "Local weights + forward + output count/resolution verified", "tasks": ["all_in_one", "video_decompression"], "seconds": 10.312072525033727, "checked_at": "2026-10-16T17:11:26.082769+00:00"}
+{"tool": "basicvsrpp", "status": "available", "reason": "Local weights + forward + output count/resolution verified", "tasks": ["super-resolution", "video_super_resolution"], "seconds": 10.012556019006297, "checked_at": "2026-10-16T17:11:36.095646+00:00"}

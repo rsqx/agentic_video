@@ -1,0 +1,45 @@
+{
+  "tools": 3,
+  "available": 3,
+  "results": [
+    {
+      "tool": "realbasicvsr",
+      "status": "available",
+      "reason": "Real three-frame CLI inference",
+      "output_count": 3,
+      "output_shape": [
+        256,
+        256,
+        3
+      ],
+      "tasks": [
+        "super-resolution"
+      ],
+      "seconds": 9.750414319103584,
+      "checked_at": "2026-10-16T17:12:11.214838+00:00"
+    },
+    {
+      "tool": "avernet",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "all_in_one",
+        "video_decompression"
+      ],
+      "seconds": 10.40018312097527,
+      "checked_at": "2026-10-16T17:12:21.615415+00:00"
+    },
+    {
+      "tool": "basicvsrpp",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "super-resolution",
+        "video_super_resolution"
+      ],
+      "seconds": 10.165253598010167,
+      "checked_at": "2026-10-16T17:12:31.781013+00:00"
+    }
+  ],
+  "quality_validated": false
+}

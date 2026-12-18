@@ -1,0 +1,139 @@
+{
+  "id": "128__dark_to_noise_offset",
+  "variant": "linear",
+  "input": "/data1/rrj/code/agentic_video/data/benchmark/local-restoration-reds-temporal-v1/inputs/128__dark_to_noise_offset",
+  "gt": "/data1/rrj/code/agentic_video/data/benchmark/local-restoration-reds-temporal-v1/gt/128",
+  "has_reference": true,
+  "order_policy": null,
+  "status": "complete",
+  "config_sha256": "7a30bec7954a7e631bfd84eac78327808260a17bcfd122ca3470e2a93d94ed76",
+  "shot_boundaries": [],
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/local_restoration_proxy_worker.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds-temporal-v1-20261204/ablation/A/linear/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/data/benchmark/local-restoration-reds-temporal-v1/inputs/128__dark_to_noise_offset",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds-temporal-v1-20261204/ablation/A/linear/128__dark_to_noise_offset"
+  ],
+  "returncode": 0,
+  "pipeline_seconds": 4.270171346026473,
+  "summary": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds-temporal-v1-20261204/ablation/A/linear/128__dark_to_noise_offset/128__dark_to_noise_offset/summary.json",
+  "timing": {
+    "total_seconds": 3.9897009490523487,
+    "stages": {
+      "read_media": 2.7007631639717147,
+      "identifier_initial": 0.1364273780491203,
+      "router": 1.534994225949049e-05,
+      "tool": 0.31698789505753666,
+      "assessor": 0.19009058410301805
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  },
+  "trials": [
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "proxy_clip_gain",
+      "seconds": {
+        "tool": 0.17223859403748065,
+        "assessor": 0.09353946603368968
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "very low",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "raw_score": 77.04416275024414,
+        "quality_0_100": 77.04416275024414,
+        "severity": "very low"
+      }
+    },
+    {
+      "round": 2,
+      "task": "denoising",
+      "tool": "proxy_bilateral",
+      "seconds": {
+        "tool": 0.144749301020056,
+        "assessor": 0.09655111806932837
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "very low",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "raw_score": 79.72537167867024,
+        "quality_0_100": 79.72537167867024,
+        "severity": "very low"
+      }
+    }
+  ],
+  "mode": "stub_agents",
+  "initial_plan": [
+    "brightening",
+    "denoising"
+  ],
+  "completed_tasks": [
+    "brightening",
+    "denoising"
+  ],
+  "pending_tasks": [],
+  "no_op": false,
+  "state_transitions": [],
+  "task_order": {
+    "policy": "router",
+    "seed": null,
+    "changes_order_only": true,
+    "agenda": [
+      "brightening",
+      "denoising"
+    ],
+    "planned_order": [
+      "brightening",
+      "denoising"
+    ],
+    "policy_record": {
+      "policy": "router",
+      "changes_order_only": true,
+      "affects": [
+        "task_order"
+      ],
+      "fixed": [
+        "diagnosis",
+        "task_set",
+        "candidate_tools",
+        "budget",
+        "reflection",
+        "rollback",
+        "reschedule"
+      ],
+      "effective_order": [
+        "brightening",
+        "denoising"
+      ]
+    },
+    "executed_order": [
+      "brightening",
+      "denoising"
+    ]
+  },
+  "output_metrics": {
+    "metrics": {
+      "psnr": 13.906310261424862
+    },
+    "mse": 2645.1440912882485,
+    "psnr_infinite": false,
+    "reference": "present",
+    "aggregation": "pooled_pixel_mse_per_clip"
+  },
+  "metrics_seconds": 0.3646978778997436
+}

@@ -1,0 +1,19 @@
+# Python 3.11, separate from main and FineVQ.
+torch==2.4.1
+torchvision==0.19.1
+numpy==1.26.4
+opencv-python==4.11.0.86
+Pillow>=10,<12
+timm==0.4.12
+cupy-cuda12x==12.3.0
+omegaconf==2.3.0
+einops>=0.6
+loguru>=0.7
+scipy>=1.10,<1.16
+yacs==0.1.8
+easydict==1.13
+tensorboard>=2.14,<3
+PyYAML>=6
+tqdm
+imageio
+packaging>=24

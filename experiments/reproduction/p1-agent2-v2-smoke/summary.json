@@ -1,0 +1,51 @@
+{
+  "variants": {
+    "reflection": {
+      "attempted": 1,
+      "status_counts": {
+        "incomplete": 1
+      },
+      "metrics": {
+        "psnr": 23.656601130962372,
+        "ssim": 0.7069605310422834,
+        "lpips": 0.4448536327108741,
+        "maniqa": 0.11016316164750606,
+        "clipiqa": 0.2199493288062513,
+        "musiq": 25.873977601528168
+      },
+      "metric_valid_videos": {
+        "psnr": 1,
+        "ssim": 1,
+        "lpips": 1,
+        "maniqa": 1,
+        "clipiqa": 1,
+        "musiq": 1
+      },
+      "complete_metrics": {
+        "psnr": null,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "complete_metric_valid_videos": {
+        "psnr": 0,
+        "ssim": 0,
+        "lpips": 0,
+        "maniqa": 0,
+        "clipiqa": 0,
+        "musiq": 0
+      },
+      "complete_videos": 0,
+      "no_op_videos": 0,
+      "pipeline_seconds_mean": 342.88590943301097,
+      "pipeline_seconds_total": 342.88590943301097,
+      "metric_errors": 0,
+      "psnr_infinite_videos": 0
+    }
+  },
+  "aggregation": "macro_mean_per_video_on_valid_values",
+  "quality_validated": false,
+  "failure_policy": "All attempts counted; metrics include incomplete outputs for diagnostics; complete_metrics and their denominators only include completed outputs; perfect PSNR is null+flag; no-op is not restoration evidence"
+}

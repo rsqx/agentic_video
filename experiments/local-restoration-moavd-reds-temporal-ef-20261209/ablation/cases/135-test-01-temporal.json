@@ -1,0 +1,59 @@
+{
+  "id": "135-test-01-temporal",
+  "source_id": "135",
+  "scenario": "one_boundary",
+  "operations": [
+    "blur",
+    "low frame rate"
+  ],
+  "same_geometry": false,
+  "retained_indices": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96
+  ],
+  "truth": [
+    {
+      "frame": 12,
+      "source_frame": 45,
+      "timestamp_seconds": 1.875,
+      "first_affected_source_frame": 48,
+      "first_affected_timestamp_seconds": 2.0,
+      "added": [
+        "blur"
+      ],
+      "removed": [],
+      "before": {
+        "low frame rate": "medium"
+      },
+      "after": {
+        "blur": "medium",
+        "low frame rate": "medium"
+      }
+    }
+  ],
+  "detected": [],
+  "segmentation_identifier_calls": 3
+}

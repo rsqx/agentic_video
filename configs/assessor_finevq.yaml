@@ -1,0 +1,15 @@
+# Pass with --assessor-config; replaces only agents.assessor in the base config.
+# Full FineVQ checkpoint, not a MoA-VR Res-VQ reproduction checkpoint.
+assessor:
+  type: finevq_local
+  repo_path: external/FineVQ
+  model_path: /data0/rrj/models/FineVQ_score
+  # null uses the current interpreter. Set an isolated compatible Python here.
+  python: /data1/rrj/conda_envs/finevq-isolated/bin/python
+  device: cuda
+  dtype: bfloat16
+  use_flash_attn: false
+  sample_frames: 8
+  max_seq_length: 4096
+  score_range: [0, 100]  # FineVQ MOS range; raw score is retained for ranking.
+  timeout: 600          # Per request, including first model load (seconds).

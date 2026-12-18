@@ -1,0 +1,73 @@
+{
+  "id": "s00001-c000-noise-medium",
+  "variant": "reflection",
+  "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-noise-medium",
+  "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+  "status": "error",
+  "config_sha256": "f859b339f43ba7bac08240bae3c3424e8d180d53de57f59a8bd9d9a830488195",
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/run_baseline.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/e2e-reflection/reflection/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-noise-medium",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/e2e-reflection/reflection/s00001-c000-noise-medium"
+  ],
+  "returncode": 1,
+  "pipeline_seconds": 3.5309870149940252,
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/data1/rrj/code/agentic_video/experiments/nontraining/e2e-reflection/reflection/s00001-c000-noise-medium/s00001-c000-noise-medium/summary.json'",
+  "input_metrics": {
+    "metrics": {
+      "psnr": 25.025181770324707,
+      "ssim": 0.7912672724759522,
+      "lpips": 0.21576084941625595,
+      "maniqa": 0.24544693529605865,
+      "clipiqa": 0.3836776167154312,
+      "musiq": 46.254295349121094
+    },
+    "per_frame": [
+      {
+        "frame": 0,
+        "psnr": 25.0361270904541,
+        "ssim": 0.7944795495487779,
+        "lpips": 0.21351073682308197,
+        "maniqa": 0.2542661130428314,
+        "clipiqa": 0.39116203784942627,
+        "musiq": 46.03599548339844
+      },
+      {
+        "frame": 8,
+        "psnr": 25.014236450195312,
+        "ssim": 0.7880549954031264,
+        "lpips": 0.21801096200942993,
+        "maniqa": 0.2366277575492859,
+        "clipiqa": 0.37619319558143616,
+        "musiq": 46.47259521484375
+      }
+    ],
+    "frame_count": 9,
+    "sample_stride": 8,
+    "alignment": "strict",
+    "color_space": "RGB",
+    "nr_resolution": "native_output",
+    "aggregation": "arithmetic_mean_per_frame",
+    "psnr_infinite": false,
+    "directions": {
+      "psnr": "higher",
+      "ssim": "higher",
+      "lpips": "lower",
+      "maniqa": "higher",
+      "clipiqa": "higher",
+      "musiq": "higher"
+    },
+    "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-noise-medium",
+    "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+    "fps": 24.0,
+    "seed": 0,
+    "pyiqa_version": "0.1.16"
+  }
+}

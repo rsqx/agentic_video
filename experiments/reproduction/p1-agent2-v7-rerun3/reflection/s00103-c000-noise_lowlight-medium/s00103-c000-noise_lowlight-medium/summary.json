@@ -1,0 +1,434 @@
+{
+  "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00103-c000-noise_lowlight-medium",
+  "output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/reflection/s00103-c000-noise_lowlight-medium/s00103-c000-noise_lowlight-medium/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/reflection/s00103-c000-noise_lowlight-medium/s00103-c000-noise_lowlight-medium/result_frames",
+  "execution_mode": "reflection",
+  "quality_validated": false,
+  "mode": "model_agents",
+  "status": "complete",
+  "initial_plan": [
+    "denoising",
+    "brightening"
+  ],
+  "completed_tasks": [
+    "denoising",
+    "brightening"
+  ],
+  "pending_tasks": [],
+  "trials": [
+    {
+      "round": 1,
+      "task": "denoising",
+      "tool": "vrt_denoise",
+      "seconds": {
+        "tool": 111.99332394171506,
+        "assessor": 9.892833300866187
+      },
+      "worker_cleanup": {
+        "tool": "vrt_denoise",
+        "pgid": 526876,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "denoising",
+        "raw_score": 71.5,
+        "quality_0_100": 71.5,
+        "severity": "low",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 1,
+      "task": "denoising",
+      "tool": "rvrt_denoise_davis",
+      "seconds": {
+        "tool": 49.39535045111552,
+        "assessor": 0.2605959218926728,
+        "identifier_verification": 2.203989829402417
+      },
+      "worker_cleanup": {
+        "tool": "rvrt_denoise_davis",
+        "pgid": 533858,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "denoising",
+        "raw_score": 72.5,
+        "quality_0_100": 72.5,
+        "severity": "low",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "accepted",
+      "selected": true,
+      "severity": "very low",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "very low"
+          ],
+          [
+            "compression",
+            "very low"
+          ],
+          [
+            "blur",
+            "very low"
+          ],
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "low resolution",
+            "very low"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "very low"
+          ]
+        ]
+      ]
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "mirnet",
+      "seconds": {
+        "tool": 10.94852601736784,
+        "assessor": 0.2613415471278131
+      },
+      "worker_cleanup": {
+        "tool": "mirnet",
+        "pgid": 539847,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "brightening",
+        "raw_score": 61.0,
+        "quality_0_100": 61.0,
+        "severity": "low",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "fastllve",
+      "seconds": {
+        "tool": 6.359615737106651
+      },
+      "worker_cleanup": {
+        "tool": "fastllve",
+        "pgid": 541692,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "fastllve inference failed:  \"/tmp/fastllve-source-ud3h5bku/models/IALUT/IALUT_model.py\", line 64, in forward\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1518, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1527, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/tmp/fastllve-source-ud3h5bku/models/IALUT/backbone.py\", line 75, in forward\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1518, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1527, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 215, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1518, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1527, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/tmp/fastllve-source-ud3h5bku/models/IALUT/backbone.py\", line 42, in forward\ntorch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.25 GiB. GPU 0 has a total capacty of 47.37 GiB of which 746.62 MiB is free. Process 513765 has 4.42 GiB memory in use. Process 524704 has 33.06 GiB memory in use. Including non-PyTorch memory, this process has 9.12 GiB memory in use. Of the allocated memory 8.43 GiB is allocated by PyTorch, and 243.91 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF\n"
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "rqllie_lolv1",
+      "seconds": {
+        "tool": 20.954951737076044,
+        "assessor": 0.2958283852785826,
+        "identifier_verification": 2.1865137540735304
+      },
+      "worker_cleanup": {
+        "tool": "rqllie_lolv1",
+        "pgid": 544211,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "brightening",
+        "raw_score": 68.5,
+        "quality_0_100": 68.5,
+        "severity": "low",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "accepted",
+      "selected": true,
+      "severity": "very low",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "very low"
+          ],
+          [
+            "compression",
+            "very low"
+          ],
+          [
+            "blur",
+            "very low"
+          ],
+          [
+            "dark",
+            "very low"
+          ],
+          [
+            "low resolution",
+            "very low"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "low"
+          ]
+        ]
+      ]
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "rqllie_lolv2_real",
+      "seconds": {
+        "tool": 21.059187547769397,
+        "assessor": 0.2373183867894113
+      },
+      "worker_cleanup": {
+        "tool": "rqllie_lolv2_real",
+        "pgid": 544829,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "brightening",
+        "raw_score": 65.5,
+        "quality_0_100": 65.5,
+        "severity": "low",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "rqllie_lolv2_syn",
+      "seconds": {
+        "tool": 20.819000239949673,
+        "assessor": 0.28368678828701377
+      },
+      "worker_cleanup": {
+        "tool": "rqllie_lolv2_syn",
+        "pgid": 546035,
+        "process_group_leftovers": [],
+        "gpu_release_confirmed": true,
+        "gpu_release_reason": "released",
+        "gpu_release_pids": []
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "brightening",
+        "raw_score": 65.0,
+        "quality_0_100": 65.0,
+        "severity": "low",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    }
+  ],
+  "evaluations": [
+    [
+      [
+        "noise",
+        "medium"
+      ],
+      [
+        "compression",
+        "very low"
+      ],
+      [
+        "blur",
+        "very low"
+      ],
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "low resolution",
+        "very low"
+      ],
+      [
+        "low frame rate",
+        "very low"
+      ],
+      [
+        "rain",
+        "very low"
+      ],
+      [
+        "haze",
+        "very low"
+      ]
+    ]
+  ],
+  "frame_count": 64,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 64,
+  "endpoint_span_seconds": 2.625,
+  "identifier_schema": "video8",
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "denoising",
+      "action": "accepted",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "action": "accepted",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    }
+  ],
+  "timing": {
+    "total_seconds": 274.9466436393559,
+    "stages": {
+      "read_media": 0.2001767479814589,
+      "identifier_initial": 16.833575112745166,
+      "router": 1.4508143067359924e-05,
+      "tool": 241.5299556721002,
+      "assessor": 11.23160433024168,
+      "identifier_verification": 4.390503583475947
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

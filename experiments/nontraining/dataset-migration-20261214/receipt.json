@@ -1,0 +1,42 @@
+{
+  "status": "complete",
+  "manifests": {
+    "moavd-inspired-reds-v1/manifest.jsonl": {
+      "rows": 568,
+      "sha256": "2e5bf3970655ce6c78b352a8cc5c8eaabc1716daaf879cd6225ea20f4a53a611"
+    },
+    "moavd-inspired-reds-v1/test_same_geometry.jsonl": {
+      "rows": 222,
+      "sha256": "5b42dc48cfa34068ade9fae82bb6617d7e64e9152d04705b8852a1b7706d25e9"
+    },
+    "moavd-inspired-reds-temporal-v1/manifest.jsonl": {
+      "rows": 441,
+      "sha256": "bfbfd178c98cb423aebc9643b0af97c76384a4a327aaa1f60a2a03452073ccc6"
+    },
+    "moavd-inspired-reds-temporal-v1/test.jsonl": {
+      "rows": 400,
+      "sha256": "f848da37e859a8d3de11c1f202cb236d8ff63145c4e4bc048625d5cae3d6ea4f"
+    },
+    "moavd-inspired-reds-temporal-v1/test_constant_controls.jsonl": {
+      "rows": 27,
+      "sha256": "943271083c8434ea9c55be2a1757db75a4d1bea20a9a7dc72c2bf828152680e0"
+    },
+    "moavd-inspired-reds-temporal-v1/test_same_geometry.jsonl": {
+      "rows": 222,
+      "sha256": "22f5c5861d3e933786dd494e34f1334bf0e16ba8171c7bf39b00b3e266f149b1"
+    },
+    "moavd-inspired-reds-temporal-v1/val.jsonl": {
+      "rows": 41,
+      "sha256": "16019afa1996f9720a77823cd036bf28b90d40c3fc20146cf5ff20ead192ba77"
+    }
+  },
+  "media_directories": 1218,
+  "remaining_source_files": 75224,
+  "remaining_source_allocated_bytes": 86997549056,
+  "source_directories": 188,
+  "targets": [
+    "/data0/rrj/datasets/moavd-inspired-reds-v1",
+    "/data0/rrj/datasets/moavd-inspired-reds-temporal-v1"
+  ],
+  "legacy_manifests_retained": true
+}

@@ -1,0 +1,284 @@
+{
+  "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00091-c000-lowres-medium",
+  "output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00091-c000-lowres-medium/s00091-c000-lowres-medium/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00091-c000-lowres-medium/s00091-c000-lowres-medium/result_frames",
+  "execution_mode": "reflection",
+  "quality_validated": false,
+  "mode": "model_agents",
+  "status": "complete",
+  "initial_plan": [
+    "super-resolution"
+  ],
+  "completed_tasks": [
+    "super-resolution"
+  ],
+  "pending_tasks": [],
+  "trials": [
+    {
+      "round": 1,
+      "task": "super-resolution",
+      "tool": "vrt_sr",
+      "seconds": {
+        "tool": 28.13666195375845,
+        "assessor": 10.981995287816972
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 30.0,
+        "quality_0_100": 30.0,
+        "severity": "high",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 1,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bi_reds",
+      "seconds": {
+        "tool": 15.553009300027043,
+        "assessor": 0.28043538285419345,
+        "identifier_verification": 2.3202599943615496
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 45.75,
+        "quality_0_100": 45.75,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "accepted",
+      "selected": true,
+      "severity": "very low",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "very low"
+          ],
+          [
+            "compression",
+            "low"
+          ],
+          [
+            "blur",
+            "very low"
+          ],
+          [
+            "dark",
+            "very low"
+          ],
+          [
+            "low resolution",
+            "very low"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "very low"
+          ]
+        ]
+      ]
+    },
+    {
+      "round": 1,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bi_vimeo",
+      "seconds": {
+        "tool": 14.229942442849278,
+        "assessor": 0.2937546190805733
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 36.0,
+        "quality_0_100": 36.0,
+        "severity": "high",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 1,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bd_vimeo",
+      "seconds": {
+        "tool": 14.52303853398189,
+        "assessor": 0.29661247227340937
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 30.875,
+        "quality_0_100": 30.875000000000004,
+        "severity": "high",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 1,
+      "task": "super-resolution",
+      "tool": "basicvsrpp",
+      "seconds": {
+        "tool": 8.522755985148251,
+        "assessor": 0.2964349859394133
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 40.25,
+        "quality_0_100": 40.25,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    }
+  ],
+  "evaluations": [
+    [
+      [
+        "noise",
+        "very low"
+      ],
+      [
+        "compression",
+        "very low"
+      ],
+      [
+        "blur",
+        "very low"
+      ],
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "low resolution",
+        "medium"
+      ],
+      [
+        "low frame rate",
+        "very low"
+      ],
+      [
+        "rain",
+        "very low"
+      ],
+      [
+        "haze",
+        "very low"
+      ]
+    ]
+  ],
+  "frame_count": 64,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 64,
+  "endpoint_span_seconds": 2.625,
+  "identifier_schema": "video8",
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "super-resolution",
+      "action": "accepted",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    }
+  ],
+  "timing": {
+    "total_seconds": 112.72746204026043,
+    "stages": {
+      "read_media": 0.026222032960504293,
+      "identifier_initial": 16.537183852866292,
+      "router": 8.354894816875458e-06,
+      "tool": 80.96540821576491,
+      "assessor": 12.149232747964561,
+      "identifier_verification": 2.3202599943615496
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

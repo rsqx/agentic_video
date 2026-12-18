@@ -1,0 +1,32 @@
+{
+  "pid": 3274674,
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "scripts/prepare_identifier_data.py",
+    "--source-root",
+    "/data0/rrj/datasets/REDS/train_sharp",
+    "--exclude-source-ids",
+    "000",
+    "011",
+    "015",
+    "020",
+    "--source-fps",
+    "24",
+    "--reference-fps",
+    "24",
+    "--clip-frames",
+    "64",
+    "--clips-per-source",
+    "1",
+    "--max-side",
+    "512",
+    "--seed",
+    "0",
+    "--output",
+    "/data0/rrj/datasets/agentic-video-identifier-reds-v1"
+  ],
+  "log": "/data1/rrj/code/agentic_video/experiments/priority-run/identifier-data.log",
+  "output": "/data0/rrj/datasets/agentic-video-identifier-reds-v1"
+}

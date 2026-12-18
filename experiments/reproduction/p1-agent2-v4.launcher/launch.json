@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "action": "launch_non_training_reproduction",
+  "training": false,
+  "quality_validated": false,
+  "paper_comparable": false,
+  "snapshot": "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-agent2-v4/snapshot.json",
+  "snapshot_sha256": "096f9e3d9b23895b5ec609dea6d8db46b52ce2c6f6490f8505da5a6deb16462b",
+  "snapshot_weight_freeze": "full_sha256",
+  "manifest": "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-agent2-v4/manifest.json",
+  "manifest_sha256": "1b9c45c5a83fcdfd0992842d14174dbc1fca479d5cff6c3f8d750f13ac85f1a2",
+  "config": "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-agent2-v4/config.yaml",
+  "config_sha256": "b27093f0b62171077bc7b9d88da44a34fab6104fc513d97b7350e9d0967e5ec2",
+  "cases": 11,
+  "variants": [
+    "reflection"
+  ],
+  "subset": false,
+  "tools_reduced": false,
+  "output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4",
+  "launcher_dir": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4.launcher",
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/run_experiments.py",
+    "--manifest",
+    "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-agent2-v4/manifest.json",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-agent2-v4/config.yaml",
+    "--snapshot",
+    "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-agent2-v4/snapshot.json",
+    "--output",
+    "experiments/reproduction/p1-agent2-v4",
+    "--variants",
+    "reflection",
+    "--device",
+    "cuda",
+    "--alignment",
+    "strict",
+    "--sample-stride",
+    "1",
+    "--seed",
+    "0",
+    "--timeout",
+    "3600.0"
+  ],
+  "effective_settings": {
+    "identifier_type": "qwen_vl_local",
+    "identifier_schema": "video8",
+    "identifier_lora": "/data1/rrj/code/agentic_video/experiments/identifier-qwen-reds236-run1/epoch-011/adapter",
+    "assessor_type": "internlm_local",
+    "assessor_lora": "/data1/rrj/code/agentic_video/experiments/assessor-finevd-run2-auto/epoch-007/language_adapter",
+    "assessor_dtype": "bfloat16",
+    "router_type": "offline",
+    "router_flags": {
+      "execution_mode": "reflection",
+      "with_retrieval": false,
+      "with_rollback": true,
+      "with_reschedule": true
+    },
+    "candidate_counts": {
+      "low_light_enhancement": 5,
+      "video_decompression": 1,
+      "video_denoising": 2,
+      "video_deblurring": 7,
+      "video_super_resolution": 5,
+      "video_dehazing": 2,
+      "video_deraining": 3,
+      "video_frame_interpolation": 2
+    },
+    "overlay": {
+      "variants": [
+        "reflection"
+      ],
+      "assessor_config": "",
+      "identifier_config": "",
+      "llm": "",
+      "offline_router": false,
+      "tools": null,
+      "max_rounds": null,
+      "max_samples": null,
+      "device": "cuda",
+      "alignment": "strict",
+      "sample_stride": 1,
+      "seed": 0,
+      "timeout": 3600.0
+    },
+    "overlay_sha256": "e1ec1e263c12e1595bce1ce2652533ca1854dddc529ed98f7dea650d83043b60"
+  },
+  "cpu_policy": {
+    "threads": 8,
+    "note": "CPU metric scoring dominates wall clock; threads are recorded because they change runtime and GPU idle share"
+  },
+  "gpu_policy": {
+    "requested_uuid": "GPU-910e1310-cc8d-7eac-d983-4b67a0ad9df7",
+    "poll_seconds": 30.0,
+    "idle_confirmations": 2,
+    "require_zero_compute_processes": true,
+    "reservation": "none; cross-user race cannot be eliminated",
+    "device_pin": "CUDA_VISIBLE_DEVICES=<uuid>",
+    "max_wait_seconds": null
+  },
+  "note": "Snapshot verification runs before any idle check; a timeout is resource blockage, not success. No model is loaded while waiting.",
+  "status": "finished",
+  "launcher_pid": 116626,
+  "created_at": "2026-10-29T19:24:30.275779+00:00",
+  "samples": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4.launcher/gpu_samples.jsonl",
+  "log": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4.launcher/run.log",
+  "gpu_uuid": "GPU-910e1310-cc8d-7eac-d983-4b67a0ad9df7",
+  "gpu_index": 7,
+  "idle_confirmations_observed": 2,
+  "launched_at": "2026-10-29T19:25:01.334347+00:00",
+  "child_pid": 122625,
+  "interrupted_by": null,
+  "returncode": 2,
+  "elapsed_seconds": 2188.2,
+  "finished_at": "2026-10-29T20:01:29.536423+00:00",
+  "resource_report": {
+    "available": true,
+    "window_seconds": 300.0,
+    "windows": [
+      {
+        "start_offset_seconds": 0.0,
+        "samples": 10,
+        "mean_utilization_percent": 43.6
+      },
+      {
+        "start_offset_seconds": 300.0,
+        "samples": 10,
+        "mean_utilization_percent": 30.6
+      },
+      {
+        "start_offset_seconds": 600.0,
+        "samples": 10,
+        "mean_utilization_percent": 48.6
+      },
+      {
+        "start_offset_seconds": 900.0,
+        "samples": 10,
+        "mean_utilization_percent": 31.8
+      },
+      {
+        "start_offset_seconds": 1200.0,
+        "samples": 10,
+        "mean_utilization_percent": 49.8
+      },
+      {
+        "start_offset_seconds": 1500.0,
+        "samples": 10,
+        "mean_utilization_percent": 61.9
+      },
+      {
+        "start_offset_seconds": 1800.0,
+        "samples": 10,
+        "mean_utilization_percent": 32.0
+      }
+    ],
+    "max_own_memory_mib": 46368,
+    "max_card_memory_used_mib": 46402,
+    "card_memory_total_mib": 49140,
+    "combined_fraction": 0.9443,
+    "utilization_ok": true,
+    "memory_ok": true,
+    "compliant": true,
+    "reasons": []
+  },
+  "note_success": "exit code alone is not quality or coverage evidence; run scripts/audit_reproduction_run.py on the output"
+}

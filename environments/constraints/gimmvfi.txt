@@ -1,0 +1,19 @@
+# Verified direct dependencies, 2026-10-16. See ../snapshots/gimmvfi.json.
+cupy-cuda12x==12.3.0
+easydict==1.13
+einops==0.8.2
+imageio==2.38.1
+loguru==0.7.3
+numpy==1.26.4
+omegaconf==2.3.0
+opencv-python==4.11.0.86
+packaging==26.3
+Pillow==11.3.0
+PyYAML==6.0.3
+scipy==1.15.3
+tensorboard==2.21.0
+timm==0.4.12
+torch==2.4.1
+torchvision==0.19.1
+tqdm==4.70.1
+yacs==0.1.8

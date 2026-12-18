@@ -1,0 +1,188 @@
+{
+  "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00098-c000-noise-medium",
+  "output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00098-c000-noise-medium/s00098-c000-noise-medium/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00098-c000-noise-medium/s00098-c000-noise-medium/result_frames",
+  "execution_mode": "reflection",
+  "quality_validated": false,
+  "mode": "model_agents",
+  "status": "incomplete",
+  "initial_plan": [
+    "denoising"
+  ],
+  "completed_tasks": [],
+  "pending_tasks": [
+    "denoising"
+  ],
+  "trials": [
+    {
+      "round": 1,
+      "task": "denoising",
+      "tool": "vrt_denoise",
+      "seconds": {
+        "tool": 111.77558670938015,
+        "assessor": 9.971784315072,
+        "identifier_verification": 2.1861710166558623
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "denoising",
+        "raw_score": 61.5,
+        "quality_0_100": 61.5,
+        "severity": "low",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "rejected",
+      "selected": true,
+      "severity": "low",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "low"
+          ],
+          [
+            "compression",
+            "very low"
+          ],
+          [
+            "blur",
+            "very low"
+          ],
+          [
+            "dark",
+            "very low"
+          ],
+          [
+            "low resolution",
+            "very low"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "very low"
+          ]
+        ]
+      ]
+    },
+    {
+      "round": 1,
+      "task": "denoising",
+      "tool": "rvrt_denoise_davis",
+      "seconds": {
+        "tool": 20.836786224972457,
+        "assessor": 0.27356563322246075
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "denoising",
+        "raw_score": 60.0,
+        "quality_0_100": 60.0,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    }
+  ],
+  "evaluations": [
+    [
+      [
+        "noise",
+        "medium"
+      ],
+      [
+        "compression",
+        "very low"
+      ],
+      [
+        "blur",
+        "very low"
+      ],
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "low resolution",
+        "very low"
+      ],
+      [
+        "low frame rate",
+        "very low"
+      ],
+      [
+        "rain",
+        "very low"
+      ],
+      [
+        "haze",
+        "very low"
+      ]
+    ]
+  ],
+  "frame_count": 64,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 64,
+  "endpoint_span_seconds": 2.625,
+  "identifier_schema": "video8",
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "denoising",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    }
+  ],
+  "timing": {
+    "total_seconds": 162.52622928423807,
+    "stages": {
+      "read_media": 0.22577470215037465,
+      "identifier_initial": 16.505370954051614,
+      "router": 1.3796146959066391e-05,
+      "tool": 132.6123729343526,
+      "assessor": 10.24534994829446,
+      "identifier_verification": 2.1861710166558623
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

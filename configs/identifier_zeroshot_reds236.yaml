@@ -1,0 +1,26 @@
+# Zero-shot baseline for the eight-category identifier.
+#
+# Same preprocessing protocol as the fine-tuned run, but no LoRA adapter, so
+# the result is the base Qwen2.5-VL-7B number that the fine-tuned adapter is
+# compared against (MoA-VR Table IV reports 51.18% for this baseline).
+project_root: /data1/rrj/code/agentic_video
+identifier:
+  type: qwen_vl_local
+  schema: video8
+  model_path: /data0/rrj/models/Qwen2.5-VL-7B-Instruct
+  lora_path: null
+  device: cuda
+  dtype: bfloat16
+  sample_stride: 8
+  max_video_frames: 16
+  reference_fps: 24
+  min_pixels: 3136
+  max_pixels: 100352
+  max_new_tokens: 512
+  max_parse_attempts: 1
+  lora_trainable: false
+training:
+  # Used by evaluate_identifier.py only for the source-leakage check.
+  # HISTORICAL ONLY: reds-v1 was removed from disk 2026-12-14; this path does not
+  # resolve. Kept for the record of the zero-shot comparison's data.
+  train_manifest: /data0/rrj/datasets/agentic-video-identifier-reds-v1/train.jsonl

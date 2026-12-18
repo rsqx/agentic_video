@@ -1,0 +1,136 @@
+{
+  "id": "s00001-c000-compression-medium",
+  "variant": "linear",
+  "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-compression-medium",
+  "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+  "status": "error",
+  "config_sha256": "a8d46af1efe79f42867513c9bf719936ebd61f5f766e8b8df1bd9066a8841f89",
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/run_baseline.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/perf-e2e/linear/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-compression-medium",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/perf-e2e/linear/s00001-c000-compression-medium"
+  ],
+  "returncode": 1,
+  "pipeline_seconds": 18.39116978691891,
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/data1/rrj/code/agentic_video/experiments/nontraining/perf-e2e/linear/s00001-c000-compression-medium/s00001-c000-compression-medium/summary.json'",
+  "input_metrics": {
+    "metrics": {
+      "psnr": 28.43718613518609,
+      "ssim": 0.8989596281628223,
+      "lpips": 0.08789348685079151,
+      "maniqa": 0.3242770300971137,
+      "clipiqa": 0.370057526561949,
+      "musiq": 63.016478644477
+    },
+    "per_frame": [
+      {
+        "frame": 0,
+        "psnr": 29.917919158935547,
+        "ssim": 0.9229770052222614,
+        "lpips": 0.06845831125974655,
+        "maniqa": 0.36941391229629517,
+        "clipiqa": 0.39106717705726624,
+        "musiq": 64.15048217773438
+      },
+      {
+        "frame": 1,
+        "psnr": 28.69561767578125,
+        "ssim": 0.9061801140996264,
+        "lpips": 0.08268421143293381,
+        "maniqa": 0.3323465883731842,
+        "clipiqa": 0.36810821294784546,
+        "musiq": 62.535308837890625
+      },
+      {
+        "frame": 2,
+        "psnr": 28.91370964050293,
+        "ssim": 0.9071499493981741,
+        "lpips": 0.08106967806816101,
+        "maniqa": 0.3230300843715668,
+        "clipiqa": 0.36958393454551697,
+        "musiq": 62.469451904296875
+      },
+      {
+        "frame": 3,
+        "psnr": 28.45599365234375,
+        "ssim": 0.9011053081404148,
+        "lpips": 0.08646150678396225,
+        "maniqa": 0.3184894323348999,
+        "clipiqa": 0.36121606826782227,
+        "musiq": 61.612518310546875
+      },
+      {
+        "frame": 4,
+        "psnr": 28.778579711914062,
+        "ssim": 0.9056422743278908,
+        "lpips": 0.07635563611984253,
+        "maniqa": 0.3369618058204651,
+        "clipiqa": 0.38487115502357483,
+        "musiq": 62.96092987060547
+      },
+      {
+        "frame": 5,
+        "psnr": 28.003644943237305,
+        "ssim": 0.8923903362779261,
+        "lpips": 0.09663686156272888,
+        "maniqa": 0.3089142441749573,
+        "clipiqa": 0.3532300293445587,
+        "musiq": 62.52070236206055
+      },
+      {
+        "frame": 6,
+        "psnr": 28.174516677856445,
+        "ssim": 0.8946663482429045,
+        "lpips": 0.09377718716859818,
+        "maniqa": 0.31177985668182373,
+        "clipiqa": 0.3706052005290985,
+        "musiq": 64.02715301513672
+      },
+      {
+        "frame": 7,
+        "psnr": 27.719196319580078,
+        "ssim": 0.8850665416446297,
+        "lpips": 0.10472539812326431,
+        "maniqa": 0.3022523522377014,
+        "clipiqa": 0.34178563952445984,
+        "musiq": 62.55759811401367
+      },
+      {
+        "frame": 8,
+        "psnr": 27.275497436523438,
+        "ssim": 0.8754587761115727,
+        "lpips": 0.10087259113788605,
+        "maniqa": 0.3153049945831299,
+        "clipiqa": 0.39005032181739807,
+        "musiq": 64.31416320800781
+      }
+    ],
+    "frame_count": 9,
+    "sample_stride": 1,
+    "alignment": "strict",
+    "color_space": "RGB",
+    "nr_resolution": "native_output",
+    "aggregation": "arithmetic_mean_per_frame",
+    "psnr_infinite": false,
+    "directions": {
+      "psnr": "higher",
+      "ssim": "higher",
+      "lpips": "lower",
+      "maniqa": "higher",
+      "clipiqa": "higher",
+      "musiq": "higher"
+    },
+    "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-compression-medium",
+    "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+    "fps": 24.0,
+    "seed": 0,
+    "pyiqa_version": "0.1.16"
+  }
+}

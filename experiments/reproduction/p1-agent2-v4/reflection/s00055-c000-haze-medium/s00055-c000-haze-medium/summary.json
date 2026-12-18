@@ -1,0 +1,188 @@
+{
+  "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00055-c000-haze-medium",
+  "output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00055-c000-haze-medium/s00055-c000-haze-medium/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00055-c000-haze-medium/s00055-c000-haze-medium/result_frames",
+  "execution_mode": "reflection",
+  "quality_validated": false,
+  "mode": "model_agents",
+  "status": "complete",
+  "initial_plan": [
+    "dehazing"
+  ],
+  "completed_tasks": [
+    "dehazing"
+  ],
+  "pending_tasks": [],
+  "trials": [
+    {
+      "round": 1,
+      "task": "dehazing",
+      "tool": "mapnet",
+      "seconds": {
+        "tool": 11.060417567845434,
+        "assessor": 10.008488380815834
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "dehazing",
+        "raw_score": 59.25,
+        "quality_0_100": 59.25,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 1,
+      "task": "dehazing",
+      "tool": "dehazeformer",
+      "seconds": {
+        "tool": 9.515866335947067,
+        "assessor": 0.2589073362760246,
+        "identifier_verification": 2.3118083071894944
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "dehazing",
+        "raw_score": 63.0,
+        "quality_0_100": 63.0,
+        "severity": "low",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "accepted",
+      "selected": true,
+      "severity": "very low",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "very low"
+          ],
+          [
+            "compression",
+            "very low"
+          ],
+          [
+            "blur",
+            "very low"
+          ],
+          [
+            "dark",
+            "very low"
+          ],
+          [
+            "low resolution",
+            "very low"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "very low"
+          ]
+        ]
+      ]
+    }
+  ],
+  "evaluations": [
+    [
+      [
+        "noise",
+        "very low"
+      ],
+      [
+        "compression",
+        "very low"
+      ],
+      [
+        "blur",
+        "very low"
+      ],
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "low resolution",
+        "very low"
+      ],
+      [
+        "low frame rate",
+        "very low"
+      ],
+      [
+        "rain",
+        "very low"
+      ],
+      [
+        "haze",
+        "medium"
+      ]
+    ]
+  ],
+  "frame_count": 64,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 64,
+  "endpoint_span_seconds": 2.625,
+  "identifier_schema": "video8",
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "dehazing",
+      "action": "accepted",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    }
+  ],
+  "timing": {
+    "total_seconds": 50.53179517714307,
+    "stages": {
+      "read_media": 0.22793048620224,
+      "identifier_initial": 16.421694735065103,
+      "router": 8.336268365383148e-06,
+      "tool": 20.5762839037925,
+      "assessor": 10.267395717091858,
+      "identifier_verification": 2.3118083071894944
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

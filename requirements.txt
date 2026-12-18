@@ -1,0 +1,4 @@
+# Main Python 3.11 environment. Optional workers use separate environments.
+-r requirements/core.txt
+-r requirements/models.txt
+-r requirements/evaluation.txt

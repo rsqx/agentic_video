@@ -1,0 +1,1265 @@
+{
+  "id": "s00024-c000-blur_lowres-medium",
+  "variant": "reflection",
+  "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00024-c000-blur_lowres-medium",
+  "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00024-c000-clean-very_low",
+  "status": "complete",
+  "config_sha256": "b27093f0b62171077bc7b9d88da44a34fab6104fc513d97b7350e9d0967e5ec2",
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/run_baseline.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/config.yaml",
+    "--input",
+    "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00024-c000-blur_lowres-medium",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00024-c000-blur_lowres-medium"
+  ],
+  "returncode": 0,
+  "pipeline_seconds": 347.034360172227,
+  "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00024-c000-blur_lowres-medium/s00024-c000-blur_lowres-medium/summary.json",
+  "timing": {
+    "total_seconds": 345.11312549514696,
+    "stages": {
+      "read_media": 0.02589947124943137,
+      "identifier_initial": 16.438284134026617,
+      "router": 1.9898172467947006e-05,
+      "tool": 308.63024956267327,
+      "assessor": 12.724382683634758,
+      "identifier_verification": 6.550453824922442
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  },
+  "trials": [
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "vrt_deblur",
+      "seconds": {
+        "tool": 18.922870999202132,
+        "assessor": 10.06872050696984
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 34.0,
+        "quality_0_100": 34.0,
+        "severity": "high",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_dvd",
+      "seconds": {
+        "tool": 7.051054634619504,
+        "assessor": 0.1748047461733222
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 37.75,
+        "quality_0_100": 37.75,
+        "severity": "high",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_gopro",
+      "seconds": {
+        "tool": 7.306354504078627,
+        "assessor": 0.16320585319772363,
+        "identifier_verification": 2.0808340958319604
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 38.75,
+        "quality_0_100": 38.75,
+        "severity": "high",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "rejected",
+      "selected": true,
+      "severity": "medium",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "very low"
+          ],
+          [
+            "compression",
+            "very low"
+          ],
+          [
+            "blur",
+            "medium"
+          ],
+          [
+            "dark",
+            "very low"
+          ],
+          [
+            "low resolution",
+            "medium"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "very low"
+          ]
+        ]
+      ]
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "dstnet_gopro",
+      "seconds": {
+        "tool": 5.506373423151672
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_gopro inference failed: b/mmcv/blob/master/docs/en/compatibility.md for more details.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\n    run_video_worker(args.name, cfg, args.input, args.output)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 434, in run_video_worker\n    outputs = restore_video(name, cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 240, in restore_video\n    prediction = model(flat.unsqueeze(0))[..., :height, :width]\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/deblur_arch.py\", line 62, in forward\n    tf_wave1_l = rearrange(self.forward_propagation(self.backward_propagation(rearrange(tf_wave1_l, '(b t) c h w -> b t c h w', b=b))), 'b t c h w -> (b t) c h w')\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/deblur_arch.py\", line 110, in forward\n    feat_prop = self.kernel_conv_pixel(feat_prop)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_pixel.py\", line 275, in forward\n    out = _idynamic_cuda(x, weight, stride=1, padding=(self.kernel_size - 1) // 2)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_pixel.py\", line 235, in _idynamic_cuda\n    assert input.size(-2) // stride == weight.size(-2)\nAssertionError\n"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "dstnet_gopro_large",
+      "seconds": {
+        "tool": 6.284813743084669
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_gopro_large inference failed: mmcv/blob/master/docs/en/compatibility.md for more details.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\n    run_video_worker(args.name, cfg, args.input, args.output)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 434, in run_video_worker\n    outputs = restore_video(name, cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 240, in restore_video\n    prediction = model(flat.unsqueeze(0))[..., :height, :width]\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/deblurL_arch.py\", line 64, in forward\n    tf_wave1_l = rearrange(self.forward_propagation(self.backward_propagation(rearrange(tf_wave1_l, '(b t) c h w -> b t c h w', b=b))), 'b t c h w -> (b t) c h w')\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/deblurL_arch.py\", line 112, in forward\n    feat_prop = self.kernel_conv_pixel(feat_prop)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_pixel.py\", line 275, in forward\n    out = _idynamic_cuda(x, weight, stride=1, padding=(self.kernel_size - 1) // 2)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_pixel.py\", line 235, in _idynamic_cuda\n    assert input.size(-2) // stride == weight.size(-2)\nAssertionError\n"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "dstnet_dvd",
+      "seconds": {
+        "tool": 6.104743898846209
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_dvd inference failed: b/mmcv/blob/master/docs/en/compatibility.md for more details.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\n    run_video_worker(args.name, cfg, args.input, args.output)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 434, in run_video_worker\n    outputs = restore_video(name, cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 240, in restore_video\n    prediction = model(flat.unsqueeze(0))[..., :height, :width]\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/deblur_arch.py\", line 62, in forward\n    tf_wave1_l = rearrange(self.forward_propagation(self.backward_propagation(rearrange(tf_wave1_l, '(b t) c h w -> b t c h w', b=b))), 'b t c h w -> (b t) c h w')\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/deblur_arch.py\", line 110, in forward\n    feat_prop = self.kernel_conv_pixel(feat_prop)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_pixel.py\", line 275, in forward\n    out = _idynamic_cuda(x, weight, stride=1, padding=(self.kernel_size - 1) // 2)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_pixel.py\", line 235, in _idynamic_cuda\n    assert input.size(-2) // stride == weight.size(-2)\nAssertionError\n"
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "tool": "dstnet_bsd",
+      "seconds": {
+        "tool": 5.928455860354006
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_bsd inference failed: b/mmcv/blob/master/docs/en/compatibility.md for more details.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\n    run_video_worker(args.name, cfg, args.input, args.output)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 434, in run_video_worker\n    outputs = restore_video(name, cfg, frames)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/video_models.py\", line 240, in restore_video\n    prediction = model(flat.unsqueeze(0))[..., :height, :width]\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/deblur_arch.py\", line 62, in forward\n    tf_wave1_l = rearrange(self.forward_propagation(self.backward_propagation(rearrange(tf_wave1_l, '(b t) c h w -> b t c h w', b=b))), 'b t c h w -> (b t) c h w')\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/deblur_arch.py\", line 110, in forward\n    feat_prop = self.kernel_conv_pixel(feat_prop)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_pixel.py\", line 275, in forward\n    out = _idynamic_cuda(x, weight, stride=1, padding=(self.kernel_size - 1) // 2)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_pixel.py\", line 235, in _idynamic_cuda\n    assert input.size(-2) // stride == weight.size(-2)\nAssertionError\n"
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "vrt_sr",
+      "seconds": {
+        "tool": 27.941972312983125,
+        "assessor": 0.2721814587712288
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 46.0,
+        "quality_0_100": 46.0,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bi_reds",
+      "seconds": {
+        "tool": 15.563381916843355,
+        "assessor": 0.30229354416951537
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 42.0,
+        "quality_0_100": 42.0,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bi_vimeo",
+      "seconds": {
+        "tool": 15.30757958162576,
+        "assessor": 0.2847746736370027
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 45.5,
+        "quality_0_100": 45.5,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "rvrt_sr_bd_vimeo",
+      "seconds": {
+        "tool": 14.675033793784678,
+        "assessor": 0.27382115088403225,
+        "identifier_verification": 2.1894163652323186
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 48.75,
+        "quality_0_100": 48.75,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "accepted",
+      "selected": true,
+      "severity": "very low",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "very low"
+          ],
+          [
+            "compression",
+            "very low"
+          ],
+          [
+            "blur",
+            "very low"
+          ],
+          [
+            "dark",
+            "very low"
+          ],
+          [
+            "low resolution",
+            "very low"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "very low"
+          ]
+        ]
+      ]
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "tool": "basicvsrpp",
+      "seconds": {
+        "tool": 10.233619711827487,
+        "assessor": 0.29524596268311143
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "super-resolution",
+        "raw_score": 41.75,
+        "quality_0_100": 41.75,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "vrt_deblur",
+      "seconds": {
+        "tool": 105.56298395898193,
+        "assessor": 0.3076534732244909
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 48.5,
+        "quality_0_100": 48.5,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_dvd",
+      "seconds": {
+        "tool": 17.767437343951315,
+        "assessor": 0.30029204906895757,
+        "identifier_verification": 2.2802033638581634
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 49.5,
+        "quality_0_100": 49.5,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "accepted",
+      "selected": true,
+      "severity": "very low",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "very low"
+          ],
+          [
+            "compression",
+            "very low"
+          ],
+          [
+            "blur",
+            "very low"
+          ],
+          [
+            "dark",
+            "very low"
+          ],
+          [
+            "low resolution",
+            "very low"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "very low"
+          ]
+        ]
+      ]
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "rvrt_deblur_gopro",
+      "seconds": {
+        "tool": 17.44428578997031,
+        "assessor": 0.28138926485553384
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "motion deblurring",
+        "raw_score": 48.75,
+        "quality_0_100": 48.75,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "dstnet_gopro",
+      "seconds": {
+        "tool": 6.982429756782949
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_gopro inference failed: nvs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 102, in forward\n    x = rearrange(self.ffn(rearrange(x, 'b t c h w -> b c t h w')), 'b c t h w -> b t c h w')\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 85, in forward\n    x1 = rearrange(self.kerner_conv_channel(rearrange(x1, 'b c t h w -> (b t) c h w')), '(b t) c h w -> b c t h w', b=b)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_channel.py\", line 33, in forward\n    x = F.conv2d(x.reshape(1, -1, h, w), weight, self.bias.repeat(b), stride=self.stride, padding=self.padding, groups=b * self.groups)\ntorch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 576.00 MiB (GPU 0; 47.37 GiB total capacity; 8.82 GiB already allocated; 84.69 MiB free; 9.25 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF\n"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "dstnet_gopro_large",
+      "seconds": {
+        "tool": 6.857232278678566
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_gopro_large inference failed: nvs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 102, in forward\n    x = rearrange(self.ffn(rearrange(x, 'b t c h w -> b c t h w')), 'b c t h w -> b t c h w')\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 85, in forward\n    x1 = rearrange(self.kerner_conv_channel(rearrange(x1, 'b c t h w -> (b t) c h w')), '(b t) c h w -> b c t h w', b=b)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_channel.py\", line 33, in forward\n    x = F.conv2d(x.reshape(1, -1, h, w), weight, self.bias.repeat(b), stride=self.stride, padding=self.padding, groups=b * self.groups)\ntorch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 576.00 MiB (GPU 0; 47.37 GiB total capacity; 8.85 GiB already allocated; 48.75 MiB free; 9.29 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF\n"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "dstnet_dvd",
+      "seconds": {
+        "tool": 6.599969838745892
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_dvd inference failed: nvs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 102, in forward\n    x = rearrange(self.ffn(rearrange(x, 'b t c h w -> b c t h w')), 'b c t h w -> b t c h w')\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 85, in forward\n    x1 = rearrange(self.kerner_conv_channel(rearrange(x1, 'b c t h w -> (b t) c h w')), '(b t) c h w -> b c t h w', b=b)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_channel.py\", line 33, in forward\n    x = F.conv2d(x.reshape(1, -1, h, w), weight, self.bias.repeat(b), stride=self.stride, padding=self.padding, groups=b * self.groups)\ntorch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 576.00 MiB (GPU 0; 47.37 GiB total capacity; 8.82 GiB already allocated; 84.75 MiB free; 9.25 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF\n"
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "tool": "dstnet_bsd",
+      "seconds": {
+        "tool": 6.589656215161085
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "dstnet_bsd inference failed: nvs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 102, in forward\n    x = rearrange(self.ffn(rearrange(x, 'b t c h w -> b c t h w')), 'b c t h w -> b t c h w')\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/ChanDynamic_GMLP.py\", line 85, in forward\n    x1 = rearrange(self.kerner_conv_channel(rearrange(x1, 'b c t h w -> (b t) c h w')), '(b t) c h w -> b c t h w', b=b)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1194, in _call_impl\n    return forward_call(*input, **kwargs)\n  File \"/data1/rrj/code/agentic_video/external/DSTNet-main/basicsr/archs/kpn_channel.py\", line 33, in forward\n    x = F.conv2d(x.reshape(1, -1, h, w), weight, self.bias.repeat(b), stride=self.stride, padding=self.padding, groups=b * self.groups)\ntorch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 576.00 MiB (GPU 0; 47.37 GiB total capacity; 8.82 GiB already allocated; 84.75 MiB free; 9.25 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF\n"
+    }
+  ],
+  "mode": "model_agents",
+  "initial_plan": [
+    "motion deblurring",
+    "super-resolution"
+  ],
+  "completed_tasks": [
+    "super-resolution",
+    "motion deblurring"
+  ],
+  "pending_tasks": [],
+  "no_op": false,
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "action": "rollback",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 1,
+      "task": "motion deblurring",
+      "action": "rescheduled",
+      "prior_plan": [
+        "motion deblurring",
+        "super-resolution"
+      ],
+      "new_plan": [
+        "super-resolution",
+        "motion deblurring"
+      ],
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 2,
+      "task": "super-resolution",
+      "action": "accepted",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 3,
+      "task": "motion deblurring",
+      "action": "accepted",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    }
+  ],
+  "output_metrics": {
+    "metrics": {
+      "psnr": 26.398331493139267,
+      "ssim": 0.8759318334954074,
+      "lpips": 0.11599605577066541,
+      "maniqa": 0.4674665695056319,
+      "clipiqa": 0.29033561586402357,
+      "musiq": 73.0274618268013
+    },
+    "per_frame": [
+      {
+        "frame": 0,
+        "psnr": 26.7564754486084,
+        "ssim": 0.8784830812475598,
+        "lpips": 0.11312281340360641,
+        "maniqa": 0.49562087655067444,
+        "clipiqa": 0.29002663493156433,
+        "musiq": 74.3892822265625
+      },
+      {
+        "frame": 1,
+        "psnr": 26.86334228515625,
+        "ssim": 0.878626428602637,
+        "lpips": 0.1121271401643753,
+        "maniqa": 0.4929625391960144,
+        "clipiqa": 0.284269779920578,
+        "musiq": 73.66838073730469
+      },
+      {
+        "frame": 2,
+        "psnr": 26.60706329345703,
+        "ssim": 0.8734453742194329,
+        "lpips": 0.11229933798313141,
+        "maniqa": 0.5040903091430664,
+        "clipiqa": 0.3119681179523468,
+        "musiq": 74.88868713378906
+      },
+      {
+        "frame": 3,
+        "psnr": 26.78271484375,
+        "ssim": 0.87879293855444,
+        "lpips": 0.11190687865018845,
+        "maniqa": 0.4847150146961212,
+        "clipiqa": 0.284100204706192,
+        "musiq": 73.9417724609375
+      },
+      {
+        "frame": 4,
+        "psnr": 26.600162506103516,
+        "ssim": 0.8750233503247672,
+        "lpips": 0.10901472717523575,
+        "maniqa": 0.4914044439792633,
+        "clipiqa": 0.3110450804233551,
+        "musiq": 75.11190032958984
+      },
+      {
+        "frame": 5,
+        "psnr": 26.902191162109375,
+        "ssim": 0.8803082880725145,
+        "lpips": 0.11019578576087952,
+        "maniqa": 0.5021621584892273,
+        "clipiqa": 0.27179965376853943,
+        "musiq": 75.1416244506836
+      },
+      {
+        "frame": 6,
+        "psnr": 26.953105926513672,
+        "ssim": 0.8795620052716648,
+        "lpips": 0.11343353986740112,
+        "maniqa": 0.50783371925354,
+        "clipiqa": 0.300096333026886,
+        "musiq": 75.73146057128906
+      },
+      {
+        "frame": 7,
+        "psnr": 26.969287872314453,
+        "ssim": 0.8803587934662295,
+        "lpips": 0.11526907980442047,
+        "maniqa": 0.5065433979034424,
+        "clipiqa": 0.31214460730552673,
+        "musiq": 74.29934692382812
+      },
+      {
+        "frame": 8,
+        "psnr": 26.599288940429688,
+        "ssim": 0.8753112885896869,
+        "lpips": 0.11282052844762802,
+        "maniqa": 0.469794899225235,
+        "clipiqa": 0.28837794065475464,
+        "musiq": 74.9093246459961
+      },
+      {
+        "frame": 9,
+        "psnr": 26.680727005004883,
+        "ssim": 0.8779039775134677,
+        "lpips": 0.11280810832977295,
+        "maniqa": 0.48323577642440796,
+        "clipiqa": 0.30567318201065063,
+        "musiq": 73.74478912353516
+      },
+      {
+        "frame": 10,
+        "psnr": 26.348285675048828,
+        "ssim": 0.8735407895881618,
+        "lpips": 0.11212444305419922,
+        "maniqa": 0.47094786167144775,
+        "clipiqa": 0.26097914576530457,
+        "musiq": 74.02945709228516
+      },
+      {
+        "frame": 11,
+        "psnr": 26.40711212158203,
+        "ssim": 0.8747555692044989,
+        "lpips": 0.11298754066228867,
+        "maniqa": 0.4754972755908966,
+        "clipiqa": 0.2717365324497223,
+        "musiq": 72.89619445800781
+      },
+      {
+        "frame": 12,
+        "psnr": 26.3216495513916,
+        "ssim": 0.8751174998830202,
+        "lpips": 0.11323840916156769,
+        "maniqa": 0.4807784855365753,
+        "clipiqa": 0.25690269470214844,
+        "musiq": 73.66822814941406
+      },
+      {
+        "frame": 13,
+        "psnr": 26.5225887298584,
+        "ssim": 0.8760277310497812,
+        "lpips": 0.12178304046392441,
+        "maniqa": 0.4762663245201111,
+        "clipiqa": 0.2928105592727661,
+        "musiq": 71.8715591430664
+      },
+      {
+        "frame": 14,
+        "psnr": 26.011629104614258,
+        "ssim": 0.8675023025037644,
+        "lpips": 0.1267060935497284,
+        "maniqa": 0.4799405038356781,
+        "clipiqa": 0.3387565612792969,
+        "musiq": 72.1898422241211
+      },
+      {
+        "frame": 15,
+        "psnr": 26.228666305541992,
+        "ssim": 0.8689970754838449,
+        "lpips": 0.13009262084960938,
+        "maniqa": 0.48578494787216187,
+        "clipiqa": 0.3024463355541229,
+        "musiq": 71.58306121826172
+      },
+      {
+        "frame": 16,
+        "psnr": 25.888559341430664,
+        "ssim": 0.8618600502174326,
+        "lpips": 0.13003766536712646,
+        "maniqa": 0.47575968503952026,
+        "clipiqa": 0.22270075976848602,
+        "musiq": 71.75794219970703
+      },
+      {
+        "frame": 17,
+        "psnr": 26.271915435791016,
+        "ssim": 0.8736183904238531,
+        "lpips": 0.12453292310237885,
+        "maniqa": 0.4814818501472473,
+        "clipiqa": 0.21574997901916504,
+        "musiq": 73.43197631835938
+      },
+      {
+        "frame": 18,
+        "psnr": 25.88314437866211,
+        "ssim": 0.8683795402089007,
+        "lpips": 0.12269878387451172,
+        "maniqa": 0.46167445182800293,
+        "clipiqa": 0.2411430925130844,
+        "musiq": 72.79154968261719
+      },
+      {
+        "frame": 19,
+        "psnr": 26.123159408569336,
+        "ssim": 0.8721506531748113,
+        "lpips": 0.12417912483215332,
+        "maniqa": 0.4704824388027191,
+        "clipiqa": 0.25290948152542114,
+        "musiq": 73.91203308105469
+      },
+      {
+        "frame": 20,
+        "psnr": 26.048383712768555,
+        "ssim": 0.8718113273980792,
+        "lpips": 0.1279466450214386,
+        "maniqa": 0.4675852060317993,
+        "clipiqa": 0.23314951360225677,
+        "musiq": 72.89326477050781
+      },
+      {
+        "frame": 21,
+        "psnr": 26.189794540405273,
+        "ssim": 0.8712620884711387,
+        "lpips": 0.12698857486248016,
+        "maniqa": 0.4821789860725403,
+        "clipiqa": 0.22713828086853027,
+        "musiq": 62.6678352355957
+      },
+      {
+        "frame": 22,
+        "psnr": 26.26813507080078,
+        "ssim": 0.8718236669794482,
+        "lpips": 0.12872037291526794,
+        "maniqa": 0.4908251464366913,
+        "clipiqa": 0.2350703775882721,
+        "musiq": 64.50592803955078
+      },
+      {
+        "frame": 23,
+        "psnr": 26.225906372070312,
+        "ssim": 0.8701561896173685,
+        "lpips": 0.12523649632930756,
+        "maniqa": 0.5020584464073181,
+        "clipiqa": 0.2565670609474182,
+        "musiq": 66.1572494506836
+      },
+      {
+        "frame": 24,
+        "psnr": 26.244394302368164,
+        "ssim": 0.8730107913465459,
+        "lpips": 0.12912116944789886,
+        "maniqa": 0.48949605226516724,
+        "clipiqa": 0.27342015504837036,
+        "musiq": 72.89616394042969
+      },
+      {
+        "frame": 25,
+        "psnr": 26.269886016845703,
+        "ssim": 0.8727797453462443,
+        "lpips": 0.1231478601694107,
+        "maniqa": 0.4757419526576996,
+        "clipiqa": 0.2534690499305725,
+        "musiq": 72.10906219482422
+      },
+      {
+        "frame": 26,
+        "psnr": 25.963237762451172,
+        "ssim": 0.8667157713044644,
+        "lpips": 0.12972606718540192,
+        "maniqa": 0.47837385535240173,
+        "clipiqa": 0.2679736316204071,
+        "musiq": 73.08348083496094
+      },
+      {
+        "frame": 27,
+        "psnr": 26.019556045532227,
+        "ssim": 0.8690112136693399,
+        "lpips": 0.12669901549816132,
+        "maniqa": 0.4682835340499878,
+        "clipiqa": 0.2865579128265381,
+        "musiq": 73.86758422851562
+      },
+      {
+        "frame": 28,
+        "psnr": 26.34282112121582,
+        "ssim": 0.873599732043507,
+        "lpips": 0.12128782272338867,
+        "maniqa": 0.4772743880748749,
+        "clipiqa": 0.2595984637737274,
+        "musiq": 73.94269561767578
+      },
+      {
+        "frame": 29,
+        "psnr": 26.402305603027344,
+        "ssim": 0.8739799135963265,
+        "lpips": 0.12434262037277222,
+        "maniqa": 0.48002758622169495,
+        "clipiqa": 0.27722305059432983,
+        "musiq": 71.94881439208984
+      },
+      {
+        "frame": 30,
+        "psnr": 26.176666259765625,
+        "ssim": 0.8698939922582426,
+        "lpips": 0.1234392523765564,
+        "maniqa": 0.47780588269233704,
+        "clipiqa": 0.2600972652435303,
+        "musiq": 70.33056640625
+      },
+      {
+        "frame": 31,
+        "psnr": 26.048765182495117,
+        "ssim": 0.8681732867773885,
+        "lpips": 0.1164926066994667,
+        "maniqa": 0.4681732654571533,
+        "clipiqa": 0.2581714987754822,
+        "musiq": 70.57709503173828
+      },
+      {
+        "frame": 32,
+        "psnr": 26.124465942382812,
+        "ssim": 0.8686266741739758,
+        "lpips": 0.1242683082818985,
+        "maniqa": 0.4677061140537262,
+        "clipiqa": 0.2556658983230591,
+        "musiq": 69.87169647216797
+      },
+      {
+        "frame": 33,
+        "psnr": 26.085559844970703,
+        "ssim": 0.8664481792457579,
+        "lpips": 0.11675336956977844,
+        "maniqa": 0.47357457876205444,
+        "clipiqa": 0.2546994388103485,
+        "musiq": 73.04077911376953
+      },
+      {
+        "frame": 34,
+        "psnr": 26.09086799621582,
+        "ssim": 0.869464366106699,
+        "lpips": 0.12098288536071777,
+        "maniqa": 0.47287145256996155,
+        "clipiqa": 0.2540614604949951,
+        "musiq": 72.93106079101562
+      },
+      {
+        "frame": 35,
+        "psnr": 26.14110565185547,
+        "ssim": 0.8728495328786954,
+        "lpips": 0.11456595361232758,
+        "maniqa": 0.4778223931789398,
+        "clipiqa": 0.2747848927974701,
+        "musiq": 71.2497329711914
+      },
+      {
+        "frame": 36,
+        "psnr": 26.42272186279297,
+        "ssim": 0.8816726546701509,
+        "lpips": 0.11745453625917435,
+        "maniqa": 0.45791032910346985,
+        "clipiqa": 0.3309280276298523,
+        "musiq": 73.31671905517578
+      },
+      {
+        "frame": 37,
+        "psnr": 26.35087013244629,
+        "ssim": 0.8792294600851336,
+        "lpips": 0.11796888709068298,
+        "maniqa": 0.46068960428237915,
+        "clipiqa": 0.2866435945034027,
+        "musiq": 73.06885528564453
+      },
+      {
+        "frame": 38,
+        "psnr": 26.14631462097168,
+        "ssim": 0.8748104137009054,
+        "lpips": 0.11410437524318695,
+        "maniqa": 0.4689396023750305,
+        "clipiqa": 0.3312721252441406,
+        "musiq": 73.3171615600586
+      },
+      {
+        "frame": 39,
+        "psnr": 26.362258911132812,
+        "ssim": 0.87662743762473,
+        "lpips": 0.11213018000125885,
+        "maniqa": 0.4615795314311981,
+        "clipiqa": 0.35802310705184937,
+        "musiq": 73.84050750732422
+      },
+      {
+        "frame": 40,
+        "psnr": 26.04849624633789,
+        "ssim": 0.8693266436826467,
+        "lpips": 0.11744674295186996,
+        "maniqa": 0.4695032835006714,
+        "clipiqa": 0.3263877332210541,
+        "musiq": 74.2306900024414
+      },
+      {
+        "frame": 41,
+        "psnr": 26.129878997802734,
+        "ssim": 0.8721325281055696,
+        "lpips": 0.11121538281440735,
+        "maniqa": 0.4676389694213867,
+        "clipiqa": 0.3177778720855713,
+        "musiq": 71.1632308959961
+      },
+      {
+        "frame": 42,
+        "psnr": 26.491565704345703,
+        "ssim": 0.8799399942014071,
+        "lpips": 0.11191026866436005,
+        "maniqa": 0.4554610550403595,
+        "clipiqa": 0.29683393239974976,
+        "musiq": 75.34868621826172
+      },
+      {
+        "frame": 43,
+        "psnr": 26.641284942626953,
+        "ssim": 0.8811449643785806,
+        "lpips": 0.10906439274549484,
+        "maniqa": 0.4624680280685425,
+        "clipiqa": 0.3276776969432831,
+        "musiq": 74.81920623779297
+      },
+      {
+        "frame": 44,
+        "psnr": 26.3773250579834,
+        "ssim": 0.877121273127721,
+        "lpips": 0.11250227689743042,
+        "maniqa": 0.4694617688655853,
+        "clipiqa": 0.3277435004711151,
+        "musiq": 76.10133361816406
+      },
+      {
+        "frame": 45,
+        "psnr": 26.291608810424805,
+        "ssim": 0.8771950134013692,
+        "lpips": 0.1126546561717987,
+        "maniqa": 0.45221537351608276,
+        "clipiqa": 0.3260117471218109,
+        "musiq": 74.13111114501953
+      },
+      {
+        "frame": 46,
+        "psnr": 26.37104034423828,
+        "ssim": 0.8781542057113886,
+        "lpips": 0.11773534119129181,
+        "maniqa": 0.4614550471305847,
+        "clipiqa": 0.29482489824295044,
+        "musiq": 75.63158416748047
+      },
+      {
+        "frame": 47,
+        "psnr": 26.360660552978516,
+        "ssim": 0.8769835767854458,
+        "lpips": 0.11286036670207977,
+        "maniqa": 0.46758902072906494,
+        "clipiqa": 0.29573389887809753,
+        "musiq": 75.18787384033203
+      },
+      {
+        "frame": 48,
+        "psnr": 26.845340728759766,
+        "ssim": 0.8849965416153639,
+        "lpips": 0.11457621306180954,
+        "maniqa": 0.4562855660915375,
+        "clipiqa": 0.3007894456386566,
+        "musiq": 73.29680633544922
+      },
+      {
+        "frame": 49,
+        "psnr": 26.60369873046875,
+        "ssim": 0.8807096164620877,
+        "lpips": 0.11215990781784058,
+        "maniqa": 0.444435715675354,
+        "clipiqa": 0.2935103476047516,
+        "musiq": 71.26408386230469
+      },
+      {
+        "frame": 50,
+        "psnr": 26.368825912475586,
+        "ssim": 0.8776200164292934,
+        "lpips": 0.10303400456905365,
+        "maniqa": 0.45539262890815735,
+        "clipiqa": 0.36905309557914734,
+        "musiq": 71.20012664794922
+      },
+      {
+        "frame": 51,
+        "psnr": 26.444780349731445,
+        "ssim": 0.8801624313447366,
+        "lpips": 0.10496681928634644,
+        "maniqa": 0.4362351894378662,
+        "clipiqa": 0.3192194402217865,
+        "musiq": 70.52310943603516
+      },
+      {
+        "frame": 52,
+        "psnr": 26.271657943725586,
+        "ssim": 0.880774175306529,
+        "lpips": 0.10049468278884888,
+        "maniqa": 0.44925013184547424,
+        "clipiqa": 0.309818297624588,
+        "musiq": 72.93099212646484
+      },
+      {
+        "frame": 53,
+        "psnr": 26.382444381713867,
+        "ssim": 0.8845083408738178,
+        "lpips": 0.10190451890230179,
+        "maniqa": 0.44707968831062317,
+        "clipiqa": 0.32485315203666687,
+        "musiq": 75.86759185791016
+      },
+      {
+        "frame": 54,
+        "psnr": 26.461565017700195,
+        "ssim": 0.8844834763626237,
+        "lpips": 0.10265333950519562,
+        "maniqa": 0.4486795663833618,
+        "clipiqa": 0.32439467310905457,
+        "musiq": 74.63299560546875
+      },
+      {
+        "frame": 55,
+        "psnr": 26.56983184814453,
+        "ssim": 0.8853750610337863,
+        "lpips": 0.1002025231719017,
+        "maniqa": 0.4372199773788452,
+        "clipiqa": 0.3066980540752411,
+        "musiq": 74.65782928466797
+      },
+      {
+        "frame": 56,
+        "psnr": 26.675222396850586,
+        "ssim": 0.8859638803760418,
+        "lpips": 0.107194684445858,
+        "maniqa": 0.4295807182788849,
+        "clipiqa": 0.29691556096076965,
+        "musiq": 74.44803619384766
+      },
+      {
+        "frame": 57,
+        "psnr": 26.97421646118164,
+        "ssim": 0.8910173494003983,
+        "lpips": 0.10403375327587128,
+        "maniqa": 0.43639200925827026,
+        "clipiqa": 0.35558125376701355,
+        "musiq": 72.51436614990234
+      },
+      {
+        "frame": 58,
+        "psnr": 26.492713928222656,
+        "ssim": 0.8834085889454084,
+        "lpips": 0.10778336226940155,
+        "maniqa": 0.44141823053359985,
+        "clipiqa": 0.336507648229599,
+        "musiq": 74.29261016845703
+      },
+      {
+        "frame": 59,
+        "psnr": 26.692527770996094,
+        "ssim": 0.8825557178175356,
+        "lpips": 0.11189974844455719,
+        "maniqa": 0.43634289503097534,
+        "clipiqa": 0.30974480509757996,
+        "musiq": 74.78976440429688
+      },
+      {
+        "frame": 60,
+        "psnr": 26.64141845703125,
+        "ssim": 0.8817722778006407,
+        "lpips": 0.116872139275074,
+        "maniqa": 0.44655922055244446,
+        "clipiqa": 0.3497869670391083,
+        "musiq": 74.69454193115234
+      },
+      {
+        "frame": 61,
+        "psnr": 26.81375503540039,
+        "ssim": 0.8845996378798895,
+        "lpips": 0.11023899912834167,
+        "maniqa": 0.42452552914619446,
+        "clipiqa": 0.2555578649044037,
+        "musiq": 74.24063873291016
+      },
+      {
+        "frame": 62,
+        "psnr": 26.50320816040039,
+        "ssim": 0.8784913180959913,
+        "lpips": 0.1116207018494606,
+        "maniqa": 0.42221125960350037,
+        "clipiqa": 0.27362605929374695,
+        "musiq": 72.76384735107422
+      },
+      {
+        "frame": 63,
+        "psnr": 26.395061492919922,
+        "ssim": 0.8694891496731884,
+        "lpips": 0.12596715986728668,
+        "maniqa": 0.4045647084712982,
+        "clipiqa": 0.292279988527298,
+        "musiq": 75.45183563232422
+      }
+    ],
+    "frame_count": 64,
+    "sample_stride": 1,
+    "alignment": "strict",
+    "color_space": "RGB",
+    "nr_resolution": "native_output",
+    "aggregation": "arithmetic_mean_per_frame",
+    "psnr_infinite": false,
+    "directions": {
+      "psnr": "higher",
+      "ssim": "higher",
+      "lpips": "lower",
+      "maniqa": "higher",
+      "clipiqa": "higher",
+      "musiq": "higher"
+    },
+    "input": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00024-c000-blur_lowres-medium/s00024-c000-blur_lowres-medium/result_frames",
+    "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00024-c000-clean-very_low",
+    "fps": 24.0,
+    "seed": 0,
+    "pyiqa_version": "0.1.16"
+  },
+  "metrics_seconds": 20.17379393009469,
+  "input_metrics_error": "ValueError: Output/GT resolution mismatch; choose resize_output_to_gt explicitly"
+}

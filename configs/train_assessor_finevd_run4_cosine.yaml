@@ -1,0 +1,88 @@
+# FineVD assessor, fourth run: cosine LR + pooled FineVD/LSVQ validation.
+#
+# What changes against experiments/assessor-finevd-run2-auto
+# ---------------------------------------------------------
+# run2 trained 30 epochs at a constant 2e-5 and never decayed. Its validation
+# MAE fell to ~7.2 by epoch 22 but then bounced between 7.07 and 7.59 for the
+# remaining eight epochs: the learning rate was still large enough to keep
+# stepping off the minimum it had found. Two changes address that:
+#
+#   lr_schedule: cosine     linear warmup over the first 3% of updates, then
+#                           cosine decay to zero by the last update.
+#   selection_dataset       checkpoint selection follows FineVD, which is the
+#                           corpus this project is actually graded on; LSVQ is
+#                           reported alongside it but never selects.
+#
+# The validation set is also larger. data/assessor-mixed/val.jsonl pools all
+# 1016 FineVD validation videos with a 1500-video LSVQ sample drawn
+# stratified by MOS decile. 1016 videos leave the MAE noisy to ~±0.13, which
+# is wider than the per-epoch gains seen in run2, so an improvement of a few
+# hundredths was indistinguishable from noise.
+#
+# Caches: FineVD rows use /data0/rrj/datasets/FineVD_540p/cache (built already,
+# 5072 entries). LSVQ rows name their own root in the manifest, because cache
+# entries are keyed by video file stem and LSVQ reuses 220 stems across its
+# batch directories — sharing FineVD's directory could serve another video's
+# features. Build the LSVQ side with:
+#   scripts/train/precompute_assessor_cache.py \
+#     --config configs/train_assessor_finevd_run4_cosine.yaml \
+#     --manifest data/assessor-mixed/lsvq-val.jsonl \
+#     --output /data0/rrj/datasets/lsvq/cache_val --workers 24 --device cpu
+assessor:
+  type: internlm_local
+  model_path: /data0/rrj/models/InternLM3-8B-Instruct
+  language_backend: internlm3_llama
+  spatial_encoder: clip
+  spatial_model_path: /data0/rrj/models/assessor/clip-vit-base-patch32-vision
+  motion_model_path: /data0/rrj/models/assessor/slowfast-r50-features.ts
+  regression_checkpoint: null
+  lora_path: null
+  spatial_lora_path: null
+  device: cuda
+  # float32 matches run2 so the comparison isolates the schedule and the
+  # validation set; bfloat16 would change two variables at once.
+  dtype: float32
+  trust_remote_code: true
+  motion_dim: 2304
+  sample_frames: 8
+  motion_frames: 32
+  slowfast_alpha: 4
+  motion_size: 224
+  motion_mean: [0.45, 0.45, 0.45]
+  motion_std: [0.225, 0.225, 0.225]
+training:
+  # FineVD training split only. LSVQ is validation here; mixing it into the
+  # training set would change the objective as well as the yardstick.
+  train_manifest: data/assessor-finevd-540p/train.jsonl
+  val_manifest: data/assessor-mixed/val.jsonl
+  output_dir: experiments/assessor-finevd-run4-cosine
+  epochs: 30
+  gradient_accumulation: 4
+  learning_rate: 0.00002
+  # Decay to zero by the final update. Constant LR is what kept run2 bouncing.
+  lr_schedule: cosine
+  warmup_fraction: 0.03
+  # Pin the cosine horizon to the planned run. The watcher extends by a few
+  # epochs at a time; without this, every extension would recompute the
+  # horizon and restart the decay from a much higher learning rate, so the
+  # schedule would never actually reach zero. With 30 epochs and --max-epochs
+  # 30 the two coincide; raise both together if a longer run is ever wanted.
+  schedule_epochs: 30
+  # Select on FineVD; LSVQ is reported in validation.by_dataset for visibility.
+  selection_dataset: FineVD
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  seed: 0
+  language_lora: true
+  spatial_lora: true
+  lora_rank: 32
+  lora_alpha: 64
+  lora_dropout: 0.05
+  language_target_modules: [q_proj, k_proj, v_proj, o_proj]
+  spatial_target_modules: [q_proj, k_proj, v_proj, o_proj]
+  gradient_checkpointing: false
+  log_every_updates: 10
+  # Only the default root; LSVQ rows carry their own cache_dir in the manifest.
+  cache_dir: /data0/rrj/datasets/FineVD_540p/cache
+  dataloader_workers: 12
+  dataloader_prefetch: 5

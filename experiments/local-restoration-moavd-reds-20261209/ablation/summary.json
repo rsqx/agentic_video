@@ -1,0 +1,1192 @@
+{
+  "all": {
+    "samples": 222,
+    "input_psnr_db": 13.954168910520687,
+    "groups": {
+      "A": {
+        "psnr_db": 18.00466744390236,
+        "tool_calls": 134,
+        "initial_plans": 222,
+        "identifier_calls": 222,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 222
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 91,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "B": {
+        "psnr_db": 17.985138113645423,
+        "tool_calls": 1742,
+        "initial_plans": 222,
+        "identifier_calls": 222,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 222
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 91,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "C": {
+        "psnr_db": 17.979751175994515,
+        "tool_calls": 1722,
+        "initial_plans": 2886,
+        "identifier_calls": 2886,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 222
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 87,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "D": {
+        "psnr_db": 17.979751175994515,
+        "tool_calls": 1778,
+        "initial_plans": 2886,
+        "identifier_calls": 2886,
+        "coordination_calls": 56,
+        "commits": 0,
+        "statuses": {
+          "complete": 222
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 87,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "E": {
+        "psnr_db": 17.979751175994515,
+        "tool_calls": 1722,
+        "initial_plans": 144,
+        "identifier_calls": 2886,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 222
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 87,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "F": {
+        "psnr_db": 17.979576660842163,
+        "tool_calls": 1722,
+        "initial_plans": 145,
+        "identifier_calls": 5647,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 222
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 87,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 18,
+        "detected_shot_boundaries": 0
+      },
+      "G": {
+        "psnr_db": 17.979576660842163,
+        "tool_calls": 1777,
+        "initial_plans": 145,
+        "identifier_calls": 5647,
+        "coordination_calls": 55,
+        "commits": 0,
+        "statuses": {
+          "complete": 222
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 87,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 18,
+        "detected_shot_boundaries": 0
+      },
+      "H": {
+        "psnr_db": 17.979576660842163,
+        "tool_calls": 1749,
+        "initial_plans": 145,
+        "identifier_calls": 5647,
+        "coordination_calls": 27,
+        "commits": 0,
+        "statuses": {
+          "complete": 222
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 87,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 18,
+        "detected_shot_boundaries": 0
+      },
+      "I": {
+        "psnr_db": 17.9801873529972,
+        "tool_calls": 1768,
+        "initial_plans": 145,
+        "identifier_calls": 5647,
+        "coordination_calls": 46,
+        "commits": 2,
+        "statuses": {
+          "complete": 222
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 87,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 18,
+        "detected_shot_boundaries": 0
+      },
+      "J": {
+        "psnr_db": 17.9801873529972,
+        "tool_calls": 1768,
+        "initial_plans": 145,
+        "identifier_calls": 5647,
+        "coordination_calls": 46,
+        "commits": 2,
+        "statuses": {
+          "complete": 222
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 87,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 18,
+        "detected_shot_boundaries": 0
+      }
+    },
+    "pairs": {
+      "A->B": {
+        "psnr_delta_db": -0.019529330256937306,
+        "seam_delta": 0.00022794958409418385,
+        "seam_pairs": 222,
+        "positive_psnr": 18,
+        "negative_psnr": 43
+      },
+      "B->C": {
+        "psnr_delta_db": -0.0053869376509076096,
+        "seam_delta": 0.00021193836037455512,
+        "seam_pairs": 222,
+        "positive_psnr": 5,
+        "negative_psnr": 6
+      },
+      "C->D": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 222,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "C->E": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 222,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "E->F": {
+        "psnr_delta_db": -0.00017451515235463662,
+        "seam_delta": 7.719843965484147e-05,
+        "seam_pairs": 222,
+        "positive_psnr": 3,
+        "negative_psnr": 3
+      },
+      "F->G": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 222,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "G->H": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 222,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "H->I": {
+        "psnr_delta_db": 0.0006106921550367165,
+        "seam_delta": -7.15329397089399e-06,
+        "seam_pairs": 222,
+        "positive_psnr": 2,
+        "negative_psnr": 0
+      },
+      "I->J": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 222,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "A->J": {
+        "psnr_delta_db": -0.024480090905162833,
+        "seam_delta": 0.0004245773795506736,
+        "seam_pairs": 222,
+        "positive_psnr": 22,
+        "negative_psnr": 44
+      }
+    }
+  },
+  "double": {
+    "samples": 111,
+    "input_psnr_db": 12.5365560091287,
+    "groups": {
+      "A": {
+        "psnr_db": 17.73579880035295,
+        "tool_calls": 67,
+        "initial_plans": 111,
+        "identifier_calls": 111,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 44,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "B": {
+        "psnr_db": 17.6991652020587,
+        "tool_calls": 871,
+        "initial_plans": 111,
+        "identifier_calls": 111,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 44,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "C": {
+        "psnr_db": 17.688931565928137,
+        "tool_calls": 867,
+        "initial_plans": 1443,
+        "identifier_calls": 1443,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 43,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "D": {
+        "psnr_db": 17.688931565928137,
+        "tool_calls": 896,
+        "initial_plans": 1443,
+        "identifier_calls": 1443,
+        "coordination_calls": 29,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 43,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "E": {
+        "psnr_db": 17.688931565928137,
+        "tool_calls": 867,
+        "initial_plans": 68,
+        "identifier_calls": 1443,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 43,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "F": {
+        "psnr_db": 17.688223285821465,
+        "tool_calls": 867,
+        "initial_plans": 68,
+        "identifier_calls": 2726,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 43,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 1,
+        "detected_shot_boundaries": 0
+      },
+      "G": {
+        "psnr_db": 17.688223285821465,
+        "tool_calls": 896,
+        "initial_plans": 68,
+        "identifier_calls": 2726,
+        "coordination_calls": 29,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 43,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 1,
+        "detected_shot_boundaries": 0
+      },
+      "H": {
+        "psnr_db": 17.688223285821465,
+        "tool_calls": 872,
+        "initial_plans": 68,
+        "identifier_calls": 2726,
+        "coordination_calls": 5,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 43,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 1,
+        "detected_shot_boundaries": 0
+      },
+      "I": {
+        "psnr_db": 17.689050430457733,
+        "tool_calls": 877,
+        "initial_plans": 68,
+        "identifier_calls": 2726,
+        "coordination_calls": 10,
+        "commits": 1,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 43,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 1,
+        "detected_shot_boundaries": 0
+      },
+      "J": {
+        "psnr_db": 17.689050430457733,
+        "tool_calls": 877,
+        "initial_plans": 68,
+        "identifier_calls": 2726,
+        "coordination_calls": 10,
+        "commits": 1,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 43,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 1,
+        "detected_shot_boundaries": 0
+      }
+    },
+    "pairs": {
+      "A->B": {
+        "psnr_delta_db": -0.0366335982942483,
+        "seam_delta": 0.00029626240682516903,
+        "seam_pairs": 111,
+        "positive_psnr": 10,
+        "negative_psnr": 22
+      },
+      "B->C": {
+        "psnr_delta_db": -0.010233636130563597,
+        "seam_delta": 9.319215838856123e-05,
+        "seam_pairs": 111,
+        "positive_psnr": 0,
+        "negative_psnr": 2
+      },
+      "C->D": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 111,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "C->E": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 111,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "E->F": {
+        "psnr_delta_db": -0.0007082801066742866,
+        "seam_delta": 1.5303299569331847e-05,
+        "seam_pairs": 111,
+        "positive_psnr": 0,
+        "negative_psnr": 1
+      },
+      "F->G": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 111,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "G->H": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 111,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "H->I": {
+        "psnr_delta_db": 0.0008271446362711813,
+        "seam_delta": -1.7329933004336312e-05,
+        "seam_pairs": 111,
+        "positive_psnr": 1,
+        "negative_psnr": 0
+      },
+      "I->J": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 111,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "A->J": {
+        "psnr_delta_db": -0.046748369895215004,
+        "seam_delta": 0.0003795283851801074,
+        "seam_pairs": 111,
+        "positive_psnr": 10,
+        "negative_psnr": 23
+      }
+    }
+  },
+  "triple": {
+    "samples": 111,
+    "input_psnr_db": 15.371781811912674,
+    "groups": {
+      "A": {
+        "psnr_db": 18.273536087451774,
+        "tool_calls": 67,
+        "initial_plans": 111,
+        "identifier_calls": 111,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 47,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "B": {
+        "psnr_db": 18.27111102523215,
+        "tool_calls": 871,
+        "initial_plans": 111,
+        "identifier_calls": 111,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 47,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "C": {
+        "psnr_db": 18.270570786060894,
+        "tool_calls": 855,
+        "initial_plans": 1443,
+        "identifier_calls": 1443,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 44,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "D": {
+        "psnr_db": 18.270570786060894,
+        "tool_calls": 882,
+        "initial_plans": 1443,
+        "identifier_calls": 1443,
+        "coordination_calls": 27,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 44,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "E": {
+        "psnr_db": 18.270570786060894,
+        "tool_calls": 855,
+        "initial_plans": 76,
+        "identifier_calls": 1443,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 44,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "F": {
+        "psnr_db": 18.270930035862857,
+        "tool_calls": 855,
+        "initial_plans": 77,
+        "identifier_calls": 2921,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 44,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 17,
+        "detected_shot_boundaries": 0
+      },
+      "G": {
+        "psnr_db": 18.270930035862857,
+        "tool_calls": 881,
+        "initial_plans": 77,
+        "identifier_calls": 2921,
+        "coordination_calls": 26,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 44,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 17,
+        "detected_shot_boundaries": 0
+      },
+      "H": {
+        "psnr_db": 18.270930035862857,
+        "tool_calls": 877,
+        "initial_plans": 77,
+        "identifier_calls": 2921,
+        "coordination_calls": 22,
+        "commits": 0,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 44,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 17,
+        "detected_shot_boundaries": 0
+      },
+      "I": {
+        "psnr_db": 18.271324275536664,
+        "tool_calls": 891,
+        "initial_plans": 77,
+        "identifier_calls": 2921,
+        "coordination_calls": 36,
+        "commits": 1,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 44,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 17,
+        "detected_shot_boundaries": 0
+      },
+      "J": {
+        "psnr_db": 18.271324275536664,
+        "tool_calls": 891,
+        "initial_plans": 77,
+        "identifier_calls": 2921,
+        "coordination_calls": 36,
+        "commits": 1,
+        "statuses": {
+          "complete": 111
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 44,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 17,
+        "detected_shot_boundaries": 0
+      }
+    },
+    "pairs": {
+      "A->B": {
+        "psnr_delta_db": -0.0024250622196263093,
+        "seam_delta": 0.0001596367613631986,
+        "seam_pairs": 111,
+        "positive_psnr": 8,
+        "negative_psnr": 21
+      },
+      "B->C": {
+        "psnr_delta_db": -0.0005402391712516214,
+        "seam_delta": 0.000330684562360549,
+        "seam_pairs": 111,
+        "positive_psnr": 5,
+        "negative_psnr": 4
+      },
+      "C->D": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 111,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "C->E": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 111,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "E->F": {
+        "psnr_delta_db": 0.00035924980196501335,
+        "seam_delta": 0.0001390935797403511,
+        "seam_pairs": 111,
+        "positive_psnr": 3,
+        "negative_psnr": 2
+      },
+      "F->G": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 111,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "G->H": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 111,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "H->I": {
+        "psnr_delta_db": 0.0003942396738022517,
+        "seam_delta": 3.023345062548334e-06,
+        "seam_pairs": 111,
+        "positive_psnr": 1,
+        "negative_psnr": 0
+      },
+      "I->J": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 111,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "A->J": {
+        "psnr_delta_db": -0.002211811915110666,
+        "seam_delta": 0.00046962637392123984,
+        "seam_pairs": 111,
+        "positive_psnr": 12,
+        "negative_psnr": 21
+      }
+    }
+  },
+  "has_dark_or_noise": {
+    "samples": 155,
+    "input_psnr_db": 13.088531743610318,
+    "groups": {
+      "A": {
+        "psnr_db": 18.9111981882624,
+        "tool_calls": 133,
+        "initial_plans": 155,
+        "identifier_calls": 155,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 155
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 25,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "B": {
+        "psnr_db": 18.883539162683576,
+        "tool_calls": 1729,
+        "initial_plans": 155,
+        "identifier_calls": 155,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 155
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 25,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "C": {
+        "psnr_db": 18.871890870080904,
+        "tool_calls": 1715,
+        "initial_plans": 2015,
+        "identifier_calls": 2015,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 155
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 22,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "D": {
+        "psnr_db": 18.871890870080904,
+        "tool_calls": 1768,
+        "initial_plans": 2015,
+        "identifier_calls": 2015,
+        "coordination_calls": 53,
+        "commits": 0,
+        "statuses": {
+          "complete": 155
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 22,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "E": {
+        "psnr_db": 18.871890870080904,
+        "tool_calls": 1715,
+        "initial_plans": 142,
+        "identifier_calls": 2015,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 155
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 22,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "F": {
+        "psnr_db": 18.87098452288012,
+        "tool_calls": 1715,
+        "initial_plans": 143,
+        "identifier_calls": 3763,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 155
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 22,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 17,
+        "detected_shot_boundaries": 0
+      },
+      "G": {
+        "psnr_db": 18.87098452288012,
+        "tool_calls": 1767,
+        "initial_plans": 143,
+        "identifier_calls": 3763,
+        "coordination_calls": 52,
+        "commits": 0,
+        "statuses": {
+          "complete": 155
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 22,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 17,
+        "detected_shot_boundaries": 0
+      },
+      "H": {
+        "psnr_db": 18.87098452288012,
+        "tool_calls": 1739,
+        "initial_plans": 143,
+        "identifier_calls": 3763,
+        "coordination_calls": 24,
+        "commits": 0,
+        "statuses": {
+          "complete": 155
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 22,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 17,
+        "detected_shot_boundaries": 0
+      },
+      "I": {
+        "psnr_db": 18.87185919164411,
+        "tool_calls": 1755,
+        "initial_plans": 143,
+        "identifier_calls": 3763,
+        "coordination_calls": 40,
+        "commits": 2,
+        "statuses": {
+          "complete": 155
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 22,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 17,
+        "detected_shot_boundaries": 0
+      },
+      "J": {
+        "psnr_db": 18.87185919164411,
+        "tool_calls": 1755,
+        "initial_plans": 143,
+        "identifier_calls": 3763,
+        "coordination_calls": 40,
+        "commits": 2,
+        "statuses": {
+          "complete": 155
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 22,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 17,
+        "detected_shot_boundaries": 0
+      }
+    },
+    "pairs": {
+      "A->B": {
+        "psnr_delta_db": -0.02765902557882898,
+        "seam_delta": 0.0002925967984777745,
+        "seam_pairs": 155,
+        "positive_psnr": 18,
+        "negative_psnr": 42
+      },
+      "B->C": {
+        "psnr_delta_db": -0.011648292602669256,
+        "seam_delta": 0.00027012763161873144,
+        "seam_pairs": 155,
+        "positive_psnr": 4,
+        "negative_psnr": 5
+      },
+      "C->D": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 155,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "C->E": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 155,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "E->F": {
+        "psnr_delta_db": -0.000906347200783933,
+        "seam_delta": 8.796533250779136e-05,
+        "seam_pairs": 155,
+        "positive_psnr": 2,
+        "negative_psnr": 3
+      },
+      "F->G": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 155,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "G->H": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 155,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "H->I": {
+        "psnr_delta_db": 0.0008746687639880714,
+        "seam_delta": -1.0245362977667521e-05,
+        "seam_pairs": 155,
+        "positive_psnr": 2,
+        "negative_psnr": 0
+      },
+      "I->J": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 155,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "A->J": {
+        "psnr_delta_db": -0.0393389966182941,
+        "seam_delta": 0.0005466925977805138,
+        "seam_pairs": 155,
+        "positive_psnr": 21,
+        "negative_psnr": 43
+      }
+    }
+  },
+  "other_degradations": {
+    "samples": 67,
+    "input_psnr_db": 15.95676235635811,
+    "groups": {
+      "A": {
+        "psnr_db": 15.907469453218683,
+        "tool_calls": 1,
+        "initial_plans": 67,
+        "identifier_calls": 67,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 67
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 66,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "B": {
+        "psnr_db": 15.906747627064627,
+        "tool_calls": 13,
+        "initial_plans": 67,
+        "identifier_calls": 67,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 67
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 66,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "C": {
+        "psnr_db": 15.915845913555854,
+        "tool_calls": 7,
+        "initial_plans": 871,
+        "identifier_calls": 871,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 67
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 65,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "D": {
+        "psnr_db": 15.915845913555854,
+        "tool_calls": 10,
+        "initial_plans": 871,
+        "identifier_calls": 871,
+        "coordination_calls": 3,
+        "commits": 0,
+        "statuses": {
+          "complete": 67
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 65,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "E": {
+        "psnr_db": 15.915845913555854,
+        "tool_calls": 7,
+        "initial_plans": 2,
+        "identifier_calls": 871,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 67
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 65,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 0,
+        "detected_shot_boundaries": 0
+      },
+      "F": {
+        "psnr_db": 15.917364442694645,
+        "tool_calls": 7,
+        "initial_plans": 2,
+        "identifier_calls": 1884,
+        "coordination_calls": 0,
+        "commits": 0,
+        "statuses": {
+          "complete": 67
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 65,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 1,
+        "detected_shot_boundaries": 0
+      },
+      "G": {
+        "psnr_db": 15.917364442694645,
+        "tool_calls": 10,
+        "initial_plans": 2,
+        "identifier_calls": 1884,
+        "coordination_calls": 3,
+        "commits": 0,
+        "statuses": {
+          "complete": 67
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 65,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 1,
+        "detected_shot_boundaries": 0
+      },
+      "H": {
+        "psnr_db": 15.917364442694645,
+        "tool_calls": 10,
+        "initial_plans": 2,
+        "identifier_calls": 1884,
+        "coordination_calls": 3,
+        "commits": 0,
+        "statuses": {
+          "complete": 67
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 65,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 1,
+        "detected_shot_boundaries": 0
+      },
+      "I": {
+        "psnr_db": 15.917364442694645,
+        "tool_calls": 13,
+        "initial_plans": 2,
+        "identifier_calls": 1884,
+        "coordination_calls": 6,
+        "commits": 0,
+        "statuses": {
+          "complete": 67
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 65,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 1,
+        "detected_shot_boundaries": 0
+      },
+      "J": {
+        "psnr_db": 15.917364442694645,
+        "tool_calls": 13,
+        "initial_plans": 2,
+        "identifier_calls": 1884,
+        "coordination_calls": 6,
+        "commits": 0,
+        "statuses": {
+          "complete": 67
+        },
+        "budget_exhausted": 0,
+        "no_tool_call": 65,
+        "exact_gt_frames": 0,
+        "adaptive_boundaries": 1,
+        "detected_shot_boundaries": 0
+      }
+    },
+    "pairs": {
+      "A->B": {
+        "psnr_delta_db": -0.0007218261540535776,
+        "seam_delta": 7.839259559483226e-05,
+        "seam_pairs": 67,
+        "positive_psnr": 0,
+        "negative_psnr": 1
+      },
+      "B->C": {
+        "psnr_delta_db": 0.009098286491227545,
+        "seam_delta": 7.732138958578902e-05,
+        "seam_pairs": 67,
+        "positive_psnr": 1,
+        "negative_psnr": 1
+      },
+      "C->D": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 67,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "C->E": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 67,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "E->F": {
+        "psnr_delta_db": 0.0015185291387877656,
+        "seam_delta": 5.228995618906187e-05,
+        "seam_pairs": 67,
+        "positive_psnr": 1,
+        "negative_psnr": 0
+      },
+      "F->G": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 67,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "G->H": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 67,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "H->I": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 67,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "I->J": {
+        "psnr_delta_db": 0.0,
+        "seam_delta": 0.0,
+        "seam_pairs": 67,
+        "positive_psnr": 0,
+        "negative_psnr": 0
+      },
+      "A->J": {
+        "psnr_delta_db": 0.009894989475961733,
+        "seam_delta": 0.0001420720239443269,
+        "seam_pairs": 67,
+        "positive_psnr": 1,
+        "negative_psnr": 1
+      }
+    }
+  }
+}

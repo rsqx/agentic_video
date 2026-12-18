@@ -1,0 +1,50 @@
+assessor:
+  device: cuda
+  dtype: bfloat16
+  language_backend: internlm3_llama
+  lora_path: null
+  model_path: /data0/rrj/models/InternLM3-8B-Instruct
+  motion_dim: 2304
+  motion_frames: 32
+  motion_mean:
+  - 0.45
+  - 0.45
+  - 0.45
+  motion_model_path: /data0/rrj/models/assessor/slowfast-r50-features.ts
+  motion_size: 224
+  motion_std:
+  - 0.225
+  - 0.225
+  - 0.225
+  regression_checkpoint: null
+  sample_frames: 8
+  slowfast_alpha: 4
+  spatial_encoder: clip
+  spatial_lora_path: null
+  spatial_model_path: /data0/rrj/models/assessor/clip-vit-base-patch32-vision
+  trust_remote_code: true
+  type: internlm_local
+project_root: /data1/rrj/code/agentic_video
+training:
+  epochs: 12
+  gradient_accumulation: 4
+  gradient_checkpointing: true
+  language_lora: true
+  language_target_modules:
+  - q_proj
+  - v_proj
+  learning_rate: 2.0e-05
+  log_every_updates: 10
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_rank: 16
+  max_grad_norm: 1.0
+  output_dir: experiments/assessor-internlm-run6
+  seed: 0
+  spatial_lora: true
+  spatial_target_modules:
+  - q_proj
+  - v_proj
+  train_manifest: data/assessor/train.jsonl
+  val_manifest: data/assessor/val.jsonl
+  weight_decay: 0.01

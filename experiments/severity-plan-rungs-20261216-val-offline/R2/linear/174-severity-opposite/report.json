@@ -1,0 +1,527 @@
+{
+  "id": "174-severity-opposite",
+  "variant": "linear",
+  "input": "/data1/rrj/code/agentic_video/data/benchmark/moavd-inspired-reds-severity-v1/clips/174/174-severity-opposite",
+  "gt": "/data0/rrj/datasets/moavd-inspired-reds-v1/clips/174/gt_100",
+  "has_reference": true,
+  "order_policy": null,
+  "status": "complete",
+  "config_sha256": "8124ca53435cf373769cca7e03f027e9fdaa6c8a02f6fd7574a40ca09bc1d79a",
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/run/run_severity_plan_rungs.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/severity-plan-rungs-20261216-val-offline/R2/linear/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/data/benchmark/moavd-inspired-reds-severity-v1/clips/174/174-severity-opposite",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/severity-plan-rungs-20261216-val-offline/R2/linear/174-severity-opposite"
+  ],
+  "returncode": 0,
+  "pipeline_seconds": 14.888981296971906,
+  "summary": "/data1/rrj/code/agentic_video/experiments/severity-plan-rungs-20261216-val-offline/R2/linear/174-severity-opposite/174-severity-opposite/summary.json",
+  "timing": {
+    "total_seconds": 11.89365873701172,
+    "stages": {
+      "identifier_initial": 0.7857687780633569,
+      "router": 5.220598541200161e-05,
+      "tool": 2.4367706330376677,
+      "assessor": 0.00048185273772105575
+    },
+    "clock": "wall_perf_counter"
+  },
+  "trials": [
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "rung_exposure_gain",
+      "seconds": {
+        "tool": 0.21059870399767533,
+        "assessor": 5.2235962357372046e-05
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      },
+      "window": 0,
+      "frame_range": [
+        0,
+        16
+      ],
+      "core_range": [
+        0,
+        16
+      ]
+    },
+    {
+      "round": 2,
+      "task": "denoising",
+      "tool": "rung_bilateral",
+      "seconds": {
+        "tool": 0.2612026150454767,
+        "assessor": 3.7508958484977484e-05
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      },
+      "window": 0,
+      "frame_range": [
+        0,
+        16
+      ],
+      "core_range": [
+        0,
+        16
+      ]
+    },
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "rung_exposure_gain",
+      "seconds": {
+        "tool": 0.08908352098660544,
+        "assessor": 3.4673954360187054e-05
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      },
+      "window": 1,
+      "frame_range": [
+        16,
+        32
+      ],
+      "core_range": [
+        16,
+        32
+      ]
+    },
+    {
+      "round": 2,
+      "task": "denoising",
+      "tool": "rung_bilateral",
+      "seconds": {
+        "tool": 0.25750219100154936,
+        "assessor": 4.0162994991987944e-05
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      },
+      "window": 1,
+      "frame_range": [
+        16,
+        32
+      ],
+      "core_range": [
+        16,
+        32
+      ]
+    },
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "rung_exposure_gain",
+      "seconds": {
+        "tool": 0.10968809796031564,
+        "assessor": 4.4591957703232765e-05
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      },
+      "window": 2,
+      "frame_range": [
+        32,
+        48
+      ],
+      "core_range": [
+        32,
+        48
+      ]
+    },
+    {
+      "round": 2,
+      "task": "denoising",
+      "tool": "rung_bilateral",
+      "seconds": {
+        "tool": 0.27879003004636616,
+        "assessor": 3.674696199595928e-05
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      },
+      "window": 2,
+      "frame_range": [
+        32,
+        48
+      ],
+      "core_range": [
+        32,
+        48
+      ]
+    },
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "rung_exposure_gain",
+      "seconds": {
+        "tool": 0.08992149401456118,
+        "assessor": 2.999498974531889e-05
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      },
+      "window": 3,
+      "frame_range": [
+        48,
+        64
+      ],
+      "core_range": [
+        48,
+        64
+      ]
+    },
+    {
+      "round": 2,
+      "task": "denoising",
+      "tool": "rung_bilateral",
+      "seconds": {
+        "tool": 0.275527730002068,
+        "assessor": 3.4182972740381956e-05
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      },
+      "window": 3,
+      "frame_range": [
+        48,
+        64
+      ],
+      "core_range": [
+        48,
+        64
+      ]
+    },
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "rung_exposure_gain",
+      "seconds": {
+        "tool": 0.10410051903454587,
+        "assessor": 3.0705996323376894e-05
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      },
+      "window": 4,
+      "frame_range": [
+        64,
+        80
+      ],
+      "core_range": [
+        64,
+        80
+      ]
+    },
+    {
+      "round": 2,
+      "task": "denoising",
+      "tool": "rung_bilateral",
+      "seconds": {
+        "tool": 0.28393546101870015,
+        "assessor": 3.1938019674271345e-05
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      },
+      "window": 4,
+      "frame_range": [
+        64,
+        80
+      ],
+      "core_range": [
+        64,
+        80
+      ]
+    },
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "rung_exposure_gain",
+      "seconds": {
+        "tool": 0.10006138996686786,
+        "assessor": 3.2168987672775984e-05
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      },
+      "window": 5,
+      "frame_range": [
+        80,
+        96
+      ],
+      "core_range": [
+        80,
+        96
+      ]
+    },
+    {
+      "round": 2,
+      "task": "denoising",
+      "tool": "rung_bilateral",
+      "seconds": {
+        "tool": 0.28144160099327564,
+        "assessor": 2.9314018320292234e-05
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      },
+      "window": 5,
+      "frame_range": [
+        80,
+        96
+      ],
+      "core_range": [
+        80,
+        96
+      ]
+    },
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "rung_exposure_gain",
+      "seconds": {
+        "tool": 0.03409927897155285,
+        "assessor": 2.4403969291597605e-05
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      },
+      "window": 6,
+      "frame_range": [
+        96,
+        100
+      ],
+      "core_range": [
+        96,
+        100
+      ]
+    },
+    {
+      "round": 2,
+      "task": "denoising",
+      "tool": "rung_bilateral",
+      "seconds": {
+        "tool": 0.06081799999810755,
+        "assessor": 2.3222994059324265e-05
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "none",
+      "decision_source": "assessor_quality_band",
+      "identifier_severity": null,
+      "assessment": {
+        "proxy": true,
+        "severity": "none",
+        "metric": "stub"
+      },
+      "window": 6,
+      "frame_range": [
+        96,
+        100
+      ],
+      "core_range": [
+        96,
+        100
+      ]
+    }
+  ],
+  "mode": "stub_agents",
+  "initial_plan": [],
+  "completed_tasks": [
+    "brightening",
+    "denoising"
+  ],
+  "pending_tasks": [],
+  "no_op": false,
+  "state_transitions": [],
+  "task_order": null,
+  "tool_calls": 14,
+  "shots": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 100
+    }
+  ],
+  "first_pass_tool_calls": 14,
+  "coordination_tool_calls": 0,
+  "coordination_seconds": 0,
+  "coordination": [],
+  "coordination_commits": 0,
+  "pending_repairs": [],
+  "budget": {
+    "max_tool_calls": 18,
+    "used": 14,
+    "remaining": 4
+  },
+  "cost": {
+    "tool_calls": 14,
+    "first_pass_tool_calls": 14,
+    "coordination_tool_calls": 0,
+    "identifier_calls": 7,
+    "assessor_calls": 14,
+    "router_calls": 2,
+    "router_schedule_calls": 2,
+    "router_reschedule_calls": 0,
+    "segmentation_identifier_calls": 0,
+    "coordination_identifier_calls": 0,
+    "coordination_assessor_calls": 0,
+    "coordination_router_reschedule_calls": 0,
+    "router_cost": {
+      "schedule_calls": 2,
+      "reschedule_calls": 0,
+      "backend_calls": 0,
+      "http_attempts": 0,
+      "model_turns": 0,
+      "usage_responses": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "router_cost_first_pass": {
+      "schedule_calls": 2,
+      "reschedule_calls": 0,
+      "backend_calls": 0,
+      "http_attempts": 0,
+      "model_turns": 0,
+      "usage_responses": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "router_cost_coordination": {
+      "schedule_calls": 0,
+      "reschedule_calls": 0,
+      "backend_calls": 0,
+      "http_attempts": 0,
+      "model_turns": 0,
+      "usage_responses": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    }
+  },
+  "output_metrics": {
+    "metrics": {
+      "psnr": 14.686422236980247,
+      "ssim": 0.5749831751834792
+    },
+    "mse": 2210.2333984375,
+    "psnr_infinite": false,
+    "reference": "present",
+    "aggregation": "pooled_pixel_mse_per_clip"
+  },
+  "metrics_seconds": 15.429841460951138
+}

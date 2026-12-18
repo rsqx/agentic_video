@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "linear": {
+      "attempted": 8,
+      "status_counts": {
+        "complete": 4,
+        "error": 4
+      },
+      "metrics": {
+        "psnr": 22.03276448779636,
+        "ssim": 0.7995935625006955,
+        "lpips": 0.22402906893855995,
+        "maniqa": 0.2842034531964196,
+        "clipiqa": 0.39989524086316425,
+        "musiq": 49.83920929167005
+      },
+      "metric_valid_videos": {
+        "psnr": 4,
+        "ssim": 4,
+        "lpips": 4,
+        "maniqa": 4,
+        "clipiqa": 4,
+        "musiq": 4
+      },
+      "pipeline_seconds_mean": 27.840320774295833,
+      "pipeline_seconds_total": 222.72256619436666,
+      "metric_errors": 0,
+      "psnr_infinite_videos": 0
+    }
+  },
+  "aggregation": "macro_mean_per_video_on_valid_values",
+  "quality_validated": false,
+  "failure_policy": "All cases counted; metric-specific valid denominators; perfect PSNR retained as null+flag"
+}

@@ -1,0 +1,110 @@
+identifier:
+  name: identifier-reds236-run1-e011
+  config: experiments/identifier-qwen-reds236-run1/epoch-011/identifier.yaml
+  # 2026-12-14: reds-v1 was deleted; the surviving four-level set is v2.
+  manifest: /data0/rrj/datasets/agentic-video-identifier-reds-v2/test.jsonl
+  train_manifest: /data0/rrj/datasets/agentic-video-identifier-reds-v2/train.jsonl
+  val_manifest: /data0/rrj/datasets/agentic-video-identifier-reds-v2/val.jsonl
+  require_independent_test: true
+  output: experiments/benchmark/identifier/reds236-run1-e011
+assessor:
+  name: assessor-run4-e021-bf16
+  config: experiments/nontraining/inference/assessor-run4-e021-bf16.yaml
+  manifest: data/assessor-finevd/val.jsonl
+  corpus: FineVD
+  domain: restored-video quality
+  role: validation
+  selection:
+    selection_split: val
+    test_used_for_selection: false
+    note: run4 pinned selection_dataset=FineVD on data/assessor-finevd-540p/val.jsonl
+  training_manifests:
+  - name: FineVD_train
+    path: data/assessor-finevd/train.jsonl
+  mos_range:
+  - 0
+  - 100
+  mos_direction: higher_is_better
+  output: experiments/benchmark/assessor/run4-e021-finevd-val
+assessor_comparison:
+  name: assessor-run2-e030-bf16
+  config: experiments/nontraining/inference/assessor-run2-e030-bf16.yaml
+  output: experiments/benchmark/assessor/run2-e030-finevd-val
+  manifests:
+  - corpus: FineVD
+    manifest: data/assessor-finevd/val.jsonl
+    role: validation
+  - corpus: LSVQ-1080p
+    manifest: data/assessor-lsvq/test.jsonl
+    role: external_test
+    domain: natural UGC, quantile-mapped LSVQ scores
+    mos_range:
+    - 0
+    - 100
+system:
+  name: system-reflection-davis
+  pipeline_config: configs/moa_vr.yaml
+  identifier_config: experiments/identifier-qwen-reds236-run1/epoch-011/identifier.yaml
+  assessor_config: experiments/nontraining/inference/assessor-run4-e021-bf16.yaml
+  variant: reflection
+  # Online by default; set "offline" for a deterministic, network-free run.
+  router: deepseek_custom
+  timeout: 3600
+  metric_seed: 0
+  min_formal_sources: 20
+  tolerances:
+    psnr: 0.01
+    ssim: 0.0001
+    lpips: 0.0001
+  dataset:
+    # 2026-12-14: `gt-composite-v1-ms512` no longer exists. This variant is the
+    # DAVIS degradation-in-suite control, which the `gt_sources` path below
+    # supports directly, so the dead manifest is removed rather than replaced:
+    # declaring both keys is a preflight error. Note this variant keeps DAVIS at
+    # native size, so it is a size control, not the resize-then-degrade protocol.
+    verify_sources: true
+    case_order: stratified
+    gt_sources:
+      - data/DAVIS/DAVIS-GT/*
+    frames: 16
+    fps: 24.0
+    seed: 0
+    # Matches the primary config: a formal run must not be satisfiable by a
+    # single source, which would make its "formal" label meaningless.
+    min_sources: 20
+    source_limit: 30
+    recipes:
+    - name: clean
+      operations: []
+    - name: noise
+      operations:
+      - noise
+    - name: blur
+      operations:
+      - blur
+    - name: compression
+      operations:
+      - compression
+    - name: rain
+      operations:
+      - rain
+    - name: haze
+      operations:
+      - haze
+    - name: dark
+      operations:
+      - dark
+    - name: noise_dark
+      operations:
+      - noise
+      - dark
+    - name: blur_rain
+      operations:
+      - blur
+      - rain
+    severities:
+    - medium
+  output: experiments/benchmark/system/davis-reflection
+report:
+  root: experiments/benchmark
+  output: experiments/benchmark/report.md

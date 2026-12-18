@@ -1,0 +1,38 @@
+{
+  "recorded_at": "2026-10-28T09:12:38.547741+00:00",
+  "p0_status": "frozen_and_verified",
+  "preflight_exit_code": 0,
+  "preflight_plan": {
+    "manifest": "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-final/manifest.json",
+    "total_cases": 11,
+    "selected_cases": 11,
+    "variants": [
+      "reflection"
+    ],
+    "planned_runs": 11,
+    "subset": false,
+    "tools": null,
+    "offline_router": true,
+    "router_type": "offline",
+    "snapshot_sha256": "efb965083b9ff96e429e67a90ccd6b2ec22bd248e801bd74364e8c4389bbef68",
+    "manifest_sha256": "6f8ca45fe5916c448daa830d2ebc18a3cdc40f266d4b6bdf4a383a129e88c1e0",
+    "training": false,
+    "quality_validated": false,
+    "metric_device": "cpu",
+    "alignment": "strict",
+    "sample_stride": 1,
+    "seed": 0
+  },
+  "preflight_command": "PYTHONDONTWRITEBYTECODE=1 /data1/rrj/conda_envs/agentic_video/bin/python -B scripts/run_experiments.py --manifest experiments/reproduction/p0-20261028-final/manifest.json --config experiments/reproduction/p0-20261028-final/config.yaml --snapshot experiments/reproduction/p0-20261028-final/snapshot.json --variants reflection --output experiments/reproduction/p1-20261028 --plan-only",
+  "cpu_tests": {
+    "passed": 223,
+    "warnings": 21,
+    "log": "experiments/reproduction/p0p1-cpu-tests.log"
+  },
+  "p1_status": "code_and_cpu_tests_complete_gpu_acceptance_pending",
+  "gpu_status": "all_8_gpus_have_compute_processes",
+  "gpu_execution_started": false,
+  "new_training_started": false,
+  "quality_validated": false,
+  "paper_comparable": false
+}

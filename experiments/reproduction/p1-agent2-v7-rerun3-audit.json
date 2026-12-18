@@ -1,0 +1,1530 @@
+{
+  "schema_version": 1,
+  "run_dir": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3",
+  "run_integrity": {
+    "status": "ok",
+    "expected_pairs": 3,
+    "record_pairs": 3,
+    "missing": [],
+    "duplicates": [],
+    "extra": [],
+    "outside_declared_subset": [],
+    "issues": [],
+    "issue_counts": {},
+    "references": {
+      "snapshot": {
+        "path": "experiments/reproduction/p0-20261028-agent2-v7-rerun2/snapshot.json",
+        "sha256": "3c446a1eb87afa06fbb56b3c536771f28c2e17b3a95e5fdf7f219dba6b06d1a6",
+        "ok": true,
+        "weight_freeze": "full_sha256",
+        "changed_or_missing": []
+      },
+      "manifest_sha256": "ca32cee13d654c01632150b07208f8b59f3d6e6a78adf784ee8d9b17cfdfaae0",
+      "cli_overlay": {
+        "variants": [
+          "reflection"
+        ],
+        "subset": false,
+        "tools": null,
+        "offline_router": true,
+        "router_type": "offline",
+        "metric_device": "cuda",
+        "alignment": "strict",
+        "sample_stride": 1,
+        "seed": 0
+      },
+      "cli_overlay_sha256": "21eee0908bd5943f5495911c734512ef21d3ea2353962e71608c220c735c610a",
+      "router_mode": "offline_proxy",
+      "variant_configs": {
+        "reflection": {
+          "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/reflection/config.yaml",
+          "sha256": "b27093f0b62171077bc7b9d88da44a34fab6104fc513d97b7350e9d0967e5ec2",
+          "router": {
+            "type": "offline",
+            "execution_mode": "reflection",
+            "with_retrieval": false,
+            "with_rollback": true,
+            "with_reschedule": true
+          },
+          "candidates": {
+            "low_light_enhancement": [
+              "mirnet",
+              "fastllve",
+              "rqllie_lolv1",
+              "rqllie_lolv2_real",
+              "rqllie_lolv2_syn"
+            ],
+            "video_decompression": [
+              "avernet"
+            ],
+            "video_denoising": [
+              "vrt_denoise",
+              "rvrt_denoise_davis"
+            ],
+            "video_deblurring": [
+              "vrt_deblur",
+              "rvrt_deblur_dvd",
+              "rvrt_deblur_gopro",
+              "dstnet_gopro",
+              "dstnet_gopro_large",
+              "dstnet_dvd",
+              "dstnet_bsd"
+            ],
+            "video_super_resolution": [
+              "vrt_sr",
+              "rvrt_sr_bi_reds",
+              "rvrt_sr_bi_vimeo",
+              "rvrt_sr_bd_vimeo",
+              "basicvsrpp"
+            ],
+            "video_dehazing": [
+              "mapnet",
+              "dehazeformer"
+            ],
+            "video_deraining": [
+              "rainmamba_lwdds",
+              "rainmamba_vidss",
+              "rainmamba_vrds"
+            ],
+            "video_frame_interpolation": [
+              "gimmvfi_r_arb",
+              "gimmvfi_f_arb"
+            ]
+          },
+          "selected_llm_backend": null
+        }
+      }
+    },
+    "note": "Integrity covers files, hashes, records and configuration only. It does not assert that any branch ran or that quality improved."
+  },
+  "execution_coverage": {
+    "cases": [
+      {
+        "variant": "reflection",
+        "id": "s00077-c000-lowlight-medium",
+        "status": "incomplete",
+        "returncode": 2,
+        "no_op": false,
+        "pending_tasks": [
+          "brightening"
+        ],
+        "completed_tasks": [],
+        "initial_plan": [
+          "brightening"
+        ],
+        "error": null,
+        "metrics_error": null,
+        "metric_state": {
+          "psnr": "ok",
+          "ssim": "ok",
+          "lpips": "ok",
+          "maniqa": "ok",
+          "clipiqa": "ok",
+          "musiq": "ok"
+        },
+        "evidence": {
+          "summary": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/reflection/s00077-c000-lowlight-medium/s00077-c000-lowlight-medium/summary.json",
+            "exists": true,
+            "within_run": true
+          },
+          "report": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/reflection/s00077-c000-lowlight-medium/report.json",
+            "exists": true
+          }
+        },
+        "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00077-c000-lowlight-medium",
+        "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00077-c000-clean-very_low",
+        "operations": [
+          "dark"
+        ],
+        "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/reflection/s00077-c000-lowlight-medium/s00077-c000-lowlight-medium/summary.json",
+        "findings": [],
+        "candidates": {
+          "multi_candidate_groups": [
+            {
+              "round": 1,
+              "task": "brightening",
+              "scored": 5,
+              "distinct_tools": [
+                "fastllve",
+                "mirnet",
+                "rqllie_lolv1",
+                "rqllie_lolv2_real",
+                "rqllie_lolv2_syn"
+              ],
+              "selected": {
+                "index": 4,
+                "tool": "rqllie_lolv2_syn",
+                "score": 59.5,
+                "status": "rejected",
+                "selected": true,
+                "verification": "identifier"
+              }
+            }
+          ],
+          "real_multi_candidate": true,
+          "accepted_trials": []
+        },
+        "transitions": {
+          "rollback": [
+            {
+              "round": 1,
+              "task": "brightening",
+              "before": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "after": {
+                "frames": 64,
+                "fps": 24.0
+              }
+            }
+          ],
+          "rescheduled": [],
+          "other": []
+        },
+        "interpolation": null,
+        "mode": "model_agents"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00103-c000-noise_lowlight-medium",
+        "status": "complete",
+        "returncode": 0,
+        "no_op": false,
+        "pending_tasks": [],
+        "completed_tasks": [
+          "denoising",
+          "brightening"
+        ],
+        "initial_plan": [
+          "denoising",
+          "brightening"
+        ],
+        "error": null,
+        "metrics_error": null,
+        "metric_state": {
+          "psnr": "ok",
+          "ssim": "ok",
+          "lpips": "ok",
+          "maniqa": "ok",
+          "clipiqa": "ok",
+          "musiq": "ok"
+        },
+        "evidence": {
+          "summary": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/reflection/s00103-c000-noise_lowlight-medium/s00103-c000-noise_lowlight-medium/summary.json",
+            "exists": true,
+            "within_run": true
+          },
+          "report": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/reflection/s00103-c000-noise_lowlight-medium/report.json",
+            "exists": true
+          }
+        },
+        "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00103-c000-noise_lowlight-medium",
+        "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00103-c000-clean-very_low",
+        "operations": [
+          "noise",
+          "dark"
+        ],
+        "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/reflection/s00103-c000-noise_lowlight-medium/s00103-c000-noise_lowlight-medium/summary.json",
+        "findings": [],
+        "candidates": {
+          "multi_candidate_groups": [
+            {
+              "round": 1,
+              "task": "denoising",
+              "scored": 2,
+              "distinct_tools": [
+                "rvrt_denoise_davis",
+                "vrt_denoise"
+              ],
+              "selected": {
+                "index": 1,
+                "tool": "rvrt_denoise_davis",
+                "score": 72.5,
+                "status": "accepted",
+                "selected": true,
+                "verification": "identifier"
+              }
+            },
+            {
+              "round": 2,
+              "task": "brightening",
+              "scored": 4,
+              "distinct_tools": [
+                "mirnet",
+                "rqllie_lolv1",
+                "rqllie_lolv2_real",
+                "rqllie_lolv2_syn"
+              ],
+              "selected": {
+                "index": 4,
+                "tool": "rqllie_lolv1",
+                "score": 68.5,
+                "status": "accepted",
+                "selected": true,
+                "verification": "identifier"
+              }
+            }
+          ],
+          "real_multi_candidate": true,
+          "accepted_trials": [
+            {
+              "round": 1,
+              "task": "denoising",
+              "tool": "rvrt_denoise_davis",
+              "severity": "very low",
+              "identifier_recheck": true
+            },
+            {
+              "round": 2,
+              "task": "brightening",
+              "tool": "rqllie_lolv1",
+              "severity": "very low",
+              "identifier_recheck": true
+            }
+          ]
+        },
+        "transitions": {
+          "rollback": [],
+          "rescheduled": [],
+          "other": [
+            {
+              "round": 1,
+              "task": "denoising",
+              "action": "accepted"
+            },
+            {
+              "round": 2,
+              "task": "brightening",
+              "action": "accepted"
+            }
+          ]
+        },
+        "interpolation": null,
+        "mode": "model_agents"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00024-c000-blur_lowres-medium",
+        "status": "complete",
+        "returncode": 0,
+        "no_op": false,
+        "pending_tasks": [],
+        "completed_tasks": [
+          "super-resolution",
+          "motion deblurring"
+        ],
+        "initial_plan": [
+          "motion deblurring",
+          "super-resolution"
+        ],
+        "error": null,
+        "metrics_error": null,
+        "metric_state": {
+          "psnr": "ok",
+          "ssim": "ok",
+          "lpips": "ok",
+          "maniqa": "ok",
+          "clipiqa": "ok",
+          "musiq": "ok"
+        },
+        "evidence": {
+          "summary": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/reflection/s00024-c000-blur_lowres-medium/s00024-c000-blur_lowres-medium/summary.json",
+            "exists": true,
+            "within_run": true
+          },
+          "report": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/reflection/s00024-c000-blur_lowres-medium/report.json",
+            "exists": true
+          }
+        },
+        "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00024-c000-blur_lowres-medium",
+        "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00024-c000-clean-very_low",
+        "operations": [
+          "blur",
+          "low resolution"
+        ],
+        "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/reflection/s00024-c000-blur_lowres-medium/s00024-c000-blur_lowres-medium/summary.json",
+        "findings": [],
+        "candidates": {
+          "multi_candidate_groups": [
+            {
+              "round": 1,
+              "task": "motion deblurring",
+              "scored": 7,
+              "distinct_tools": [
+                "dstnet_bsd",
+                "dstnet_dvd",
+                "dstnet_gopro",
+                "dstnet_gopro_large",
+                "rvrt_deblur_dvd",
+                "rvrt_deblur_gopro",
+                "vrt_deblur"
+              ],
+              "selected": {
+                "index": 2,
+                "tool": "rvrt_deblur_gopro",
+                "score": 38.75,
+                "status": "rejected",
+                "selected": true,
+                "verification": "identifier"
+              }
+            },
+            {
+              "round": 2,
+              "task": "super-resolution",
+              "scored": 5,
+              "distinct_tools": [
+                "basicvsrpp",
+                "rvrt_sr_bd_vimeo",
+                "rvrt_sr_bi_reds",
+                "rvrt_sr_bi_vimeo",
+                "vrt_sr"
+              ],
+              "selected": {
+                "index": 10,
+                "tool": "rvrt_sr_bd_vimeo",
+                "score": 48.75,
+                "status": "accepted",
+                "selected": true,
+                "verification": "identifier"
+              }
+            },
+            {
+              "round": 3,
+              "task": "motion deblurring",
+              "scored": 3,
+              "distinct_tools": [
+                "rvrt_deblur_dvd",
+                "rvrt_deblur_gopro",
+                "vrt_deblur"
+              ],
+              "selected": {
+                "index": 13,
+                "tool": "rvrt_deblur_dvd",
+                "score": 49.5,
+                "status": "accepted",
+                "selected": true,
+                "verification": "identifier"
+              }
+            }
+          ],
+          "real_multi_candidate": true,
+          "accepted_trials": [
+            {
+              "round": 2,
+              "task": "super-resolution",
+              "tool": "rvrt_sr_bd_vimeo",
+              "severity": "very low",
+              "identifier_recheck": true
+            },
+            {
+              "round": 3,
+              "task": "motion deblurring",
+              "tool": "rvrt_deblur_dvd",
+              "severity": "very low",
+              "identifier_recheck": true
+            }
+          ]
+        },
+        "transitions": {
+          "rollback": [
+            {
+              "round": 1,
+              "task": "motion deblurring",
+              "before": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "after": {
+                "frames": 64,
+                "fps": 24.0
+              }
+            }
+          ],
+          "rescheduled": [
+            {
+              "round": 1,
+              "task": "motion deblurring",
+              "before": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "after": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "prior_plan": [
+                "motion deblurring",
+                "super-resolution"
+              ],
+              "new_plan": [
+                "super-resolution",
+                "motion deblurring"
+              ]
+            }
+          ],
+          "other": [
+            {
+              "round": 2,
+              "task": "super-resolution",
+              "action": "accepted"
+            },
+            {
+              "round": 3,
+              "task": "motion deblurring",
+              "action": "accepted"
+            }
+          ]
+        },
+        "interpolation": null,
+        "mode": "model_agents"
+      }
+    ],
+    "mode_counts": {
+      "model_agents": 3
+    },
+    "real_model_agent_cases": 3,
+    "branches": {
+      "multi_candidate_same_round_task": {
+        "branch": "multi_candidate_same_round_task",
+        "observed": true,
+        "status": "observed",
+        "note": "3 case(s) scored at least two distinct tools in one round/task",
+        "cpu_branch_evidence": []
+      },
+      "accepted_with_identifier_recheck": {
+        "branch": "accepted_with_identifier_recheck",
+        "observed": true,
+        "status": "observed",
+        "note": "4 accepted trial(s) carry an Identifier re-evaluation",
+        "cpu_branch_evidence": []
+      },
+      "rollback": {
+        "branch": "rollback",
+        "observed": true,
+        "status": "observed",
+        "note": "2 rollback transition(s) with frame/fps evidence",
+        "cpu_branch_evidence": []
+      },
+      "reschedule": {
+        "branch": "reschedule",
+        "observed": true,
+        "status": "observed",
+        "note": "1 reschedule transition(s) with prior/new plan",
+        "cpu_branch_evidence": []
+      },
+      "frame_interpolation": {
+        "branch": "frame_interpolation",
+        "observed": false,
+        "status": "not_observed",
+        "note": "0 case(s) required interpolation",
+        "cpu_branch_evidence": [
+          "tests/test_reproduction.py",
+          "tests/test_pipeline.py",
+          "tests/test_priority_regressions.py"
+        ]
+      }
+    },
+    "multi_candidate_cases": [
+      {
+        "variant": "reflection",
+        "id": "s00077-c000-lowlight-medium"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00103-c000-noise_lowlight-medium"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00024-c000-blur_lowres-medium"
+      }
+    ],
+    "accepted_trials": [
+      {
+        "variant": "reflection",
+        "id": "s00103-c000-noise_lowlight-medium",
+        "round": 1,
+        "task": "denoising",
+        "tool": "rvrt_denoise_davis",
+        "severity": "very low",
+        "identifier_recheck": true
+      },
+      {
+        "variant": "reflection",
+        "id": "s00103-c000-noise_lowlight-medium",
+        "round": 2,
+        "task": "brightening",
+        "tool": "rqllie_lolv1",
+        "severity": "very low",
+        "identifier_recheck": true
+      },
+      {
+        "variant": "reflection",
+        "id": "s00024-c000-blur_lowres-medium",
+        "round": 2,
+        "task": "super-resolution",
+        "tool": "rvrt_sr_bd_vimeo",
+        "severity": "very low",
+        "identifier_recheck": true
+      },
+      {
+        "variant": "reflection",
+        "id": "s00024-c000-blur_lowres-medium",
+        "round": 3,
+        "task": "motion deblurring",
+        "tool": "rvrt_deblur_dvd",
+        "severity": "very low",
+        "identifier_recheck": true
+      }
+    ],
+    "rollbacks": [
+      {
+        "variant": "reflection",
+        "id": "s00077-c000-lowlight-medium",
+        "round": 1,
+        "task": "brightening",
+        "before": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "after": {
+          "frames": 64,
+          "fps": 24.0
+        }
+      },
+      {
+        "variant": "reflection",
+        "id": "s00024-c000-blur_lowres-medium",
+        "round": 1,
+        "task": "motion deblurring",
+        "before": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "after": {
+          "frames": 64,
+          "fps": 24.0
+        }
+      }
+    ],
+    "reschedules": [
+      {
+        "variant": "reflection",
+        "id": "s00024-c000-blur_lowres-medium",
+        "round": 1,
+        "task": "motion deblurring",
+        "before": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "after": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "prior_plan": [
+          "motion deblurring",
+          "super-resolution"
+        ],
+        "new_plan": [
+          "super-resolution",
+          "motion deblurring"
+        ]
+      }
+    ],
+    "interpolation": []
+  },
+  "metric_coverage": {
+    "per_variant": {
+      "reflection": {
+        "attempted": 3,
+        "complete": 2,
+        "status_counts": {
+          "incomplete": 1,
+          "complete": 2
+        },
+        "no_op": 0,
+        "metrics": {
+          "psnr": {
+            "denominator_all": 3,
+            "denominator_complete": 2,
+            "mean_all": 15.505983625849089,
+            "mean_complete": 18.062009781599045
+          },
+          "ssim": {
+            "denominator_all": 3,
+            "denominator_complete": 2,
+            "mean_all": 0.735040844145745,
+            "mean_complete": 0.8291509000066981
+          },
+          "lpips": {
+            "denominator_all": 3,
+            "denominator_complete": 2,
+            "mean_all": 0.15928653813898563,
+            "mean_complete": 0.14681077061686665
+          },
+          "maniqa": {
+            "denominator_all": 3,
+            "denominator_complete": 2,
+            "mean_all": 0.40352618554607034,
+            "mean_complete": 0.40580046526156366
+          },
+          "clipiqa": {
+            "denominator_all": 3,
+            "denominator_complete": 2,
+            "mean_all": 0.44218162579151493,
+            "mean_complete": 0.39338333008345217
+          },
+          "musiq": {
+            "denominator_all": 3,
+            "denominator_complete": 2,
+            "mean_all": 66.9943478902181,
+            "mean_complete": 70.9749206006527
+          }
+        },
+        "nonfinite": []
+      }
+    },
+    "aggregation_note": "Means are diagnostics only; 11 deterministic cases cannot estimate population quality and must not be compared to the paper tables."
+  },
+  "branch_not_observed": [
+    "frame_interpolation"
+  ],
+  "limitations": [
+    "quality_validated=false and paper_comparable=false: this audit inspects evidence, not restoration quality or paper parity.",
+    "Router is the offline ordering proxy; GPT-4o routing and retrieval gains are not exercised.",
+    "Local REDS synthetic proxy and FineVD/InternLM3 substitutes, not MoA-VD/Res-VQ.",
+    "A run directory can only evidence the branches it actually exercised; not_observed branches rest on CPU branch tests listed in evidence.",
+    "Cross-user GPU preemption cannot be detected from run artifacts alone; consult launch.json.",
+    "This re-run is a targeted subset of previously failing cases; its means are not comparable with the full 11-case run and carry no population-level claim."
+  ],
+  "evidence_paths": {
+    "run_dir": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3",
+    "protocol": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/protocol.json",
+    "results": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/results.jsonl",
+    "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/summary.json",
+    "existing_acceptance": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3/execution_acceptance.json",
+    "manifest": "experiments/reproduction/p0-20261028-agent2-v7-rerun2/manifest.json",
+    "snapshot": "experiments/reproduction/p0-20261028-agent2-v7-rerun2/snapshot.json",
+    "launcher": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v7-rerun3.launcher",
+    "cpu_branch_tests": [
+      "tests/test_reproduction.py",
+      "tests/test_pipeline.py",
+      "tests/test_priority_regressions.py"
+    ]
+  },
+  "quality_validated": false,
+  "paper_comparable": false,
+  "p2": {
+    "worker_cleanup": {
+      "trials_with_cleanup_record": 31,
+      "trials_without_cleanup_record": 0,
+      "executed_trials": 31,
+      "gpu_release_confirmed": 31,
+      "gpu_release_unconfirmed": [],
+      "process_group_leftovers": [],
+      "per_trial": [
+        {
+          "variant": "reflection",
+          "id": "s00077-c000-lowlight-medium",
+          "round": 1,
+          "task": "brightening",
+          "tool": "mirnet",
+          "status": "scored",
+          "cleanup": {
+            "tool": "mirnet",
+            "pgid": 517933,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00077-c000-lowlight-medium",
+          "round": 1,
+          "task": "brightening",
+          "tool": "fastllve",
+          "status": "scored",
+          "cleanup": {
+            "tool": "fastllve",
+            "pgid": 519124,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00077-c000-lowlight-medium",
+          "round": 1,
+          "task": "brightening",
+          "tool": "rqllie_lolv1",
+          "status": "scored",
+          "cleanup": {
+            "tool": "rqllie_lolv1",
+            "pgid": 519310,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00077-c000-lowlight-medium",
+          "round": 1,
+          "task": "brightening",
+          "tool": "rqllie_lolv2_real",
+          "status": "scored",
+          "cleanup": {
+            "tool": "rqllie_lolv2_real",
+            "pgid": 520352,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00077-c000-lowlight-medium",
+          "round": 1,
+          "task": "brightening",
+          "tool": "rqllie_lolv2_syn",
+          "status": "rejected",
+          "cleanup": {
+            "tool": "rqllie_lolv2_syn",
+            "pgid": 521349,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00103-c000-noise_lowlight-medium",
+          "round": 1,
+          "task": "denoising",
+          "tool": "vrt_denoise",
+          "status": "scored",
+          "cleanup": {
+            "tool": "vrt_denoise",
+            "pgid": 526876,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00103-c000-noise_lowlight-medium",
+          "round": 1,
+          "task": "denoising",
+          "tool": "rvrt_denoise_davis",
+          "status": "accepted",
+          "cleanup": {
+            "tool": "rvrt_denoise_davis",
+            "pgid": 533858,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00103-c000-noise_lowlight-medium",
+          "round": 2,
+          "task": "brightening",
+          "tool": "mirnet",
+          "status": "scored",
+          "cleanup": {
+            "tool": "mirnet",
+            "pgid": 539847,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00103-c000-noise_lowlight-medium",
+          "round": 2,
+          "task": "brightening",
+          "tool": "fastllve",
+          "status": "error",
+          "cleanup": {
+            "tool": "fastllve",
+            "pgid": 541692,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00103-c000-noise_lowlight-medium",
+          "round": 2,
+          "task": "brightening",
+          "tool": "rqllie_lolv1",
+          "status": "accepted",
+          "cleanup": {
+            "tool": "rqllie_lolv1",
+            "pgid": 544211,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00103-c000-noise_lowlight-medium",
+          "round": 2,
+          "task": "brightening",
+          "tool": "rqllie_lolv2_real",
+          "status": "scored",
+          "cleanup": {
+            "tool": "rqllie_lolv2_real",
+            "pgid": 544829,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00103-c000-noise_lowlight-medium",
+          "round": 2,
+          "task": "brightening",
+          "tool": "rqllie_lolv2_syn",
+          "status": "scored",
+          "cleanup": {
+            "tool": "rqllie_lolv2_syn",
+            "pgid": 546035,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 1,
+          "task": "motion deblurring",
+          "tool": "vrt_deblur",
+          "status": "scored",
+          "cleanup": {
+            "tool": "vrt_deblur",
+            "pgid": 550270,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 1,
+          "task": "motion deblurring",
+          "tool": "rvrt_deblur_dvd",
+          "status": "scored",
+          "cleanup": {
+            "tool": "rvrt_deblur_dvd",
+            "pgid": 551868,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 1,
+          "task": "motion deblurring",
+          "tool": "rvrt_deblur_gopro",
+          "status": "rejected",
+          "cleanup": {
+            "tool": "rvrt_deblur_gopro",
+            "pgid": 552114,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 1,
+          "task": "motion deblurring",
+          "tool": "dstnet_gopro",
+          "status": "scored",
+          "cleanup": {
+            "tool": "dstnet_gopro",
+            "pgid": 552627,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 1,
+          "task": "motion deblurring",
+          "tool": "dstnet_gopro_large",
+          "status": "scored",
+          "cleanup": {
+            "tool": "dstnet_gopro_large",
+            "pgid": 553201,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 1,
+          "task": "motion deblurring",
+          "tool": "dstnet_dvd",
+          "status": "scored",
+          "cleanup": {
+            "tool": "dstnet_dvd",
+            "pgid": 553466,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 1,
+          "task": "motion deblurring",
+          "tool": "dstnet_bsd",
+          "status": "scored",
+          "cleanup": {
+            "tool": "dstnet_bsd",
+            "pgid": 554837,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 2,
+          "task": "super-resolution",
+          "tool": "vrt_sr",
+          "status": "scored",
+          "cleanup": {
+            "tool": "vrt_sr",
+            "pgid": 555917,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 2,
+          "task": "super-resolution",
+          "tool": "rvrt_sr_bi_reds",
+          "status": "scored",
+          "cleanup": {
+            "tool": "rvrt_sr_bi_reds",
+            "pgid": 559892,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 2,
+          "task": "super-resolution",
+          "tool": "rvrt_sr_bi_vimeo",
+          "status": "scored",
+          "cleanup": {
+            "tool": "rvrt_sr_bi_vimeo",
+            "pgid": 560655,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 2,
+          "task": "super-resolution",
+          "tool": "rvrt_sr_bd_vimeo",
+          "status": "accepted",
+          "cleanup": {
+            "tool": "rvrt_sr_bd_vimeo",
+            "pgid": 561381,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 2,
+          "task": "super-resolution",
+          "tool": "basicvsrpp",
+          "status": "scored",
+          "cleanup": {
+            "tool": "basicvsrpp",
+            "pgid": 562211,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 3,
+          "task": "motion deblurring",
+          "tool": "vrt_deblur",
+          "status": "scored",
+          "cleanup": {
+            "tool": "vrt_deblur",
+            "pgid": 562598,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 3,
+          "task": "motion deblurring",
+          "tool": "rvrt_deblur_dvd",
+          "status": "accepted",
+          "cleanup": {
+            "tool": "rvrt_deblur_dvd",
+            "pgid": 567915,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 3,
+          "task": "motion deblurring",
+          "tool": "rvrt_deblur_gopro",
+          "status": "scored",
+          "cleanup": {
+            "tool": "rvrt_deblur_gopro",
+            "pgid": 569321,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 3,
+          "task": "motion deblurring",
+          "tool": "dstnet_gopro",
+          "status": "error",
+          "cleanup": {
+            "tool": "dstnet_gopro",
+            "pgid": 572086,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 3,
+          "task": "motion deblurring",
+          "tool": "dstnet_gopro_large",
+          "status": "error",
+          "cleanup": {
+            "tool": "dstnet_gopro_large",
+            "pgid": 572925,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 3,
+          "task": "motion deblurring",
+          "tool": "dstnet_dvd",
+          "status": "error",
+          "cleanup": {
+            "tool": "dstnet_dvd",
+            "pgid": 573610,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        },
+        {
+          "variant": "reflection",
+          "id": "s00024-c000-blur_lowres-medium",
+          "round": 3,
+          "task": "motion deblurring",
+          "tool": "dstnet_bsd",
+          "status": "error",
+          "cleanup": {
+            "tool": "dstnet_bsd",
+            "pgid": 573883,
+            "process_group_leftovers": [],
+            "gpu_release_confirmed": true,
+            "gpu_release_reason": "released",
+            "gpu_release_pids": []
+          }
+        }
+      ],
+      "trials_without_record": [],
+      "note": "A cleanup record is written by the tool that spawned the worker, on both the success and the failure path. It reports what the reaper observed, not what was intended."
+    },
+    "dstnet": {
+      "cases": [
+        {
+          "id": "s00024-c000-blur_lowres-medium",
+          "input_extent_wh": [
+            128,
+            72
+          ],
+          "final_output_extent_wh": [
+            512,
+            288
+          ],
+          "final_output_frame_count": 64,
+          "final_output_fps": 24.0,
+          "final_input_fps": 24.0,
+          "trials": [
+            {
+              "tool": "dstnet_gopro",
+              "status": "scored",
+              "error_type": null,
+              "error_head": null,
+              "input_fps": 24.0,
+              "output_fps": 24.0,
+              "cleanup": {
+                "tool": "dstnet_gopro",
+                "pgid": 552627,
+                "process_group_leftovers": [],
+                "gpu_release_confirmed": true,
+                "gpu_release_reason": "released",
+                "gpu_release_pids": []
+              }
+            },
+            {
+              "tool": "dstnet_gopro_large",
+              "status": "scored",
+              "error_type": null,
+              "error_head": null,
+              "input_fps": 24.0,
+              "output_fps": 24.0,
+              "cleanup": {
+                "tool": "dstnet_gopro_large",
+                "pgid": 553201,
+                "process_group_leftovers": [],
+                "gpu_release_confirmed": true,
+                "gpu_release_reason": "released",
+                "gpu_release_pids": []
+              }
+            },
+            {
+              "tool": "dstnet_dvd",
+              "status": "scored",
+              "error_type": null,
+              "error_head": null,
+              "input_fps": 24.0,
+              "output_fps": 24.0,
+              "cleanup": {
+                "tool": "dstnet_dvd",
+                "pgid": 553466,
+                "process_group_leftovers": [],
+                "gpu_release_confirmed": true,
+                "gpu_release_reason": "released",
+                "gpu_release_pids": []
+              }
+            },
+            {
+              "tool": "dstnet_bsd",
+              "status": "scored",
+              "error_type": null,
+              "error_head": null,
+              "input_fps": 24.0,
+              "output_fps": 24.0,
+              "cleanup": {
+                "tool": "dstnet_bsd",
+                "pgid": 554837,
+                "process_group_leftovers": [],
+                "gpu_release_confirmed": true,
+                "gpu_release_reason": "released",
+                "gpu_release_pids": []
+              }
+            },
+            {
+              "tool": "dstnet_gopro",
+              "status": "error",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_gopro inference failed: vs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward",
+              "input_fps": null,
+              "output_fps": null,
+              "cleanup": {
+                "tool": "dstnet_gopro",
+                "pgid": 572086,
+                "process_group_leftovers": [],
+                "gpu_release_confirmed": true,
+                "gpu_release_reason": "released",
+                "gpu_release_pids": []
+              }
+            },
+            {
+              "tool": "dstnet_gopro_large",
+              "status": "error",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_gopro_large inference failed: vs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward",
+              "input_fps": null,
+              "output_fps": null,
+              "cleanup": {
+                "tool": "dstnet_gopro_large",
+                "pgid": 572925,
+                "process_group_leftovers": [],
+                "gpu_release_confirmed": true,
+                "gpu_release_reason": "released",
+                "gpu_release_pids": []
+              }
+            },
+            {
+              "tool": "dstnet_dvd",
+              "status": "error",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_dvd inference failed: vs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward",
+              "input_fps": null,
+              "output_fps": null,
+              "cleanup": {
+                "tool": "dstnet_dvd",
+                "pgid": 573610,
+                "process_group_leftovers": [],
+                "gpu_release_confirmed": true,
+                "gpu_release_reason": "released",
+                "gpu_release_pids": []
+              }
+            },
+            {
+              "tool": "dstnet_bsd",
+              "status": "error",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_bsd inference failed: vs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward",
+              "input_fps": null,
+              "output_fps": null,
+              "cleanup": {
+                "tool": "dstnet_bsd",
+                "pgid": 573883,
+                "process_group_leftovers": [],
+                "gpu_release_confirmed": true,
+                "gpu_release_reason": "released",
+                "gpu_release_pids": []
+              }
+            }
+          ]
+        }
+      ],
+      "note": "The adapter pads to a multiple of 16 and crops back to the input extent, so the final output extent must equal the input extent. A trial that reaches the network at a padded extent cannot be read from these records; that seam is covered by tests/test_dstnet_padding.py against the real architecture."
+    },
+    "original_failures": {
+      "cases": [
+        {
+          "id": "s00024-c000-blur_lowres-medium",
+          "compared": true,
+          "baseline_status": "complete",
+          "rerun_status": "complete",
+          "baseline_failing_tools": [
+            "dstnet_bsd",
+            "dstnet_dvd",
+            "dstnet_gopro",
+            "dstnet_gopro_large"
+          ],
+          "rerun_failing_tools": [
+            "dstnet_bsd",
+            "dstnet_dvd",
+            "dstnet_gopro",
+            "dstnet_gopro_large"
+          ],
+          "resolved_tools": [],
+          "untested_tools": [],
+          "new_failing_tools": [],
+          "baseline_error_heads": [
+            {
+              "tool": "dstnet_gopro",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_gopro inference failed: b/mmcv/blob/master/docs/en/compatibility.md for more details."
+            },
+            {
+              "tool": "dstnet_gopro_large",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_gopro_large inference failed: mmcv/blob/master/docs/en/compatibility.md for more details."
+            },
+            {
+              "tool": "dstnet_dvd",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_dvd inference failed: b/mmcv/blob/master/docs/en/compatibility.md for more details."
+            },
+            {
+              "tool": "dstnet_bsd",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_bsd inference failed: b/mmcv/blob/master/docs/en/compatibility.md for more details."
+            },
+            {
+              "tool": "dstnet_gopro",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_gopro inference failed: nvs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward"
+            },
+            {
+              "tool": "dstnet_gopro_large",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_gopro_large inference failed: nvs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward"
+            },
+            {
+              "tool": "dstnet_dvd",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_dvd inference failed: nvs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward"
+            },
+            {
+              "tool": "dstnet_bsd",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_bsd inference failed: nvs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward"
+            }
+          ],
+          "rerun_error_heads": [
+            {
+              "tool": "dstnet_gopro",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_gopro inference failed: vs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward"
+            },
+            {
+              "tool": "dstnet_gopro_large",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_gopro_large inference failed: vs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward"
+            },
+            {
+              "tool": "dstnet_dvd",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_dvd inference failed: vs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward"
+            },
+            {
+              "tool": "dstnet_bsd",
+              "error_type": "RuntimeError",
+              "error_head": "dstnet_bsd inference failed: vs/video-legacy/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 204, in forward"
+            }
+          ],
+          "status_resolved": false
+        },
+        {
+          "id": "s00077-c000-lowlight-medium",
+          "compared": true,
+          "baseline_status": "incomplete",
+          "rerun_status": "incomplete",
+          "baseline_failing_tools": [
+            "fastllve"
+          ],
+          "rerun_failing_tools": [],
+          "resolved_tools": [
+            "fastllve"
+          ],
+          "untested_tools": [],
+          "new_failing_tools": [],
+          "baseline_error_heads": [
+            {
+              "tool": "fastllve",
+              "error_type": "RuntimeError",
+              "error_head": "fastllve inference failed:  \"/tmp/fastllve-source-q6pfpjp6/models/IALUT/IALUT_model.py\", line 64, in forward"
+            }
+          ],
+          "rerun_error_heads": [],
+          "status_resolved": false
+        },
+        {
+          "id": "s00103-c000-noise_lowlight-medium",
+          "compared": true,
+          "baseline_status": "complete",
+          "rerun_status": "complete",
+          "baseline_failing_tools": [
+            "fastllve"
+          ],
+          "rerun_failing_tools": [
+            "fastllve"
+          ],
+          "resolved_tools": [],
+          "untested_tools": [],
+          "new_failing_tools": [],
+          "baseline_error_heads": [
+            {
+              "tool": "fastllve",
+              "error_type": "RuntimeError",
+              "error_head": "fastllve inference failed:  \"/tmp/fastllve-source-fxa8k3rc/models/IALUT/IALUT_model.py\", line 64, in forward"
+            }
+          ],
+          "rerun_error_heads": [
+            {
+              "tool": "fastllve",
+              "error_type": "RuntimeError",
+              "error_head": "fastllve inference failed:  \"/tmp/fastllve-source-ud3h5bku/models/IALUT/IALUT_model.py\", line 64, in forward"
+            }
+          ],
+          "status_resolved": false
+        }
+      ],
+      "note": "Resolution is claimed only where the same tool that failed in the baseline run executed again and left no error record. A tool that did not run is reported as untested, and a different tool succeeding is not evidence that the original defect is fixed."
+    },
+    "baseline_run": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4",
+    "quality_validated": false,
+    "paper_comparable": false
+  }
+}

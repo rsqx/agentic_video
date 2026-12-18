@@ -1,0 +1,21 @@
+{
+  "manifest": "/data1/rrj/code/agentic_video/experiments/nontraining/e2e-manifest/manifest.json",
+  "total_cases": 1,
+  "selected_cases": 1,
+  "variants": [
+    "reflection"
+  ],
+  "planned_runs": 1,
+  "subset": false,
+  "tools": [
+    "swinir_15",
+    "nafnet"
+  ],
+  "offline_router": true,
+  "training": false,
+  "quality_validated": false,
+  "metric_device": "cpu",
+  "alignment": "strict",
+  "sample_stride": 8,
+  "seed": 0
+}

@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "id": "s00001-c000-noise-medium",
+      "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-noise-medium",
+      "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+      "source_id": "REDS-002",
+      "source_sha256": "82bfcd360f03e906a3845001d13dca013ceca9d38dbccab2c67e43e4af1b1b03",
+      "operations": [
+        "noise"
+      ],
+      "severity": "medium",
+      "timing": {
+        "source_fps": 24.0,
+        "fps": 24.0,
+        "frame_count": 9,
+        "retained_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "timestamps_seconds": [
+          0.0,
+          0.041666666666666664,
+          0.08333333333333333,
+          0.125,
+          0.16666666666666666,
+          0.20833333333333334,
+          0.25,
+          0.2916666666666667,
+          0.3333333333333333
+        ],
+        "endpoint_span_seconds": 0.3333333333333333,
+        "operations": [
+          {
+            "operation": "noise"
+          }
+        ]
+      }
+    }
+  ],
+  "split": "test",
+  "dataset": "/data1/rrj/code/agentic_video/data/identifier-smoke",
+  "paper_exact_recipe": false,
+  "subset": false,
+  "training": false
+}

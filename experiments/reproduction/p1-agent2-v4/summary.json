@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "reflection": {
+      "attempted": 11,
+      "status_counts": {
+        "incomplete": 6,
+        "complete": 5
+      },
+      "metrics": {
+        "psnr": 21.465694559602017,
+        "ssim": 0.7326960708346056,
+        "lpips": 0.2189854627664946,
+        "maniqa": 0.3537112106740872,
+        "clipiqa": 0.3809744214757739,
+        "musiq": 61.84494739029162
+      },
+      "metric_valid_videos": {
+        "psnr": 11,
+        "ssim": 11,
+        "lpips": 11,
+        "maniqa": 11,
+        "clipiqa": 11,
+        "musiq": 11
+      },
+      "complete_metrics": {
+        "psnr": 20.86805683530745,
+        "ssim": 0.7374677849198634,
+        "lpips": 0.1618259899176993,
+        "maniqa": 0.38087681444880905,
+        "clipiqa": 0.4168619519733198,
+        "musiq": 68.11146541990217
+      },
+      "complete_metric_valid_videos": {
+        "psnr": 5,
+        "ssim": 5,
+        "lpips": 5,
+        "maniqa": 5,
+        "clipiqa": 5,
+        "musiq": 5
+      },
+      "complete_videos": 5,
+      "no_op_videos": 0,
+      "pipeline_seconds_mean": 158.2336683051068,
+      "pipeline_seconds_total": 1740.5703513561748,
+      "metric_errors": 0,
+      "psnr_infinite_videos": 0
+    }
+  },
+  "aggregation": "macro_mean_per_video_on_valid_values",
+  "quality_validated": false,
+  "failure_policy": "All attempts counted; metrics include incomplete outputs for diagnostics; complete_metrics and their denominators only include completed outputs; perfect PSNR is null+flag; no-op is not restoration evidence"
+}

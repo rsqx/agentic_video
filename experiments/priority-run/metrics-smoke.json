@@ -1,0 +1,48 @@
+{
+  "metrics": {
+    "psnr": 24.895209312438965,
+    "ssim": 0.6617962364047305,
+    "lpips": 0.3407198488712311,
+    "maniqa": 0.24036980420351028,
+    "clipiqa": 0.24720896035432816,
+    "musiq": 54.70540237426758
+  },
+  "per_frame": [
+    {
+      "frame": 0,
+      "psnr": 24.895503997802734,
+      "ssim": 0.65015975812179,
+      "lpips": 0.35976314544677734,
+      "maniqa": 0.23845911026000977,
+      "clipiqa": 0.25016695261001587,
+      "musiq": 53.636199951171875
+    },
+    {
+      "frame": 8,
+      "psnr": 24.894914627075195,
+      "ssim": 0.673432714687671,
+      "lpips": 0.3216765522956848,
+      "maniqa": 0.2422804981470108,
+      "clipiqa": 0.24425096809864044,
+      "musiq": 55.77460479736328
+    }
+  ],
+  "frame_count": 9,
+  "sample_stride": 8,
+  "alignment": "strict",
+  "color_space": "RGB",
+  "nr_resolution": "native_output",
+  "aggregation": "arithmetic_mean_per_frame",
+  "psnr_infinite": false,
+  "directions": {
+    "psnr": "higher",
+    "ssim": "higher",
+    "lpips": "lower",
+    "maniqa": "higher",
+    "clipiqa": "higher",
+    "musiq": "higher"
+  },
+  "input": "data/identifier-smoke/clips/s00000-c000-noise-medium",
+  "gt": "data/identifier-smoke/clips/s00000-c000-clean-very_low",
+  "fps": 24.0
+}

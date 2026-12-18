@@ -1,0 +1,311 @@
+{
+  "id": "s00001-c000-haze-medium",
+  "variant": "linear",
+  "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-haze-medium",
+  "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+  "status": "complete",
+  "config_sha256": "a8d46af1efe79f42867513c9bf719936ebd61f5f766e8b8df1bd9066a8841f89",
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/run_baseline.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/perf-e2e/linear/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-haze-medium",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/perf-e2e/linear/s00001-c000-haze-medium"
+  ],
+  "returncode": 0,
+  "pipeline_seconds": 59.15306245395914,
+  "summary": "/data1/rrj/code/agentic_video/experiments/nontraining/perf-e2e/linear/s00001-c000-haze-medium/s00001-c000-haze-medium/summary.json",
+  "timing": {
+    "total_seconds": 57.00074141891673,
+    "stages": {
+      "read_media": 0.4035418457351625,
+      "identifier_initial": 18.555154134053737,
+      "router": 1.4257151633501053e-05,
+      "tool": 9.649563778191805,
+      "assessor": 27.796137248631567
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  },
+  "trials": [
+    {
+      "round": 1,
+      "task": "dehazing",
+      "tool": "dehazeformer",
+      "availability": {
+        "tool": "dehazeformer",
+        "status": "ready_unverified",
+        "reason": "Assets found; use --probe to verify model loading"
+      },
+      "seconds": {
+        "tool": 9.649563778191805,
+        "assessor": 27.796137248631567
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "medium",
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "dehazing",
+        "raw_score": 47.0,
+        "quality_0_100": 47.0,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "motion_frame_count": 9
+      }
+    }
+  ],
+  "state_transitions": [],
+  "output_metrics": {
+    "metrics": {
+      "psnr": 24.891632715861004,
+      "ssim": 0.963862550537341,
+      "lpips": 0.023293752637174394,
+      "maniqa": 0.37954549656973946,
+      "clipiqa": 0.5388094517919753,
+      "musiq": 66.95542653401692
+    },
+    "per_frame": [
+      {
+        "frame": 0,
+        "psnr": 25.14102554321289,
+        "ssim": 0.9635025754750363,
+        "lpips": 0.025851495563983917,
+        "maniqa": 0.39625588059425354,
+        "clipiqa": 0.5631349086761475,
+        "musiq": 67.11731719970703
+      },
+      {
+        "frame": 1,
+        "psnr": 25.511930465698242,
+        "ssim": 0.9647704210434221,
+        "lpips": 0.022251667454838753,
+        "maniqa": 0.3893597424030304,
+        "clipiqa": 0.5587484836578369,
+        "musiq": 66.30633544921875
+      },
+      {
+        "frame": 2,
+        "psnr": 25.19179916381836,
+        "ssim": 0.9651783954246342,
+        "lpips": 0.02206479012966156,
+        "maniqa": 0.3758949041366577,
+        "clipiqa": 0.5294979810714722,
+        "musiq": 66.92575073242188
+      },
+      {
+        "frame": 3,
+        "psnr": 24.82855224609375,
+        "ssim": 0.9639735858548679,
+        "lpips": 0.022802140563726425,
+        "maniqa": 0.37240156531333923,
+        "clipiqa": 0.5189427137374878,
+        "musiq": 66.0909194946289
+      },
+      {
+        "frame": 4,
+        "psnr": 24.99372100830078,
+        "ssim": 0.96534208190505,
+        "lpips": 0.022050708532333374,
+        "maniqa": 0.3743758499622345,
+        "clipiqa": 0.5421658158302307,
+        "musiq": 66.6094741821289
+      },
+      {
+        "frame": 5,
+        "psnr": 25.09029769897461,
+        "ssim": 0.966355779735607,
+        "lpips": 0.02038012072443962,
+        "maniqa": 0.3737284541130066,
+        "clipiqa": 0.5266032218933105,
+        "musiq": 67.17161560058594
+      },
+      {
+        "frame": 6,
+        "psnr": 23.915504455566406,
+        "ssim": 0.9569879215328949,
+        "lpips": 0.028485005721449852,
+        "maniqa": 0.3796785771846771,
+        "clipiqa": 0.5311833620071411,
+        "musiq": 67.33112335205078
+      },
+      {
+        "frame": 7,
+        "psnr": 24.286203384399414,
+        "ssim": 0.9633155735538265,
+        "lpips": 0.02447257749736309,
+        "maniqa": 0.3771216571331024,
+        "clipiqa": 0.5387636423110962,
+        "musiq": 67.15194702148438
+      },
+      {
+        "frame": 8,
+        "psnr": 25.06566047668457,
+        "ssim": 0.96533662031073,
+        "lpips": 0.021285267546772957,
+        "maniqa": 0.3770928382873535,
+        "clipiqa": 0.5402449369430542,
+        "musiq": 67.89435577392578
+      }
+    ],
+    "frame_count": 9,
+    "sample_stride": 1,
+    "alignment": "strict",
+    "color_space": "RGB",
+    "nr_resolution": "native_output",
+    "aggregation": "arithmetic_mean_per_frame",
+    "psnr_infinite": false,
+    "directions": {
+      "psnr": "higher",
+      "ssim": "higher",
+      "lpips": "lower",
+      "maniqa": "higher",
+      "clipiqa": "higher",
+      "musiq": "higher"
+    },
+    "input": "/data1/rrj/code/agentic_video/experiments/nontraining/perf-e2e/linear/s00001-c000-haze-medium/s00001-c000-haze-medium/result_frames",
+    "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+    "fps": 24.0,
+    "seed": 0,
+    "pyiqa_version": "0.1.16"
+  },
+  "metrics_seconds": 314.3506565350108,
+  "input_metrics": {
+    "metrics": {
+      "psnr": 14.866305351257324,
+      "ssim": 0.7922350277098551,
+      "lpips": 0.10494540300634173,
+      "maniqa": 0.3506273494826423,
+      "clipiqa": 0.4142491254541609,
+      "musiq": 68.56808386908637
+    },
+    "per_frame": [
+      {
+        "frame": 0,
+        "psnr": 14.875917434692383,
+        "ssim": 0.7954642479650452,
+        "lpips": 0.10332618653774261,
+        "maniqa": 0.3665354549884796,
+        "clipiqa": 0.4331974983215332,
+        "musiq": 68.9849624633789
+      },
+      {
+        "frame": 1,
+        "psnr": 14.838264465332031,
+        "ssim": 0.793016943026942,
+        "lpips": 0.10415373742580414,
+        "maniqa": 0.35829830169677734,
+        "clipiqa": 0.43142980337142944,
+        "musiq": 68.58755493164062
+      },
+      {
+        "frame": 2,
+        "psnr": 14.810491561889648,
+        "ssim": 0.7896617632083861,
+        "lpips": 0.10544053465127945,
+        "maniqa": 0.34710848331451416,
+        "clipiqa": 0.3963824212551117,
+        "musiq": 68.6449203491211
+      },
+      {
+        "frame": 3,
+        "psnr": 14.815787315368652,
+        "ssim": 0.788768736954234,
+        "lpips": 0.10533789545297623,
+        "maniqa": 0.34404289722442627,
+        "clipiqa": 0.41180291771888733,
+        "musiq": 67.719482421875
+      },
+      {
+        "frame": 4,
+        "psnr": 14.811100006103516,
+        "ssim": 0.7876491024184712,
+        "lpips": 0.10659947246313095,
+        "maniqa": 0.3455725610256195,
+        "clipiqa": 0.41741466522216797,
+        "musiq": 67.4705810546875
+      },
+      {
+        "frame": 5,
+        "psnr": 14.847137451171875,
+        "ssim": 0.7899054386983446,
+        "lpips": 0.10393702238798141,
+        "maniqa": 0.345417857170105,
+        "clipiqa": 0.4236767888069153,
+        "musiq": 67.7572250366211
+      },
+      {
+        "frame": 6,
+        "psnr": 14.89314079284668,
+        "ssim": 0.79360308977967,
+        "lpips": 0.10428284108638763,
+        "maniqa": 0.3514178693294525,
+        "clipiqa": 0.3966774642467499,
+        "musiq": 69.03868103027344
+      },
+      {
+        "frame": 7,
+        "psnr": 14.946048736572266,
+        "ssim": 0.7960385115384603,
+        "lpips": 0.10567648708820343,
+        "maniqa": 0.3485163450241089,
+        "clipiqa": 0.4147101044654846,
+        "musiq": 69.29164123535156
+      },
+      {
+        "frame": 8,
+        "psnr": 14.958860397338867,
+        "ssim": 0.7960074157991425,
+        "lpips": 0.10575444996356964,
+        "maniqa": 0.34873637557029724,
+        "clipiqa": 0.4029504656791687,
+        "musiq": 69.61770629882812
+      }
+    ],
+    "frame_count": 9,
+    "sample_stride": 1,
+    "alignment": "strict",
+    "color_space": "RGB",
+    "nr_resolution": "native_output",
+    "aggregation": "arithmetic_mean_per_frame",
+    "psnr_infinite": false,
+    "directions": {
+      "psnr": "higher",
+      "ssim": "higher",
+      "lpips": "lower",
+      "maniqa": "higher",
+      "clipiqa": "higher",
+      "musiq": "higher"
+    },
+    "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-haze-medium",
+    "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+    "fps": 24.0,
+    "seed": 0,
+    "pyiqa_version": "0.1.16"
+  },
+  "metric_delta": {
+    "psnr": 10.02532736460368,
+    "ssim": 0.17162752282748595,
+    "lpips": -0.08165165036916733,
+    "maniqa": 0.028918147087097168,
+    "clipiqa": 0.12456032633781433,
+    "musiq": -1.6126573350694429
+  }
+}

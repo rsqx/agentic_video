@@ -1,0 +1,40 @@
+{
+  "tools": 3,
+  "available": 2,
+  "results": [
+    {
+      "tool": "realbasicvsr",
+      "status": "unavailable",
+      "reason": "realbasicvsr inference failed: and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.\n  warnings.warn(\n2026-10-16 19:07:58,559 - mmedit - INFO - load checkpoint from torchvision path: torchvision://vgg19\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/external/RealBasicVSR/inference_realbasicvsr.py\", line 144, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/external/RealBasicVSR/inference_realbasicvsr.py\", line 89, in main\n    img = mmcv.imread(input_path, channel_order='rgb')\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/mmcv/image/io.py\", line 207, in imread\n    return imfrombytes(img_bytes, flag, channel_order, backend)\n  File \"/data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages/mmcv/image/io.py\", line 268, in imfrombytes\n    cv2.cvtColor(img, cv2.COLOR_BGR2RGB, img)\ncv2.error: OpenCV(4.11.0) /io/opencv/modules/imgproc/src/color.cpp:199: error: (-215:Assertion failed) !_src.empty() in function 'cvtColor'\n\nTraceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 228, in <module>\n    main()\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 136, in main\n    subprocess.run(cmd, cwd=repo, check=True, env=env)\n  File \"/data1/rrj/conda_envs/mmcv-env/lib/python3.10/subprocess.py\", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/data1/rrj/conda_envs/video-legacy/bin/python', '/data1/rrj/code/agentic_video/external/RealBasicVSR/inference_realbasicvsr.py', '/data1/rrj/code/agentic_video/external/RealBasicVSR/configs/realbasicvsr_x4.py', '/data0/rrj/checkpoints/realbasicvsr/RealBasicVSR_x4.pth', '/tmp/baseline-local-my6bzl62/input', '/tmp/baseline-local-my6bzl62/output', '--is_save_as_png', 'True']' returned non-zero exit status 1.\n",
+      "error_type": "RuntimeError",
+      "tasks": [
+        "super-resolution"
+      ],
+      "seconds": 9.36173897003755,
+      "checked_at": "2026-10-16T11:08:03.685962+00:00"
+    },
+    {
+      "tool": "basicvsrpp",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "super-resolution",
+        "video_super_resolution"
+      ],
+      "seconds": 12.577550797024742,
+      "checked_at": "2026-10-16T11:08:16.263824+00:00"
+    },
+    {
+      "tool": "avernet",
+      "status": "available",
+      "reason": "Local weights + forward + output count/resolution verified",
+      "tasks": [
+        "all_in_one",
+        "video_decompression"
+      ],
+      "seconds": 13.884949024068192,
+      "checked_at": "2026-10-16T11:08:30.149054+00:00"
+    }
+  ],
+  "quality_validated": false
+}

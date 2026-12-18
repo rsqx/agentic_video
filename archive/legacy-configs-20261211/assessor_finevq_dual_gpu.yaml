@@ -1,0 +1,14 @@
+# Optional two-GPU smoke overlay. With CUDA_VISIBLE_DEVICES=1,3:
+# Qwen/tools use physical GPU 1; FineVQ uses physical GPU 3.
+assessor:
+  type: finevq_local
+  repo_path: external/FineVQ
+  model_path: /data0/rrj/models/FineVQ_score
+  python: /data1/rrj/conda_envs/finevq-isolated/bin/python
+  device: cuda:1
+  dtype: bfloat16
+  use_flash_attn: false
+  sample_frames: 8
+  max_seq_length: 4096
+  score_range: [0, 100]
+  timeout: 600

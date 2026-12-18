@@ -1,0 +1,43 @@
+# 训练记录文件（非推理配置，训练已完成）。
+# 下方 lora_path 是训练结束时（epoch 12/16）的快照，epoch-012 已于 2026-10-31 清理删除。
+# 现存可用的 checkpoint：epoch-011（val CE 最优）与 epoch-016（最后一轮）。
+# 推理请用 configs/identifier_repro_e011.yaml 或 configs/baseline_p0.yaml。
+identifier:
+  device: cuda
+  dtype: bfloat16
+  lora_path: /data1/rrj/code/agentic_video/experiments/identifier-qwen-reds236-run1/epoch-012/adapter
+  lora_trainable: true
+  max_new_tokens: 512
+  max_parse_attempts: 1
+  max_pixels: 100352
+  max_video_frames: 16
+  min_pixels: 3136
+  model_path: /data0/rrj/models/Qwen2.5-VL-7B-Instruct
+  reference_fps: 24
+  sample_stride: 8
+  schema: video8
+  type: qwen_vl_local
+project_root: /data1/rrj/code/agentic_video
+training:
+  epochs: 16
+  gradient_accumulation: 4
+  gradient_checkpointing: false
+  language_target_modules:
+  - q_proj
+  - v_proj
+  learning_rate: 2.0e-05
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_rank: 16
+  max_grad_norm: 1.0
+  max_length: 4096
+  output_dir: experiments/identifier-qwen-reds236-run1
+  seed: 0
+  test_manifest: /data0/rrj/datasets/agentic-video-identifier-reds-v1/test.jsonl
+  train_manifest: /data0/rrj/datasets/agentic-video-identifier-reds-v1/train.jsonl
+  val_manifest: /data0/rrj/datasets/agentic-video-identifier-reds-v1/val.jsonl
+  vision_lora: true
+  vision_target_modules:
+  - qkv
+  - proj
+  weight_decay: 0.01

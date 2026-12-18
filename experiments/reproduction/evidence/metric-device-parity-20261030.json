@@ -1,0 +1,68 @@
+{
+  "purpose": "CPU vs GPU metric parity before changing metric_device for the formal run",
+  "clip": "s00010-c000-blur-medium",
+  "frames": 6,
+  "resolution": [
+    288,
+    512,
+    3
+  ],
+  "cases": {
+    "identical": {
+      "cpu": {
+        "seconds": 110.25,
+        "metrics": {
+          "psnr": 80.0,
+          "ssim": 1.0,
+          "lpips": 0.0,
+          "maniqa": 0.09486542145411174,
+          "clipiqa": 0.21788212160269418,
+          "musiq": 24.700313568115234
+        }
+      },
+      "cuda": {
+        "seconds": 26.36,
+        "metrics": {
+          "psnr": 80.0,
+          "ssim": 1.0,
+          "lpips": 0.0,
+          "maniqa": 0.09487021962801616,
+          "clipiqa": 0.21783861021200815,
+          "musiq": 24.700950304667156
+        }
+      },
+      "gpu_run_to_run_identical": true,
+      "max_abs_diff": 0.0006367365519217572,
+      "max_rel_diff": 0.00019970151917915382,
+      "speedup_cpu_over_gpu": 4.18
+    },
+    "perturbed": {
+      "cpu": {
+        "seconds": 100.48,
+        "metrics": {
+          "psnr": 32.62955284118652,
+          "ssim": 0.9939023218552033,
+          "lpips": 0.0018148617624926071,
+          "maniqa": 0.09196919823686282,
+          "clipiqa": 0.2095260148247083,
+          "musiq": 24.606154441833496
+        }
+      },
+      "cuda": {
+        "seconds": 25.56,
+        "metrics": {
+          "psnr": 32.62955220540365,
+          "ssim": 0.9939023613793294,
+          "lpips": 0.0018150042742490768,
+          "maniqa": 0.09197390700380008,
+          "clipiqa": 0.20952128618955612,
+          "musiq": 24.60687828063965
+        }
+      },
+      "gpu_run_to_run_identical": true,
+      "max_abs_diff": 0.0007238388061523438,
+      "max_rel_diff": 7.852485484844981e-05,
+      "speedup_cpu_over_gpu": 3.93
+    }
+  }
+}

@@ -1,0 +1,1577 @@
+{
+  "id": "s00103-c000-noise_lowlight-medium",
+  "variant": "reflection",
+  "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00103-c000-noise_lowlight-medium",
+  "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00103-c000-clean-very_low",
+  "status": "complete",
+  "config_sha256": "b27093f0b62171077bc7b9d88da44a34fab6104fc513d97b7350e9d0967e5ec2",
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/run_baseline.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/config.yaml",
+    "--input",
+    "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00103-c000-noise_lowlight-medium",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00103-c000-noise_lowlight-medium"
+  ],
+  "returncode": 0,
+  "pipeline_seconds": 243.7431629402563,
+  "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00103-c000-noise_lowlight-medium/s00103-c000-noise_lowlight-medium/summary.json",
+  "timing": {
+    "total_seconds": 241.80819442123175,
+    "stages": {
+      "read_media": 0.19271656405180693,
+      "identifier_initial": 16.36963364109397,
+      "router": 1.0990072041749954e-05,
+      "tool": 208.88102927152067,
+      "assessor": 11.153126196470112,
+      "identifier_verification": 4.527322617825121
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  },
+  "trials": [
+    {
+      "round": 1,
+      "task": "denoising",
+      "tool": "vrt_denoise",
+      "seconds": {
+        "tool": 110.60222298512235,
+        "assessor": 9.592150878626853
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "denoising",
+        "raw_score": 71.5,
+        "quality_0_100": 71.5,
+        "severity": "low",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 1,
+      "task": "denoising",
+      "tool": "rvrt_denoise_davis",
+      "seconds": {
+        "tool": 20.721717642154545,
+        "assessor": 0.2558436989784241,
+        "identifier_verification": 2.2841379661113024
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "denoising",
+        "raw_score": 72.5,
+        "quality_0_100": 72.5,
+        "severity": "low",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "accepted",
+      "selected": true,
+      "severity": "very low",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "very low"
+          ],
+          [
+            "compression",
+            "very low"
+          ],
+          [
+            "blur",
+            "very low"
+          ],
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "low resolution",
+            "very low"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "very low"
+          ]
+        ]
+      ]
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "mirnet",
+      "seconds": {
+        "tool": 10.675610660109669,
+        "assessor": 0.28381932992488146
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "brightening",
+        "raw_score": 61.0,
+        "quality_0_100": 61.0,
+        "severity": "low",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "fastllve",
+      "seconds": {
+        "tool": 4.9131317511200905
+      },
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "fastllve inference failed:  \"/tmp/fastllve-source-fxa8k3rc/models/IALUT/IALUT_model.py\", line 64, in forward\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1518, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1527, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/tmp/fastllve-source-fxa8k3rc/models/IALUT/backbone.py\", line 75, in forward\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1518, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1527, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/container.py\", line 215, in forward\n    input = module(input)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1518, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1527, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/tmp/fastllve-source-fxa8k3rc/models/IALUT/backbone.py\", line 42, in forward\ntorch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.25 GiB. GPU 0 has a total capacty of 47.37 GiB of which 746.75 MiB is free. Process 122625 has 4.42 GiB memory in use. Process 231630 has 33.06 GiB memory in use. Including non-PyTorch memory, this process has 9.12 GiB memory in use. Of the allocated memory 8.43 GiB is allocated by PyTorch, and 243.91 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF\n"
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "rqllie_lolv1",
+      "seconds": {
+        "tool": 20.32418908085674,
+        "assessor": 0.2560788160189986,
+        "identifier_verification": 2.2431846517138183
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "brightening",
+        "raw_score": 68.5,
+        "quality_0_100": 68.5,
+        "severity": "low",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "accepted",
+      "selected": true,
+      "severity": "very low",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "very low"
+          ],
+          [
+            "compression",
+            "very low"
+          ],
+          [
+            "blur",
+            "very low"
+          ],
+          [
+            "dark",
+            "very low"
+          ],
+          [
+            "low resolution",
+            "very low"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "low"
+          ]
+        ]
+      ]
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "rqllie_lolv2_real",
+      "seconds": {
+        "tool": 20.523279283195734,
+        "assessor": 0.3854800998233259
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "brightening",
+        "raw_score": 65.5,
+        "quality_0_100": 65.5,
+        "severity": "low",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "tool": "rqllie_lolv2_syn",
+      "seconds": {
+        "tool": 21.120877868961543,
+        "assessor": 0.37975337309762836
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "brightening",
+        "raw_score": 65.0,
+        "quality_0_100": 65.0,
+        "severity": "low",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "motion_frame_count": 64
+      },
+      "status": "scored"
+    }
+  ],
+  "mode": "model_agents",
+  "initial_plan": [
+    "denoising",
+    "brightening"
+  ],
+  "completed_tasks": [
+    "denoising",
+    "brightening"
+  ],
+  "pending_tasks": [],
+  "no_op": false,
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "denoising",
+      "action": "accepted",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    },
+    {
+      "round": 2,
+      "task": "brightening",
+      "action": "accepted",
+      "frame_count_before": 64,
+      "fps_before": 24.0,
+      "frame_count_after": 64,
+      "fps_after": 24.0
+    }
+  ],
+  "output_metrics": {
+    "metrics": {
+      "psnr": 9.725688070058823,
+      "ssim": 0.7823699665179888,
+      "lpips": 0.1776254854630679,
+      "maniqa": 0.3441343610174954,
+      "clipiqa": 0.49643104430288076,
+      "musiq": 68.92237937450409
+    },
+    "per_frame": [
+      {
+        "frame": 0,
+        "psnr": 8.928218841552734,
+        "ssim": 0.7805842407927049,
+        "lpips": 0.2079649567604065,
+        "maniqa": 0.31179285049438477,
+        "clipiqa": 0.44980093836784363,
+        "musiq": 65.61772918701172
+      },
+      {
+        "frame": 1,
+        "psnr": 9.061004638671875,
+        "ssim": 0.7861836478378557,
+        "lpips": 0.20460698008537292,
+        "maniqa": 0.2917480766773224,
+        "clipiqa": 0.4691431224346161,
+        "musiq": 65.8111801147461
+      },
+      {
+        "frame": 2,
+        "psnr": 9.138229370117188,
+        "ssim": 0.790910942026785,
+        "lpips": 0.19952794909477234,
+        "maniqa": 0.3251122236251831,
+        "clipiqa": 0.4655928313732147,
+        "musiq": 66.95548248291016
+      },
+      {
+        "frame": 3,
+        "psnr": 9.049915313720703,
+        "ssim": 0.7902231987993732,
+        "lpips": 0.20214639604091644,
+        "maniqa": 0.33444589376449585,
+        "clipiqa": 0.469285249710083,
+        "musiq": 67.33716583251953
+      },
+      {
+        "frame": 4,
+        "psnr": 9.309560775756836,
+        "ssim": 0.7987809923217606,
+        "lpips": 0.19481000304222107,
+        "maniqa": 0.3230413496494293,
+        "clipiqa": 0.48830243945121765,
+        "musiq": 68.20052337646484
+      },
+      {
+        "frame": 5,
+        "psnr": 9.081781387329102,
+        "ssim": 0.7942784019628368,
+        "lpips": 0.20495611429214478,
+        "maniqa": 0.2970711588859558,
+        "clipiqa": 0.5072190761566162,
+        "musiq": 68.58212280273438
+      },
+      {
+        "frame": 6,
+        "psnr": 9.274980545043945,
+        "ssim": 0.8010155653097405,
+        "lpips": 0.19671325385570526,
+        "maniqa": 0.29155683517456055,
+        "clipiqa": 0.5224185585975647,
+        "musiq": 69.31794738769531
+      },
+      {
+        "frame": 7,
+        "psnr": 9.26020336151123,
+        "ssim": 0.7999065659591132,
+        "lpips": 0.19400081038475037,
+        "maniqa": 0.29852333664894104,
+        "clipiqa": 0.49365535378456116,
+        "musiq": 69.19291687011719
+      },
+      {
+        "frame": 8,
+        "psnr": 9.240522384643555,
+        "ssim": 0.7998751393659542,
+        "lpips": 0.1987062692642212,
+        "maniqa": 0.30130985379219055,
+        "clipiqa": 0.4708767831325531,
+        "musiq": 69.3832015991211
+      },
+      {
+        "frame": 9,
+        "psnr": 9.274144172668457,
+        "ssim": 0.7994915122138788,
+        "lpips": 0.19706347584724426,
+        "maniqa": 0.29841241240501404,
+        "clipiqa": 0.4835931956768036,
+        "musiq": 68.25276947021484
+      },
+      {
+        "frame": 10,
+        "psnr": 9.306015968322754,
+        "ssim": 0.7998827881858781,
+        "lpips": 0.19807468354701996,
+        "maniqa": 0.29761525988578796,
+        "clipiqa": 0.4836695194244385,
+        "musiq": 67.0586166381836
+      },
+      {
+        "frame": 11,
+        "psnr": 9.209850311279297,
+        "ssim": 0.7950472571702374,
+        "lpips": 0.20019789040088654,
+        "maniqa": 0.3001743257045746,
+        "clipiqa": 0.4852930009365082,
+        "musiq": 69.12671661376953
+      },
+      {
+        "frame": 12,
+        "psnr": 9.3851957321167,
+        "ssim": 0.8009727607444264,
+        "lpips": 0.19263572990894318,
+        "maniqa": 0.3271293342113495,
+        "clipiqa": 0.47889867424964905,
+        "musiq": 68.90070343017578
+      },
+      {
+        "frame": 13,
+        "psnr": 9.428258895874023,
+        "ssim": 0.8000624353292459,
+        "lpips": 0.19405265152454376,
+        "maniqa": 0.33646881580352783,
+        "clipiqa": 0.48530569672584534,
+        "musiq": 68.47969055175781
+      },
+      {
+        "frame": 14,
+        "psnr": 9.372262001037598,
+        "ssim": 0.7987081166335366,
+        "lpips": 0.19296856224536896,
+        "maniqa": 0.32059288024902344,
+        "clipiqa": 0.4843520224094391,
+        "musiq": 68.0873031616211
+      },
+      {
+        "frame": 15,
+        "psnr": 9.359031677246094,
+        "ssim": 0.7967721092074752,
+        "lpips": 0.19651345908641815,
+        "maniqa": 0.3188087046146393,
+        "clipiqa": 0.46137887239456177,
+        "musiq": 68.19892120361328
+      },
+      {
+        "frame": 16,
+        "psnr": 9.493609428405762,
+        "ssim": 0.799106246665146,
+        "lpips": 0.19352160394191742,
+        "maniqa": 0.33289238810539246,
+        "clipiqa": 0.4829220771789551,
+        "musiq": 66.85609436035156
+      },
+      {
+        "frame": 17,
+        "psnr": 9.65744400024414,
+        "ssim": 0.8013877225264959,
+        "lpips": 0.18924404680728912,
+        "maniqa": 0.33355724811553955,
+        "clipiqa": 0.467616468667984,
+        "musiq": 68.99388885498047
+      },
+      {
+        "frame": 18,
+        "psnr": 9.76397705078125,
+        "ssim": 0.8020857514972474,
+        "lpips": 0.1843988299369812,
+        "maniqa": 0.3210258185863495,
+        "clipiqa": 0.4639088809490204,
+        "musiq": 68.62491607666016
+      },
+      {
+        "frame": 19,
+        "psnr": 9.605794906616211,
+        "ssim": 0.796846503289951,
+        "lpips": 0.18674489855766296,
+        "maniqa": 0.32019373774528503,
+        "clipiqa": 0.4366019368171692,
+        "musiq": 66.67024993896484
+      },
+      {
+        "frame": 20,
+        "psnr": 9.54929256439209,
+        "ssim": 0.7915827137458278,
+        "lpips": 0.18897497653961182,
+        "maniqa": 0.31788861751556396,
+        "clipiqa": 0.5045662522315979,
+        "musiq": 66.83696746826172
+      },
+      {
+        "frame": 21,
+        "psnr": 9.573206901550293,
+        "ssim": 0.7879821090021661,
+        "lpips": 0.18757261335849762,
+        "maniqa": 0.3006957471370697,
+        "clipiqa": 0.4656801223754883,
+        "musiq": 68.80901336669922
+      },
+      {
+        "frame": 22,
+        "psnr": 9.634955406188965,
+        "ssim": 0.7849887745681512,
+        "lpips": 0.1898719072341919,
+        "maniqa": 0.3198389708995819,
+        "clipiqa": 0.49439308047294617,
+        "musiq": 69.3093490600586
+      },
+      {
+        "frame": 23,
+        "psnr": 9.572396278381348,
+        "ssim": 0.7795035279227767,
+        "lpips": 0.18769322335720062,
+        "maniqa": 0.324738085269928,
+        "clipiqa": 0.49119052290916443,
+        "musiq": 67.56937408447266
+      },
+      {
+        "frame": 24,
+        "psnr": 9.569412231445312,
+        "ssim": 0.7767531686856004,
+        "lpips": 0.18373294174671173,
+        "maniqa": 0.3175927698612213,
+        "clipiqa": 0.4947997033596039,
+        "musiq": 68.9177474975586
+      },
+      {
+        "frame": 25,
+        "psnr": 9.739713668823242,
+        "ssim": 0.7775645942952463,
+        "lpips": 0.17710064351558685,
+        "maniqa": 0.33517566323280334,
+        "clipiqa": 0.5005887150764465,
+        "musiq": 70.6871109008789
+      },
+      {
+        "frame": 26,
+        "psnr": 9.682615280151367,
+        "ssim": 0.7728079692272046,
+        "lpips": 0.1760977953672409,
+        "maniqa": 0.33709585666656494,
+        "clipiqa": 0.5123416781425476,
+        "musiq": 69.72508239746094
+      },
+      {
+        "frame": 27,
+        "psnr": 9.802018165588379,
+        "ssim": 0.7706912129262096,
+        "lpips": 0.17398138344287872,
+        "maniqa": 0.3428553342819214,
+        "clipiqa": 0.4861238896846771,
+        "musiq": 68.79154205322266
+      },
+      {
+        "frame": 28,
+        "psnr": 9.789159774780273,
+        "ssim": 0.7686964402877817,
+        "lpips": 0.17347419261932373,
+        "maniqa": 0.36038580536842346,
+        "clipiqa": 0.5459014177322388,
+        "musiq": 68.73715209960938
+      },
+      {
+        "frame": 29,
+        "psnr": 9.804327011108398,
+        "ssim": 0.7675430247283223,
+        "lpips": 0.16962088644504547,
+        "maniqa": 0.3411159813404083,
+        "clipiqa": 0.513403594493866,
+        "musiq": 68.35945129394531
+      },
+      {
+        "frame": 30,
+        "psnr": 9.702341079711914,
+        "ssim": 0.7594655093032849,
+        "lpips": 0.17430099844932556,
+        "maniqa": 0.3587079644203186,
+        "clipiqa": 0.5405347347259521,
+        "musiq": 69.8874282836914
+      },
+      {
+        "frame": 31,
+        "psnr": 9.941835403442383,
+        "ssim": 0.7694909491851561,
+        "lpips": 0.1651621162891388,
+        "maniqa": 0.3660443127155304,
+        "clipiqa": 0.509055495262146,
+        "musiq": 70.41231536865234
+      },
+      {
+        "frame": 32,
+        "psnr": 10.175376892089844,
+        "ssim": 0.7751945214249139,
+        "lpips": 0.1580994576215744,
+        "maniqa": 0.36124077439308167,
+        "clipiqa": 0.5331844687461853,
+        "musiq": 69.9266357421875
+      },
+      {
+        "frame": 33,
+        "psnr": 10.168558120727539,
+        "ssim": 0.7763855002886987,
+        "lpips": 0.15855422616004944,
+        "maniqa": 0.3626018464565277,
+        "clipiqa": 0.5478054881095886,
+        "musiq": 70.92900848388672
+      },
+      {
+        "frame": 34,
+        "psnr": 10.074187278747559,
+        "ssim": 0.7737408330530264,
+        "lpips": 0.15876640379428864,
+        "maniqa": 0.37616100907325745,
+        "clipiqa": 0.5430943369865417,
+        "musiq": 70.34403228759766
+      },
+      {
+        "frame": 35,
+        "psnr": 10.021230697631836,
+        "ssim": 0.7728386280872195,
+        "lpips": 0.16055475175380707,
+        "maniqa": 0.35141199827194214,
+        "clipiqa": 0.4853183329105377,
+        "musiq": 69.14685821533203
+      },
+      {
+        "frame": 36,
+        "psnr": 10.135553359985352,
+        "ssim": 0.7761700992846854,
+        "lpips": 0.15668416023254395,
+        "maniqa": 0.3619309961795807,
+        "clipiqa": 0.4928185045719147,
+        "musiq": 69.26464080810547
+      },
+      {
+        "frame": 37,
+        "psnr": 10.01451587677002,
+        "ssim": 0.7714837920954655,
+        "lpips": 0.16092033684253693,
+        "maniqa": 0.3453117609024048,
+        "clipiqa": 0.4773273468017578,
+        "musiq": 67.83232116699219
+      },
+      {
+        "frame": 38,
+        "psnr": 9.905244827270508,
+        "ssim": 0.7675913033203077,
+        "lpips": 0.16447962820529938,
+        "maniqa": 0.3650690019130707,
+        "clipiqa": 0.5051997900009155,
+        "musiq": 67.36349487304688
+      },
+      {
+        "frame": 39,
+        "psnr": 10.229392051696777,
+        "ssim": 0.7753750522357666,
+        "lpips": 0.1592477709054947,
+        "maniqa": 0.37064746022224426,
+        "clipiqa": 0.5022525787353516,
+        "musiq": 68.92925262451172
+      },
+      {
+        "frame": 40,
+        "psnr": 10.249676704406738,
+        "ssim": 0.783940886637946,
+        "lpips": 0.15764862298965454,
+        "maniqa": 0.3475760221481323,
+        "clipiqa": 0.4961217939853668,
+        "musiq": 67.88085174560547
+      },
+      {
+        "frame": 41,
+        "psnr": 10.134358406066895,
+        "ssim": 0.7795294545260969,
+        "lpips": 0.1596466600894928,
+        "maniqa": 0.3706789016723633,
+        "clipiqa": 0.5199896097183228,
+        "musiq": 69.5064926147461
+      },
+      {
+        "frame": 42,
+        "psnr": 9.889470100402832,
+        "ssim": 0.7755955119901199,
+        "lpips": 0.16798418760299683,
+        "maniqa": 0.3780941367149353,
+        "clipiqa": 0.4995410442352295,
+        "musiq": 69.49598693847656
+      },
+      {
+        "frame": 43,
+        "psnr": 9.911301612854004,
+        "ssim": 0.7728256400550224,
+        "lpips": 0.16835546493530273,
+        "maniqa": 0.36104628443717957,
+        "clipiqa": 0.4912698268890381,
+        "musiq": 68.56078338623047
+      },
+      {
+        "frame": 44,
+        "psnr": 9.894691467285156,
+        "ssim": 0.7718379608231297,
+        "lpips": 0.16887551546096802,
+        "maniqa": 0.37454360723495483,
+        "clipiqa": 0.48535749316215515,
+        "musiq": 68.6240005493164
+      },
+      {
+        "frame": 45,
+        "psnr": 10.122224807739258,
+        "ssim": 0.7813364060650028,
+        "lpips": 0.16203057765960693,
+        "maniqa": 0.3614952564239502,
+        "clipiqa": 0.4839278757572174,
+        "musiq": 68.80594635009766
+      },
+      {
+        "frame": 46,
+        "psnr": 10.048126220703125,
+        "ssim": 0.7831993425620134,
+        "lpips": 0.16375984251499176,
+        "maniqa": 0.36288055777549744,
+        "clipiqa": 0.4891453683376312,
+        "musiq": 68.69916534423828
+      },
+      {
+        "frame": 47,
+        "psnr": 9.990817070007324,
+        "ssim": 0.7814245261665089,
+        "lpips": 0.16732510924339294,
+        "maniqa": 0.3544746935367584,
+        "clipiqa": 0.5032232403755188,
+        "musiq": 68.6921615600586
+      },
+      {
+        "frame": 48,
+        "psnr": 10.123205184936523,
+        "ssim": 0.7857115905298758,
+        "lpips": 0.16205057501792908,
+        "maniqa": 0.364969402551651,
+        "clipiqa": 0.5092156529426575,
+        "musiq": 69.9085922241211
+      },
+      {
+        "frame": 49,
+        "psnr": 9.981221199035645,
+        "ssim": 0.7810258681028596,
+        "lpips": 0.1681676059961319,
+        "maniqa": 0.36394447088241577,
+        "clipiqa": 0.4984286427497864,
+        "musiq": 69.34906005859375
+      },
+      {
+        "frame": 50,
+        "psnr": 9.91796875,
+        "ssim": 0.7769740300390395,
+        "lpips": 0.16967907547950745,
+        "maniqa": 0.3832721412181854,
+        "clipiqa": 0.5215201377868652,
+        "musiq": 70.62223052978516
+      },
+      {
+        "frame": 51,
+        "psnr": 9.94731616973877,
+        "ssim": 0.7770048185404327,
+        "lpips": 0.16650031507015228,
+        "maniqa": 0.365695983171463,
+        "clipiqa": 0.49067601561546326,
+        "musiq": 70.55753326416016
+      },
+      {
+        "frame": 52,
+        "psnr": 9.921117782592773,
+        "ssim": 0.7744406161963037,
+        "lpips": 0.16926655173301697,
+        "maniqa": 0.377176970243454,
+        "clipiqa": 0.5195636749267578,
+        "musiq": 70.10356903076172
+      },
+      {
+        "frame": 53,
+        "psnr": 9.925605773925781,
+        "ssim": 0.7751173243032341,
+        "lpips": 0.1675410270690918,
+        "maniqa": 0.3592659831047058,
+        "clipiqa": 0.509120762348175,
+        "musiq": 69.41964721679688
+      },
+      {
+        "frame": 54,
+        "psnr": 9.953753471374512,
+        "ssim": 0.7738470013676066,
+        "lpips": 0.1658201664686203,
+        "maniqa": 0.37363117933273315,
+        "clipiqa": 0.5105046033859253,
+        "musiq": 69.99258422851562
+      },
+      {
+        "frame": 55,
+        "psnr": 9.986711502075195,
+        "ssim": 0.7741217834573925,
+        "lpips": 0.16574884951114655,
+        "maniqa": 0.3704372048377991,
+        "clipiqa": 0.5109597444534302,
+        "musiq": 69.77385711669922
+      },
+      {
+        "frame": 56,
+        "psnr": 9.904592514038086,
+        "ssim": 0.7721962957236638,
+        "lpips": 0.16869813203811646,
+        "maniqa": 0.37549206614494324,
+        "clipiqa": 0.4981763958930969,
+        "musiq": 68.8484878540039
+      },
+      {
+        "frame": 57,
+        "psnr": 10.05274772644043,
+        "ssim": 0.777488627922645,
+        "lpips": 0.1664612740278244,
+        "maniqa": 0.3775702118873596,
+        "clipiqa": 0.48473724722862244,
+        "musiq": 69.81517028808594
+      },
+      {
+        "frame": 58,
+        "psnr": 9.923643112182617,
+        "ssim": 0.7747651243917171,
+        "lpips": 0.16877205669879913,
+        "maniqa": 0.3660687506198883,
+        "clipiqa": 0.4897316098213196,
+        "musiq": 69.28449249267578
+      },
+      {
+        "frame": 59,
+        "psnr": 9.962167739868164,
+        "ssim": 0.7776936936000886,
+        "lpips": 0.16626131534576416,
+        "maniqa": 0.3764367997646332,
+        "clipiqa": 0.5202015042304993,
+        "musiq": 70.25215911865234
+      },
+      {
+        "frame": 60,
+        "psnr": 9.897917747497559,
+        "ssim": 0.7769573908313414,
+        "lpips": 0.17079178988933563,
+        "maniqa": 0.369891494512558,
+        "clipiqa": 0.4877924621105194,
+        "musiq": 70.29006958007812
+      },
+      {
+        "frame": 61,
+        "psnr": 9.828208923339844,
+        "ssim": 0.7740420533728042,
+        "lpips": 0.17245668172836304,
+        "maniqa": 0.3528931438922882,
+        "clipiqa": 0.5241808891296387,
+        "musiq": 70.32395935058594
+      },
+      {
+        "frame": 62,
+        "psnr": 9.764825820922852,
+        "ssim": 0.7714875418029846,
+        "lpips": 0.1760459691286087,
+        "maniqa": 0.3645804226398468,
+        "clipiqa": 0.5066741108894348,
+        "musiq": 70.29659271240234
+      },
+      {
+        "frame": 63,
+        "psnr": 9.827033042907715,
+        "ssim": 0.7711427466360057,
+        "lpips": 0.17440472543239594,
+        "maniqa": 0.37450096011161804,
+        "clipiqa": 0.5261123776435852,
+        "musiq": 70.50196838378906
+      }
+    ],
+    "frame_count": 64,
+    "sample_stride": 1,
+    "alignment": "strict",
+    "color_space": "RGB",
+    "nr_resolution": "native_output",
+    "aggregation": "arithmetic_mean_per_frame",
+    "psnr_infinite": false,
+    "directions": {
+      "psnr": "higher",
+      "ssim": "higher",
+      "lpips": "lower",
+      "maniqa": "higher",
+      "clipiqa": "higher",
+      "musiq": "higher"
+    },
+    "input": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00103-c000-noise_lowlight-medium/s00103-c000-noise_lowlight-medium/result_frames",
+    "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00103-c000-clean-very_low",
+    "fps": 24.0,
+    "seed": 0,
+    "pyiqa_version": "0.1.16"
+  },
+  "metrics_seconds": 19.945030418690294,
+  "input_metrics": {
+    "metrics": {
+      "psnr": 11.828821212053299,
+      "ssim": 0.5291845142298313,
+      "lpips": 0.49800556991249323,
+      "maniqa": 0.24960115901194513,
+      "clipiqa": 0.39893573336303234,
+      "musiq": 42.74093574285507
+    },
+    "per_frame": [
+      {
+        "frame": 0,
+        "psnr": 11.79690933227539,
+        "ssim": 0.5342294388432219,
+        "lpips": 0.5055220127105713,
+        "maniqa": 0.22329692542552948,
+        "clipiqa": 0.36628326773643494,
+        "musiq": 38.314659118652344
+      },
+      {
+        "frame": 1,
+        "psnr": 11.805000305175781,
+        "ssim": 0.5335838804970111,
+        "lpips": 0.5123504400253296,
+        "maniqa": 0.22228451073169708,
+        "clipiqa": 0.39024272561073303,
+        "musiq": 40.31147003173828
+      },
+      {
+        "frame": 2,
+        "psnr": 11.809288024902344,
+        "ssim": 0.5341718431007432,
+        "lpips": 0.5101044774055481,
+        "maniqa": 0.228439062833786,
+        "clipiqa": 0.39144521951675415,
+        "musiq": 41.49124526977539
+      },
+      {
+        "frame": 3,
+        "psnr": 11.829514503479004,
+        "ssim": 0.5345765960109574,
+        "lpips": 0.5104563236236572,
+        "maniqa": 0.24996836483478546,
+        "clipiqa": 0.3865130543708801,
+        "musiq": 40.126808166503906
+      },
+      {
+        "frame": 4,
+        "psnr": 11.821751594543457,
+        "ssim": 0.5348848481852759,
+        "lpips": 0.5146995782852173,
+        "maniqa": 0.22665782272815704,
+        "clipiqa": 0.4105873107910156,
+        "musiq": 42.823570251464844
+      },
+      {
+        "frame": 5,
+        "psnr": 11.815587043762207,
+        "ssim": 0.5353328050766267,
+        "lpips": 0.5077458024024963,
+        "maniqa": 0.24064740538597107,
+        "clipiqa": 0.4194674491882324,
+        "musiq": 39.64623260498047
+      },
+      {
+        "frame": 6,
+        "psnr": 11.750175476074219,
+        "ssim": 0.5350539476958484,
+        "lpips": 0.5076794028282166,
+        "maniqa": 0.2365405559539795,
+        "clipiqa": 0.3880726397037506,
+        "musiq": 42.367828369140625
+      },
+      {
+        "frame": 7,
+        "psnr": 11.804413795471191,
+        "ssim": 0.5352772687000895,
+        "lpips": 0.5218958258628845,
+        "maniqa": 0.22306004166603088,
+        "clipiqa": 0.42993879318237305,
+        "musiq": 41.51076126098633
+      },
+      {
+        "frame": 8,
+        "psnr": 11.835962295532227,
+        "ssim": 0.5348183301013818,
+        "lpips": 0.517227053642273,
+        "maniqa": 0.24550488591194153,
+        "clipiqa": 0.41348370909690857,
+        "musiq": 41.81257629394531
+      },
+      {
+        "frame": 9,
+        "psnr": 11.848058700561523,
+        "ssim": 0.5350386144938097,
+        "lpips": 0.5062081217765808,
+        "maniqa": 0.24857093393802643,
+        "clipiqa": 0.4015561044216156,
+        "musiq": 40.68517303466797
+      },
+      {
+        "frame": 10,
+        "psnr": 11.858604431152344,
+        "ssim": 0.5339118135619871,
+        "lpips": 0.5083072781562805,
+        "maniqa": 0.2379450649023056,
+        "clipiqa": 0.3804745376110077,
+        "musiq": 42.48332214355469
+      },
+      {
+        "frame": 11,
+        "psnr": 11.885184288024902,
+        "ssim": 0.5345321961838452,
+        "lpips": 0.5071101784706116,
+        "maniqa": 0.23945532739162445,
+        "clipiqa": 0.41650113463401794,
+        "musiq": 42.16868209838867
+      },
+      {
+        "frame": 12,
+        "psnr": 11.863359451293945,
+        "ssim": 0.53487823942731,
+        "lpips": 0.5131268501281738,
+        "maniqa": 0.24831242859363556,
+        "clipiqa": 0.4041666090488434,
+        "musiq": 41.81277084350586
+      },
+      {
+        "frame": 13,
+        "psnr": 11.884284019470215,
+        "ssim": 0.5347246596922236,
+        "lpips": 0.5130378603935242,
+        "maniqa": 0.23213545978069305,
+        "clipiqa": 0.39024850726127625,
+        "musiq": 41.68296813964844
+      },
+      {
+        "frame": 14,
+        "psnr": 11.899113655090332,
+        "ssim": 0.5345660064575499,
+        "lpips": 0.5145386457443237,
+        "maniqa": 0.22543105483055115,
+        "clipiqa": 0.3966064453125,
+        "musiq": 41.06255340576172
+      },
+      {
+        "frame": 15,
+        "psnr": 11.92194938659668,
+        "ssim": 0.5341308044594919,
+        "lpips": 0.5149798393249512,
+        "maniqa": 0.22933487594127655,
+        "clipiqa": 0.38021212816238403,
+        "musiq": 39.87029266357422
+      },
+      {
+        "frame": 16,
+        "psnr": 11.929391860961914,
+        "ssim": 0.5342794503358856,
+        "lpips": 0.5105748772621155,
+        "maniqa": 0.2308068871498108,
+        "clipiqa": 0.4195980131626129,
+        "musiq": 42.66398239135742
+      },
+      {
+        "frame": 17,
+        "psnr": 11.958356857299805,
+        "ssim": 0.5340332133930107,
+        "lpips": 0.5185250043869019,
+        "maniqa": 0.22819699347019196,
+        "clipiqa": 0.39128682017326355,
+        "musiq": 43.55976867675781
+      },
+      {
+        "frame": 18,
+        "psnr": 11.968772888183594,
+        "ssim": 0.53438013137428,
+        "lpips": 0.517440915107727,
+        "maniqa": 0.20980949699878693,
+        "clipiqa": 0.37740278244018555,
+        "musiq": 42.533546447753906
+      },
+      {
+        "frame": 19,
+        "psnr": 11.99251937866211,
+        "ssim": 0.534112324474006,
+        "lpips": 0.5417044162750244,
+        "maniqa": 0.22400082647800446,
+        "clipiqa": 0.3778989911079407,
+        "musiq": 41.070777893066406
+      },
+      {
+        "frame": 20,
+        "psnr": 12.012567520141602,
+        "ssim": 0.5333289504258643,
+        "lpips": 0.5272804498672485,
+        "maniqa": 0.22172090411186218,
+        "clipiqa": 0.39494284987449646,
+        "musiq": 39.495155334472656
+      },
+      {
+        "frame": 21,
+        "psnr": 12.073184967041016,
+        "ssim": 0.5335775995191951,
+        "lpips": 0.5229799151420593,
+        "maniqa": 0.23640920221805573,
+        "clipiqa": 0.39401617646217346,
+        "musiq": 40.80603790283203
+      },
+      {
+        "frame": 22,
+        "psnr": 12.11840534210205,
+        "ssim": 0.5345514298197666,
+        "lpips": 0.5192527770996094,
+        "maniqa": 0.21930153667926788,
+        "clipiqa": 0.37942835688591003,
+        "musiq": 41.57773208618164
+      },
+      {
+        "frame": 23,
+        "psnr": 12.179919242858887,
+        "ssim": 0.5331764416768778,
+        "lpips": 0.5257112979888916,
+        "maniqa": 0.21778464317321777,
+        "clipiqa": 0.38819044828414917,
+        "musiq": 42.02044677734375
+      },
+      {
+        "frame": 24,
+        "psnr": 12.212735176086426,
+        "ssim": 0.5320730693801321,
+        "lpips": 0.5340999364852905,
+        "maniqa": 0.23364724218845367,
+        "clipiqa": 0.3886565566062927,
+        "musiq": 43.47107696533203
+      },
+      {
+        "frame": 25,
+        "psnr": 12.231700897216797,
+        "ssim": 0.5326330890129075,
+        "lpips": 0.5299742817878723,
+        "maniqa": 0.2423388808965683,
+        "clipiqa": 0.4017151892185211,
+        "musiq": 42.85469055175781
+      },
+      {
+        "frame": 26,
+        "psnr": 12.287134170532227,
+        "ssim": 0.531822023386304,
+        "lpips": 0.5351148843765259,
+        "maniqa": 0.22071363031864166,
+        "clipiqa": 0.36608466506004333,
+        "musiq": 43.41328430175781
+      },
+      {
+        "frame": 27,
+        "psnr": 12.362808227539062,
+        "ssim": 0.5307971569460318,
+        "lpips": 0.544420599937439,
+        "maniqa": 0.2340833842754364,
+        "clipiqa": 0.41095057129859924,
+        "musiq": 43.99744415283203
+      },
+      {
+        "frame": 28,
+        "psnr": 12.334036827087402,
+        "ssim": 0.5295117199182219,
+        "lpips": 0.5315036773681641,
+        "maniqa": 0.2533247172832489,
+        "clipiqa": 0.3928256928920746,
+        "musiq": 42.92854690551758
+      },
+      {
+        "frame": 29,
+        "psnr": 12.344070434570312,
+        "ssim": 0.5300370905471852,
+        "lpips": 0.5360389947891235,
+        "maniqa": 0.2459793984889984,
+        "clipiqa": 0.3811339735984802,
+        "musiq": 40.09479904174805
+      },
+      {
+        "frame": 30,
+        "psnr": 12.446423530578613,
+        "ssim": 0.5296275192975648,
+        "lpips": 0.5404127836227417,
+        "maniqa": 0.2431706339120865,
+        "clipiqa": 0.39625251293182373,
+        "musiq": 43.225868225097656
+      },
+      {
+        "frame": 31,
+        "psnr": 12.317441940307617,
+        "ssim": 0.5284133985796399,
+        "lpips": 0.5403894186019897,
+        "maniqa": 0.24650418758392334,
+        "clipiqa": 0.4112284779548645,
+        "musiq": 43.418121337890625
+      },
+      {
+        "frame": 32,
+        "psnr": 12.236875534057617,
+        "ssim": 0.5289727409586686,
+        "lpips": 0.5237343311309814,
+        "maniqa": 0.26568925380706787,
+        "clipiqa": 0.4026334881782532,
+        "musiq": 43.491546630859375
+      },
+      {
+        "frame": 33,
+        "psnr": 12.175923347473145,
+        "ssim": 0.5277585631370089,
+        "lpips": 0.5215374231338501,
+        "maniqa": 0.25868383049964905,
+        "clipiqa": 0.39935195446014404,
+        "musiq": 44.494415283203125
+      },
+      {
+        "frame": 34,
+        "psnr": 12.156494140625,
+        "ssim": 0.527514568323942,
+        "lpips": 0.5226555466651917,
+        "maniqa": 0.25898489356040955,
+        "clipiqa": 0.388166218996048,
+        "musiq": 42.32582473754883
+      },
+      {
+        "frame": 35,
+        "psnr": 12.135894775390625,
+        "ssim": 0.5274341044006418,
+        "lpips": 0.5223169922828674,
+        "maniqa": 0.2412663996219635,
+        "clipiqa": 0.38226234912872314,
+        "musiq": 42.188072204589844
+      },
+      {
+        "frame": 36,
+        "psnr": 12.055188179016113,
+        "ssim": 0.5269671103737349,
+        "lpips": 0.5174643993377686,
+        "maniqa": 0.24985794723033905,
+        "clipiqa": 0.38721248507499695,
+        "musiq": 40.074851989746094
+      },
+      {
+        "frame": 37,
+        "psnr": 12.060199737548828,
+        "ssim": 0.527201360558451,
+        "lpips": 0.5041793584823608,
+        "maniqa": 0.2548495829105377,
+        "clipiqa": 0.34210404753685,
+        "musiq": 39.73149108886719
+      },
+      {
+        "frame": 38,
+        "psnr": 12.023794174194336,
+        "ssim": 0.5255693862987216,
+        "lpips": 0.5105055570602417,
+        "maniqa": 0.25627925992012024,
+        "clipiqa": 0.36428847908973694,
+        "musiq": 41.741092681884766
+      },
+      {
+        "frame": 39,
+        "psnr": 11.958413124084473,
+        "ssim": 0.5254288660833423,
+        "lpips": 0.49478036165237427,
+        "maniqa": 0.2705096900463104,
+        "clipiqa": 0.4200824797153473,
+        "musiq": 41.975502014160156
+      },
+      {
+        "frame": 40,
+        "psnr": 11.787385940551758,
+        "ssim": 0.5259314737186433,
+        "lpips": 0.49960362911224365,
+        "maniqa": 0.24533319473266602,
+        "clipiqa": 0.3681119978427887,
+        "musiq": 42.54356384277344
+      },
+      {
+        "frame": 41,
+        "psnr": 11.698590278625488,
+        "ssim": 0.5263511869362036,
+        "lpips": 0.48036623001098633,
+        "maniqa": 0.25965458154678345,
+        "clipiqa": 0.4014405310153961,
+        "musiq": 44.185890197753906
+      },
+      {
+        "frame": 42,
+        "psnr": 11.708746910095215,
+        "ssim": 0.5268269642211847,
+        "lpips": 0.49135130643844604,
+        "maniqa": 0.25792962312698364,
+        "clipiqa": 0.37762489914894104,
+        "musiq": 41.42970275878906
+      },
+      {
+        "frame": 43,
+        "psnr": 11.757352828979492,
+        "ssim": 0.526110701895404,
+        "lpips": 0.4869862198829651,
+        "maniqa": 0.2603026032447815,
+        "clipiqa": 0.36266475915908813,
+        "musiq": 45.26634979248047
+      },
+      {
+        "frame": 44,
+        "psnr": 11.688827514648438,
+        "ssim": 0.5247692470094915,
+        "lpips": 0.48295414447784424,
+        "maniqa": 0.26611751317977905,
+        "clipiqa": 0.37583979964256287,
+        "musiq": 45.18257141113281
+      },
+      {
+        "frame": 45,
+        "psnr": 11.61050796508789,
+        "ssim": 0.5251997045636256,
+        "lpips": 0.48429837822914124,
+        "maniqa": 0.24950097501277924,
+        "clipiqa": 0.36393406987190247,
+        "musiq": 42.5024528503418
+      },
+      {
+        "frame": 46,
+        "psnr": 11.534218788146973,
+        "ssim": 0.5250236834994696,
+        "lpips": 0.473021924495697,
+        "maniqa": 0.2763782739639282,
+        "clipiqa": 0.4112013876438141,
+        "musiq": 42.442508697509766
+      },
+      {
+        "frame": 47,
+        "psnr": 11.50251579284668,
+        "ssim": 0.5252340452241432,
+        "lpips": 0.4720075726509094,
+        "maniqa": 0.26735755801200867,
+        "clipiqa": 0.4013892710208893,
+        "musiq": 44.249298095703125
+      },
+      {
+        "frame": 48,
+        "psnr": 11.4495267868042,
+        "ssim": 0.5239150247815887,
+        "lpips": 0.4622761011123657,
+        "maniqa": 0.26953089237213135,
+        "clipiqa": 0.40324780344963074,
+        "musiq": 42.2287483215332
+      },
+      {
+        "frame": 49,
+        "psnr": 11.461310386657715,
+        "ssim": 0.5244141508305615,
+        "lpips": 0.4553149342536926,
+        "maniqa": 0.27808594703674316,
+        "clipiqa": 0.39365631341934204,
+        "musiq": 43.37895202636719
+      },
+      {
+        "frame": 50,
+        "psnr": 11.497983932495117,
+        "ssim": 0.5241411967090746,
+        "lpips": 0.45865994691848755,
+        "maniqa": 0.2712254524230957,
+        "clipiqa": 0.4174845814704895,
+        "musiq": 44.49482727050781
+      },
+      {
+        "frame": 51,
+        "psnr": 11.521836280822754,
+        "ssim": 0.5243818476947254,
+        "lpips": 0.45562151074409485,
+        "maniqa": 0.27977991104125977,
+        "clipiqa": 0.39380237460136414,
+        "musiq": 44.12750244140625
+      },
+      {
+        "frame": 52,
+        "psnr": 11.51870346069336,
+        "ssim": 0.5245491568685791,
+        "lpips": 0.45586466789245605,
+        "maniqa": 0.27947595715522766,
+        "clipiqa": 0.39904552698135376,
+        "musiq": 44.5255012512207
+      },
+      {
+        "frame": 53,
+        "psnr": 11.50150203704834,
+        "ssim": 0.5235286201745696,
+        "lpips": 0.45661741495132446,
+        "maniqa": 0.2740263044834137,
+        "clipiqa": 0.4107632637023926,
+        "musiq": 44.78822326660156
+      },
+      {
+        "frame": 54,
+        "psnr": 11.50643539428711,
+        "ssim": 0.5232546372139033,
+        "lpips": 0.451888769865036,
+        "maniqa": 0.2788752615451813,
+        "clipiqa": 0.40806910395622253,
+        "musiq": 44.63691329956055
+      },
+      {
+        "frame": 55,
+        "psnr": 11.48321533203125,
+        "ssim": 0.5225530586456857,
+        "lpips": 0.4575945734977722,
+        "maniqa": 0.2726425528526306,
+        "clipiqa": 0.4093107283115387,
+        "musiq": 44.83020782470703
+      },
+      {
+        "frame": 56,
+        "psnr": 11.45775318145752,
+        "ssim": 0.522310980383275,
+        "lpips": 0.4522870182991028,
+        "maniqa": 0.26291602849960327,
+        "clipiqa": 0.4425373077392578,
+        "musiq": 44.473419189453125
+      },
+      {
+        "frame": 57,
+        "psnr": 11.402948379516602,
+        "ssim": 0.5234379779750288,
+        "lpips": 0.4447166323661804,
+        "maniqa": 0.2743883728981018,
+        "clipiqa": 0.4193224012851715,
+        "musiq": 46.57612609863281
+      },
+      {
+        "frame": 58,
+        "psnr": 11.380167961120605,
+        "ssim": 0.522352021904934,
+        "lpips": 0.4494042992591858,
+        "maniqa": 0.2671934962272644,
+        "clipiqa": 0.42081281542778015,
+        "musiq": 46.244049072265625
+      },
+      {
+        "frame": 59,
+        "psnr": 11.345073699951172,
+        "ssim": 0.5232778278626561,
+        "lpips": 0.44838395714759827,
+        "maniqa": 0.27072635293006897,
+        "clipiqa": 0.4104679226875305,
+        "musiq": 45.02138900756836
+      },
+      {
+        "frame": 60,
+        "psnr": 11.304265975952148,
+        "ssim": 0.5233535597229861,
+        "lpips": 0.44633591175079346,
+        "maniqa": 0.2800523042678833,
+        "clipiqa": 0.46163293719291687,
+        "musiq": 45.310306549072266
+      },
+      {
+        "frame": 61,
+        "psnr": 11.286884307861328,
+        "ssim": 0.5237013162864513,
+        "lpips": 0.4445109963417053,
+        "maniqa": 0.2666171193122864,
+        "clipiqa": 0.45888128876686096,
+        "musiq": 44.150020599365234
+      },
+      {
+        "frame": 62,
+        "psnr": 11.313909530639648,
+        "ssim": 0.5232587689785106,
+        "lpips": 0.43915432691574097,
+        "maniqa": 0.27328744530677795,
+        "clipiqa": 0.4603134095668793,
+        "musiq": 45.14558410644531
+      },
+      {
+        "frame": 63,
+        "psnr": 11.323486328125,
+        "ssim": 0.5230191568997469,
+        "lpips": 0.4455481171607971,
+        "maniqa": 0.271578311920166,
+        "clipiqa": 0.4368192255496979,
+        "musiq": 46.36079025268555
+      }
+    ],
+    "frame_count": 64,
+    "sample_stride": 1,
+    "alignment": "strict",
+    "color_space": "RGB",
+    "nr_resolution": "native_output",
+    "aggregation": "arithmetic_mean_per_frame",
+    "psnr_infinite": false,
+    "directions": {
+      "psnr": "higher",
+      "ssim": "higher",
+      "lpips": "lower",
+      "maniqa": "higher",
+      "clipiqa": "higher",
+      "musiq": "higher"
+    },
+    "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00103-c000-noise_lowlight-medium",
+    "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00103-c000-clean-very_low",
+    "fps": 24.0,
+    "seed": 0,
+    "pyiqa_version": "0.1.16"
+  },
+  "metric_delta": {
+    "psnr": -2.1031331419944763,
+    "ssim": 0.2531854522881576,
+    "lpips": -0.32038008444942534,
+    "maniqa": 0.09453320200555027,
+    "clipiqa": 0.09749531093984842,
+    "musiq": 26.181443631649017
+  }
+}

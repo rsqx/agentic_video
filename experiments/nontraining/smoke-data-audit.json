@@ -1,0 +1,121 @@
+{
+  "dataset": "/data1/rrj/code/agentic_video/data/identifier-smoke",
+  "ready": true,
+  "training": false,
+  "missing": [],
+  "decode": "all",
+  "verify_sources": true,
+  "errors": [],
+  "counts": {
+    "train": 12,
+    "val": 12,
+    "test": 12
+  },
+  "sources": 3,
+  "clips": 3,
+  "decoded": 36,
+  "protocol": {
+    "protocol": "video8",
+    "recipe": "identifier_synthetic_proxy_v1",
+    "paper_exact_recipe": false,
+    "severity_semantics": "very low=absent control; active low..very high use PARAMETERS indices 1..4, not human MOS",
+    "parameters": {
+      "noise_sigma": [
+        5,
+        10,
+        15,
+        25,
+        50
+      ],
+      "motion_kernel": [
+        3,
+        5,
+        9,
+        15,
+        23
+      ],
+      "defocus_radius": [
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "haze_opacity": [
+        0.1,
+        0.2,
+        0.35,
+        0.5,
+        0.65
+      ],
+      "rain_density": [
+        0.001,
+        0.002,
+        0.004,
+        0.007,
+        0.012
+      ],
+      "light_multiplier": [
+        0.8,
+        0.6,
+        0.4,
+        0.25,
+        0.12
+      ],
+      "jpeg_quality": [
+        85,
+        65,
+        40,
+        20,
+        8
+      ],
+      "downsample_factor": [
+        1.25,
+        2,
+        4,
+        6,
+        8
+      ],
+      "gaussian_sigma": [
+        0.5,
+        1,
+        1.5,
+        2,
+        3
+      ],
+      "h264_crf": [
+        18,
+        23,
+        28,
+        33,
+        38
+      ],
+      "frame_drop_factor": [
+        2,
+        3,
+        4,
+        6,
+        8
+      ]
+    },
+    "seed": 0,
+    "fractions": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "transport": "lossless_png",
+    "clip_frames": 9,
+    "clips_per_source": 1,
+    "sample_stride": 8,
+    "max_video_frames": 16,
+    "reference_fps": 24.0,
+    "counts": {
+      "train": 12,
+      "val": 12,
+      "test": 12
+    }
+  },
+  "source_isolation": true,
+  "complete_decode": true
+}

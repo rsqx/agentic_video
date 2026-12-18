@@ -1,0 +1,77 @@
+{
+  "id": "039_to_128_hard_cut",
+  "variant": "linear",
+  "input": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/temporal_controls/039_to_128_hard_cut/input",
+  "gt": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/temporal_controls/039_to_128_hard_cut/gt",
+  "has_reference": true,
+  "order_policy": null,
+  "status": "complete",
+  "config_sha256": "7a30bec7954a7e631bfd84eac78327808260a17bcfd122ca3470e2a93d94ed76",
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/local_restoration_proxy_worker.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy_temporal/A/linear/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/temporal_controls/039_to_128_hard_cut/input",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy_temporal/A/linear/039_to_128_hard_cut"
+  ],
+  "returncode": 0,
+  "pipeline_seconds": 0.5654872130835429,
+  "summary": "/data1/rrj/code/agentic_video/experiments/local-restoration-reds236-v2-20261204/cpu_proxy_temporal/A/linear/039_to_128_hard_cut/input/summary.json",
+  "timing": {
+    "total_seconds": 0.356390755972825,
+    "stages": {
+      "read_media": 0.05508292303420603,
+      "identifier_initial": 0.04732924199197441,
+      "router": 1.1872034519910812e-05
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  },
+  "trials": [],
+  "mode": "stub_agents",
+  "initial_plan": [],
+  "completed_tasks": [],
+  "pending_tasks": [],
+  "no_op": true,
+  "state_transitions": [],
+  "task_order": {
+    "policy": "router",
+    "seed": null,
+    "changes_order_only": true,
+    "agenda": [],
+    "planned_order": [],
+    "policy_record": {
+      "policy": "router",
+      "changes_order_only": true,
+      "affects": [
+        "task_order"
+      ],
+      "fixed": [
+        "diagnosis",
+        "task_set",
+        "candidate_tools",
+        "budget",
+        "reflection",
+        "rollback",
+        "reschedule"
+      ],
+      "effective_order": []
+    },
+    "executed_order": []
+  },
+  "output_metrics": {
+    "metrics": {
+      "psnr": null
+    },
+    "mse": 0.0,
+    "psnr_infinite": true,
+    "reference": "present",
+    "aggregation": "pooled_pixel_mse_per_clip"
+  },
+  "metrics_seconds": 0.11398915492463857
+}

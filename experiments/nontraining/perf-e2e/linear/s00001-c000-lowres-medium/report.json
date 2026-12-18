@@ -1,0 +1,24 @@
+{
+  "id": "s00001-c000-lowres-medium",
+  "variant": "linear",
+  "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-lowres-medium",
+  "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+  "status": "error",
+  "config_sha256": "a8d46af1efe79f42867513c9bf719936ebd61f5f766e8b8df1bd9066a8841f89",
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-u",
+    "-B",
+    "/data1/rrj/code/agentic_video/scripts/run_baseline.py",
+    "--config",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/perf-e2e/linear/config.yaml",
+    "--input",
+    "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-lowres-medium",
+    "--output",
+    "/data1/rrj/code/agentic_video/experiments/nontraining/perf-e2e/linear/s00001-c000-lowres-medium"
+  ],
+  "returncode": 1,
+  "pipeline_seconds": 17.74532637419179,
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/data1/rrj/code/agentic_video/experiments/nontraining/perf-e2e/linear/s00001-c000-lowres-medium/s00001-c000-lowres-medium/summary.json'",
+  "input_metrics_error": "ValueError: Output/GT resolution mismatch; choose resize_output_to_gt explicitly"
+}

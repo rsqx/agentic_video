@@ -1,0 +1,24 @@
+{
+  "sample": "s00091-c000-rain-medium",
+  "seed": 483873812,
+  "frames": 17,
+  "fps": 24.0,
+  "frame_index": 7,
+  "shared_mask_coverage_pct": 4.976479524101308,
+  "original_white_rain_mae": 60.06062087835743,
+  "target_rain_mae": 15.004125650645033,
+  "variants": {
+    "white": {
+      "opacity_scale": 0.14203643798828125,
+      "rain_mae": 15.004128322698561,
+      "brighter_pct": 99.9294577868984,
+      "darker_pct": 0.0
+    },
+    "scene": {
+      "opacity_scale": 1.0358494657135995,
+      "rain_mae": 15.004165731447932,
+      "brighter_pct": 44.088883188508035,
+      "darker_pct": 42.703690640330905
+    }
+  }
+}

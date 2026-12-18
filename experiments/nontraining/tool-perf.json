@@ -1,0 +1,652 @@
+{
+  "clip": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-noise-medium",
+  "frames": 9,
+  "fps": 24.0,
+  "results": [
+    {
+      "task": "super-resolution",
+      "tool": "hat",
+      "status": "error",
+      "seconds": 42.424,
+      "error": "RuntimeError('hat inference failed: ile \"/data1/rrj/code/agentic_video/external/HAT/hat/archs/hat_arch.py\", line 978, in forward\\n    x = self.conv_after_body(self.forward_features(x)) + x\\n  File \"/data1/rrj/code/agentic_video/external/HAT/hat/archs/hat_arch.py\", line 964, in forward_features\\n    "
+    },
+    {
+      "task": "super-resolution",
+      "tool": "realbasicvsr",
+      "status": "error",
+      "seconds": 29.987,
+      "error": "RuntimeError('realbasicvsr inference failed: nore[attr-defined]\\nTraceback (most recent call last):\\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 287, in <module>\\n    main()\\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\\n    run"
+    },
+    {
+      "task": "super-resolution",
+      "tool": "realesrgan",
+      "status": "ok",
+      "seconds": 62.168,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        2880,
+        5120,
+        3
+      ]
+    },
+    {
+      "task": "super-resolution",
+      "tool": "vrt_sr",
+      "status": "ok",
+      "seconds": 190.822,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        2880,
+        5120,
+        3
+      ]
+    },
+    {
+      "task": "super-resolution",
+      "tool": "basicvsrpp",
+      "status": "error",
+      "seconds": 10.886,
+      "error": "RuntimeError('basicvsrpp inference failed: /src/baseline/tools/worker.py\", line 287, in <module>\\n    main()\\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\\n    run_video_worker(args.name, cfg, args.input, args.output)\\n  File \"/data1/rrj/code/agentic_video/s"
+    },
+    {
+      "task": "denoising",
+      "tool": "swinir_15",
+      "status": "ok",
+      "seconds": 110.003,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "denoising",
+      "tool": "nafnet",
+      "status": "ok",
+      "seconds": 10.803,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "denoising",
+      "tool": "vrt_denoise",
+      "status": "ok",
+      "seconds": 98.334,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "jpeg compression artifact removal",
+      "tool": "fbcnn_5",
+      "status": "ok",
+      "seconds": 9.364,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "jpeg compression artifact removal",
+      "tool": "swinir_jpeg",
+      "status": "ok",
+      "seconds": 88.097,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "motion deblurring",
+      "tool": "restormer",
+      "status": "ok",
+      "seconds": 12.928,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "motion deblurring",
+      "tool": "vrt_deblur",
+      "status": "ok",
+      "seconds": 96.172,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "defocus deblurring",
+      "tool": "drbnet",
+      "status": "ok",
+      "seconds": 11.061,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "deraining",
+      "tool": "restormer_derain",
+      "status": "ok",
+      "seconds": 14.158,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "dehazing",
+      "tool": "dehazeformer",
+      "status": "ok",
+      "seconds": 9.83,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "dehazing",
+      "tool": "griddehaze",
+      "status": "ok",
+      "seconds": 6.427,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "low_light_enhancement",
+      "tool": "mirnet",
+      "status": "ok",
+      "seconds": 13.784,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "low_light_enhancement",
+      "tool": "fastllve",
+      "status": "ok",
+      "seconds": 26.204,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "low_light_enhancement",
+      "tool": "rqllie_lolv1",
+      "status": "ok",
+      "seconds": 22.539,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "low_light_enhancement",
+      "tool": "rqllie_lolv2_real",
+      "status": "ok",
+      "seconds": 23.341,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "low_light_enhancement",
+      "tool": "rqllie_lolv2_syn",
+      "status": "ok",
+      "seconds": 22.826,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "brightening",
+      "tool": "constant_shift",
+      "status": "ok",
+      "seconds": 0.066,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "all_in_one",
+      "tool": "avernet",
+      "status": "ok",
+      "seconds": 11.014,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_decompression",
+      "tool": "avernet",
+      "status": "ok",
+      "seconds": 11.357,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_denoising",
+      "tool": "vrt_denoise",
+      "status": "ok",
+      "seconds": 102.538,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_denoising",
+      "tool": "rvrt_denoise_davis",
+      "status": "ok",
+      "seconds": 18.695,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_deblurring",
+      "tool": "vrt_deblur",
+      "status": "ok",
+      "seconds": 95.986,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_deblurring",
+      "tool": "rvrt_deblur_dvd",
+      "status": "error",
+      "seconds": 10.023,
+      "error": "RuntimeError('rvrt_deblur_dvd inference failed:       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\\n    return forward_call(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n"
+    },
+    {
+      "task": "video_deblurring",
+      "tool": "rvrt_deblur_gopro",
+      "status": "error",
+      "seconds": 8.573,
+      "error": "RuntimeError('rvrt_deblur_gopro inference failed:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\\n    return forward_call(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n"
+    },
+    {
+      "task": "video_deblurring",
+      "tool": "dstnet_gopro",
+      "status": "ok",
+      "seconds": 13.852,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_deblurring",
+      "tool": "dstnet_gopro_large",
+      "status": "ok",
+      "seconds": 11.976,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_deblurring",
+      "tool": "dstnet_dvd",
+      "status": "ok",
+      "seconds": 10.241,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_deblurring",
+      "tool": "dstnet_bsd",
+      "status": "ok",
+      "seconds": 9.449,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_super_resolution",
+      "tool": "vrt_sr",
+      "status": "ok",
+      "seconds": 173.931,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        2880,
+        5120,
+        3
+      ]
+    },
+    {
+      "task": "video_super_resolution",
+      "tool": "rvrt_sr_bi_reds",
+      "status": "error",
+      "seconds": 9.91,
+      "error": "RuntimeError('rvrt_sr_bi_reds inference failed: s)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\\n    return forward_call(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+      "task": "video_super_resolution",
+      "tool": "rvrt_sr_bi_vimeo",
+      "status": "error",
+      "seconds": 9.842,
+      "error": "RuntimeError('rvrt_sr_bi_vimeo inference failed: )\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\\n    return forward_call(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+      "task": "video_super_resolution",
+      "tool": "rvrt_sr_bd_vimeo",
+      "status": "error",
+      "seconds": 9.746,
+      "error": "RuntimeError('rvrt_sr_bd_vimeo inference failed: )\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/data1/rrj/conda_envs/agentic_video/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1789, in _call_impl\\n    return forward_call(*args, **kwargs)\\n           ^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+      "task": "video_super_resolution",
+      "tool": "basicvsrpp",
+      "status": "error",
+      "seconds": 10.432,
+      "error": "RuntimeError('basicvsrpp inference failed: /src/baseline/tools/worker.py\", line 287, in <module>\\n    main()\\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/worker.py\", line 138, in main\\n    run_video_worker(args.name, cfg, args.input, args.output)\\n  File \"/data1/rrj/code/agentic_video/s"
+    },
+    {
+      "task": "video_dehazing",
+      "tool": "mapnet",
+      "status": "ok",
+      "seconds": 9.812,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_dehazing",
+      "tool": "dehazeformer",
+      "status": "ok",
+      "seconds": 9.336,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_deraining",
+      "tool": "rainmamba_lwdds",
+      "status": "ok",
+      "seconds": 34.69,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_deraining",
+      "tool": "rainmamba_vidss",
+      "status": "ok",
+      "seconds": 20.706,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_deraining",
+      "tool": "rainmamba_vrds",
+      "status": "ok",
+      "seconds": 18.397,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 9,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_frame_interpolation",
+      "tool": "gimmvfi_r_arb",
+      "status": "ok",
+      "seconds": 65.749,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 65,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    {
+      "task": "video_frame_interpolation",
+      "tool": "gimmvfi_f_arb",
+      "status": "ok",
+      "seconds": 46.175,
+      "peak_cuda_gib": 0.0,
+      "frames_in": 9,
+      "frames_out": 65,
+      "output_shape": [
+        720,
+        1280,
+        3
+      ]
+    }
+  ],
+  "summary": {
+    "ok": 36,
+    "unavailable": 0,
+    "error": 9,
+    "total_seconds": 1492.831,
+    "slowest": [
+      {
+        "task": "super-resolution",
+        "tool": "vrt_sr",
+        "status": "ok",
+        "seconds": 190.822,
+        "peak_cuda_gib": 0.0,
+        "frames_in": 9,
+        "frames_out": 9,
+        "output_shape": [
+          2880,
+          5120,
+          3
+        ]
+      },
+      {
+        "task": "video_super_resolution",
+        "tool": "vrt_sr",
+        "status": "ok",
+        "seconds": 173.931,
+        "peak_cuda_gib": 0.0,
+        "frames_in": 9,
+        "frames_out": 9,
+        "output_shape": [
+          2880,
+          5120,
+          3
+        ]
+      },
+      {
+        "task": "denoising",
+        "tool": "swinir_15",
+        "status": "ok",
+        "seconds": 110.003,
+        "peak_cuda_gib": 0.0,
+        "frames_in": 9,
+        "frames_out": 9,
+        "output_shape": [
+          720,
+          1280,
+          3
+        ]
+      },
+      {
+        "task": "video_denoising",
+        "tool": "vrt_denoise",
+        "status": "ok",
+        "seconds": 102.538,
+        "peak_cuda_gib": 0.0,
+        "frames_in": 9,
+        "frames_out": 9,
+        "output_shape": [
+          720,
+          1280,
+          3
+        ]
+      },
+      {
+        "task": "denoising",
+        "tool": "vrt_denoise",
+        "status": "ok",
+        "seconds": 98.334,
+        "peak_cuda_gib": 0.0,
+        "frames_in": 9,
+        "frames_out": 9,
+        "output_shape": [
+          720,
+          1280,
+          3
+        ]
+      }
+    ]
+  }
+}

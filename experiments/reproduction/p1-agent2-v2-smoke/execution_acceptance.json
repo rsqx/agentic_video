@@ -1,0 +1,9 @@
+{
+  "execution_evidence_complete": false,
+  "reasons": [
+    "Not all cases completed",
+    "No accepted real restoration with Identifier verification"
+  ],
+  "quality_validated": false,
+  "paper_comparable": false
+}

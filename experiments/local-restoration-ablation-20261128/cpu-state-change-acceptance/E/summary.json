@@ -1,0 +1,96 @@
+{
+  "variants": {
+    "linear": {
+      "attempted": 11,
+      "status_counts": {
+        "complete": 11
+      },
+      "metrics": {
+        "psnr": 21.301792891067137,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "metric_valid_videos": {
+        "psnr": 10,
+        "ssim": 0,
+        "lpips": 0,
+        "maniqa": 0,
+        "clipiqa": 0,
+        "musiq": 0
+      },
+      "complete_metrics": {
+        "psnr": 21.301792891067137,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "complete_metric_valid_videos": {
+        "psnr": 10,
+        "ssim": 0,
+        "lpips": 0,
+        "maniqa": 0,
+        "clipiqa": 0,
+        "musiq": 0
+      },
+      "complete_videos": 11,
+      "no_op_videos": 1,
+      "pipeline_seconds_mean": 0.39272011137059465,
+      "pipeline_seconds_total": 4.319921225076541,
+      "metric_errors": 0,
+      "psnr_infinite_videos": 1,
+      "by_reference_mode": {
+        "present": {
+          "attempted": 11,
+          "status_counts": {
+            "complete": 11
+          },
+          "metrics": {
+            "psnr": 21.301792891067137,
+            "ssim": null,
+            "lpips": null,
+            "maniqa": null,
+            "clipiqa": null,
+            "musiq": null
+          },
+          "metric_valid_videos": {
+            "psnr": 10,
+            "ssim": 0,
+            "lpips": 0,
+            "maniqa": 0,
+            "clipiqa": 0,
+            "musiq": 0
+          },
+          "complete_metrics": {
+            "psnr": 21.301792891067137,
+            "ssim": null,
+            "lpips": null,
+            "maniqa": null,
+            "clipiqa": null,
+            "musiq": null
+          },
+          "complete_metric_valid_videos": {
+            "psnr": 10,
+            "ssim": 0,
+            "lpips": 0,
+            "maniqa": 0,
+            "clipiqa": 0,
+            "musiq": 0
+          },
+          "complete_videos": 11,
+          "metrics_not_applicable": [],
+          "inference_succeeded": 11,
+          "tasks_completed": 11,
+          "metrics_computed": 11
+        }
+      }
+    }
+  },
+  "aggregation": "macro_mean_per_video_on_valid_values",
+  "quality_validated": false,
+  "failure_policy": "All attempts counted; metrics include incomplete outputs for diagnostics; complete_metrics and their denominators only include completed outputs; perfect PSNR is null+flag; no-op is not restoration evidence; no-reference cases report full-reference metrics as not_applicable and are aggregated under their own reference mode, never as zeros"
+}

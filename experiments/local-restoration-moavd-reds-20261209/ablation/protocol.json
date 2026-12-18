@@ -1,0 +1,271 @@
+{
+  "mode": "CPU proxy dark/noise, offline Router, linear",
+  "manifest": {
+    "path": "/data1/rrj/code/agentic_video/data/benchmark/moavd-inspired-reds-v1/test_same_geometry.jsonl",
+    "bytes": 667943,
+    "sha256": "5b42dc48cfa34068ade9fae82bb6617d7e64e9152d04705b8852a1b7706d25e9"
+  },
+  "runner": {
+    "path": "/data1/rrj/code/agentic_video/experiments/local-restoration-moavd-reds-20261209/run.py",
+    "bytes": 12432,
+    "sha256": "85fc8dcf5cfcfbd85c2f5fd27820238fe64fd38a5e778ec666be1032a166aeb8"
+  },
+  "original_configs": {
+    "A": {
+      "path": "/data1/rrj/code/agentic_video/configs/ablations/local_restoration_a_baseline.yaml",
+      "bytes": 27139,
+      "sha256": "caa8e3c333d7fef68b510e4c3c3dc4889fd3bd8499ce78c26582749fa4ca36ef"
+    },
+    "B": {
+      "path": "/data1/rrj/code/agentic_video/configs/ablations/local_restoration_b_window_global.yaml",
+      "bytes": 27269,
+      "sha256": "dd8adea6158feb082e8f632986a16804cbb82329ead08a1181b5a766b75d4a3a"
+    },
+    "C": {
+      "path": "/data1/rrj/code/agentic_video/configs/ablations/local_restoration_c_window_local.yaml",
+      "bytes": 27268,
+      "sha256": "b28f6fef8820b7a8f4ac70819e85e92b0a96005e596488108f080c3d9c6dd81e"
+    },
+    "D": {
+      "path": "/data1/rrj/code/agentic_video/configs/ablations/local_restoration_d_window_coordinated.yaml",
+      "bytes": 27383,
+      "sha256": "bdc997db5fa1cbfe45dac3eea710fdc3e0e960010b363696a5aaea20cd8228fc"
+    },
+    "E": {
+      "path": "/data1/rrj/code/agentic_video/configs/ablations/local_restoration_e_window_state_change.yaml",
+      "bytes": 27370,
+      "sha256": "ab84514cbc2bae5c43c7e04a571132660881503724d79a0e95058d9dd0b01713"
+    }
+  },
+  "adaptive_settings": {
+    "path": "/data1/rrj/code/agentic_video/configs/local_restoration_adaptive.yaml",
+    "bytes": 738,
+    "sha256": "b8b45b10c270ab93532bffdc51f7a523b969bd0e66a6e30b221fc9d16d1d7e4c"
+  },
+  "window_tool_budget": 32,
+  "baseline_tool_budget": "natural cost",
+  "metric": "RGB PSNR per frame (normalized MSE + 1e-8), mean per clip, equal clips",
+  "seam": "Absolute seam score error against GT, matched on the second group's executed core boundaries",
+  "storage": "in-memory lossless frame scoring with per-case JSON",
+  "pairs": [
+    "A->B",
+    "B->C",
+    "C->D",
+    "C->E",
+    "E->F",
+    "F->G",
+    "G->H",
+    "H->I",
+    "I->J",
+    "A->J"
+  ],
+  "orchestrators": {
+    "A": {
+      "type": "baseline"
+    },
+    "B": {
+      "type": "local_restoration",
+      "window_frames": 8,
+      "halo_frames": 2,
+      "coordination": {
+        "enabled": false
+      },
+      "max_tool_calls": 32,
+      "planning_scope": "global"
+    },
+    "C": {
+      "type": "local_restoration",
+      "window_frames": 8,
+      "halo_frames": 2,
+      "coordination": {
+        "enabled": false
+      },
+      "max_tool_calls": 32,
+      "planning_scope": "local"
+    },
+    "D": {
+      "type": "local_restoration",
+      "window_frames": 8,
+      "halo_frames": 2,
+      "coordination": {
+        "enabled": true,
+        "max_repairs_per_boundary": 2,
+        "seam_threshold": 0.02,
+        "min_seam_improvement": 0.005,
+        "quality_tolerance": 0.0
+      },
+      "max_tool_calls": 32,
+      "planning_scope": "local"
+    },
+    "E": {
+      "type": "local_restoration",
+      "window_frames": 8,
+      "halo_frames": 2,
+      "coordination": {
+        "enabled": false
+      },
+      "max_tool_calls": 32,
+      "planning_scope": "state_change",
+      "state_change": {
+        "severity_delta": 2,
+        "use_severity_rule": true,
+        "severity_direction": "up"
+      }
+    },
+    "F": {
+      "type": "local_restoration",
+      "window_frames": 8,
+      "halo_frames": 2,
+      "coordination": {
+        "enabled": false
+      },
+      "max_tool_calls": 32,
+      "planning_scope": "state_change",
+      "state_change": {
+        "severity_delta": 2,
+        "use_severity_rule": true,
+        "severity_direction": "up"
+      },
+      "adaptive_segmentation": {
+        "enabled": true,
+        "observation_frames": 4,
+        "confirmation_windows": 2,
+        "min_segment_frames": 4,
+        "severity_delta": 2,
+        "release_delta": 0,
+        "screening_threshold": 0.025,
+        "screening_stride": 4,
+        "refinement_frames": 3
+      }
+    },
+    "G": {
+      "type": "local_restoration",
+      "window_frames": 8,
+      "halo_frames": 2,
+      "coordination": {
+        "enabled": true,
+        "max_repairs_per_boundary": 2,
+        "seam_threshold": 0.02,
+        "min_seam_improvement": 0.005,
+        "quality_tolerance": 0.0
+      },
+      "max_tool_calls": 32,
+      "planning_scope": "state_change",
+      "state_change": {
+        "severity_delta": 2,
+        "use_severity_rule": true,
+        "severity_direction": "up"
+      },
+      "adaptive_segmentation": {
+        "enabled": true,
+        "observation_frames": 4,
+        "confirmation_windows": 2,
+        "min_segment_frames": 4,
+        "severity_delta": 2,
+        "release_delta": 0,
+        "screening_threshold": 0.025,
+        "screening_stride": 4,
+        "refinement_frames": 3
+      }
+    },
+    "H": {
+      "type": "local_restoration",
+      "window_frames": 8,
+      "halo_frames": 2,
+      "coordination": {
+        "enabled": true,
+        "max_repairs_per_boundary": 2,
+        "seam_threshold": 0.02,
+        "min_seam_improvement": 0.005,
+        "quality_tolerance": 0.0,
+        "motion_compensation": true,
+        "min_alignment_fraction": 0.6
+      },
+      "max_tool_calls": 32,
+      "planning_scope": "state_change",
+      "state_change": {
+        "severity_delta": 2,
+        "use_severity_rule": true,
+        "severity_direction": "up"
+      },
+      "adaptive_segmentation": {
+        "enabled": true,
+        "observation_frames": 4,
+        "confirmation_windows": 2,
+        "min_segment_frames": 4,
+        "severity_delta": 2,
+        "release_delta": 0,
+        "screening_threshold": 0.025,
+        "screening_stride": 4,
+        "refinement_frames": 3
+      }
+    },
+    "I": {
+      "type": "local_restoration",
+      "window_frames": 8,
+      "halo_frames": 2,
+      "coordination": {
+        "enabled": true,
+        "motion_compensation": true,
+        "min_alignment_fraction": 0.6,
+        "repair_band_frames": 2,
+        "max_repairs_per_boundary": 2,
+        "repair_tool_call_penalty": 0.005
+      },
+      "max_tool_calls": 32,
+      "planning_scope": "state_change",
+      "state_change": {
+        "severity_delta": 2,
+        "use_severity_rule": true,
+        "severity_direction": "up"
+      },
+      "adaptive_segmentation": {
+        "enabled": true,
+        "observation_frames": 4,
+        "confirmation_windows": 2,
+        "min_segment_frames": 4,
+        "severity_delta": 2,
+        "release_delta": 0,
+        "screening_threshold": 0.025,
+        "screening_stride": 4,
+        "refinement_frames": 3
+      }
+    },
+    "J": {
+      "type": "local_restoration",
+      "window_frames": 8,
+      "halo_frames": 2,
+      "coordination": {
+        "enabled": true,
+        "motion_compensation": true,
+        "min_alignment_fraction": 0.6,
+        "repair_band_frames": 2,
+        "max_repairs_per_boundary": 2,
+        "repair_tool_call_penalty": 0.005
+      },
+      "max_tool_calls": 32,
+      "planning_scope": "state_change",
+      "state_change": {
+        "severity_delta": 2,
+        "use_severity_rule": true,
+        "severity_direction": "up"
+      },
+      "adaptive_segmentation": {
+        "enabled": true,
+        "observation_frames": 4,
+        "confirmation_windows": 2,
+        "min_segment_frames": 4,
+        "severity_delta": 2,
+        "release_delta": 0,
+        "screening_threshold": 0.025,
+        "screening_stride": 4,
+        "refinement_frames": 3
+      },
+      "shot_detection": {
+        "enabled": true,
+        "threshold": 0.2,
+        "min_shot_frames": 4
+      }
+    }
+  }
+}

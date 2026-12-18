@@ -1,0 +1,85 @@
+llm:
+  backend: custom
+  config: /data1/rrj/code/agentic_video/configs/llm.yaml
+agents:
+  identifier:
+    type: stub
+    schema: video8
+    max_video_frames: 16
+    reference_fps: 24
+    model_path: /data0/rrj/models/Qwen2.5-VL-7B-Instruct
+    device: cuda
+    dtype: bfloat16
+    sample_stride: 1
+    max_new_tokens: 512
+    max_parse_attempts: 2
+    min_pixels: 200704
+    max_pixels: 802816
+    severity_levels:
+    - very low
+    - low
+    - medium
+    - high
+    - very high
+    degradations:
+    - noise
+    - compression
+    - blur
+    - dark
+    - low resolution
+    - low frame rate
+    - rain
+    - haze
+  router:
+    type: offline
+    execution_mode: linear
+    with_retrieval: false
+    with_rollback: false
+    with_reschedule: false
+  assessor:
+    type: stub
+    model_path: /data0/rrj/models/InternLM3-8B-Instruct
+    language_backend: internlm3_llama
+    spatial_encoder: clip
+    spatial_model_path: /data0/rrj/models/assessor/clip-vit-base-patch32-vision
+    motion_model_path: /data0/rrj/models/assessor/slowfast-r50-features.ts
+    regression_checkpoint: /data1/rrj/code/agentic_video/checkpoints/assessor_regression.pt
+    lora_path: null
+    spatial_lora_path: null
+    device: cuda
+    dtype: bfloat16
+    trust_remote_code: true
+    sample_frames: 8
+    motion_frames: 32
+    slowfast_alpha: 4
+    motion_size: 224
+    motion_dim: 2304
+    motion_mean:
+    - 0.45
+    - 0.45
+    - 0.45
+    motion_std:
+    - 0.225
+    - 0.225
+    - 0.225
+toolbox:
+  adapter: local
+  image_tools: {}
+  models: {}
+inference:
+  save_lossless: true
+  save_intermediates: false
+  temporal_smoothing_defaults:
+    enabled: false
+    mode: gaussian
+    window: 3
+    strength: 0.3
+orchestrator:
+  type: local_restoration
+  window_frames: 8
+  halo_frames: 2
+  coordination:
+    enabled: false
+  max_tool_calls: 12
+  planning_scope: global
+project_root: /data1/rrj/code/agentic_video

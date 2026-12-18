@@ -1,0 +1,84 @@
+{
+  "id": "099-test-04-temporal",
+  "source_id": "099",
+  "scenario": "two_boundaries",
+  "operations": [
+    "dark",
+    "noise",
+    "low frame rate"
+  ],
+  "same_geometry": false,
+  "retained_indices": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30,
+    36,
+    42,
+    48,
+    54,
+    60,
+    66,
+    72,
+    78,
+    84,
+    90,
+    96
+  ],
+  "truth": [
+    {
+      "frame": 6,
+      "source_frame": 31,
+      "timestamp_seconds": 1.2916666666666667,
+      "first_affected_source_frame": 36,
+      "first_affected_timestamp_seconds": 1.5,
+      "added": [
+        "dark"
+      ],
+      "removed": [],
+      "before": {
+        "noise": "high",
+        "low frame rate": "high"
+      },
+      "after": {
+        "dark": "high",
+        "noise": "high",
+        "low frame rate": "high"
+      }
+    },
+    {
+      "frame": 11,
+      "source_frame": 66,
+      "timestamp_seconds": 2.75,
+      "first_affected_source_frame": 66,
+      "first_affected_timestamp_seconds": 2.75,
+      "added": [],
+      "removed": [
+        "noise"
+      ],
+      "before": {
+        "dark": "high",
+        "noise": "high",
+        "low frame rate": "high"
+      },
+      "after": {
+        "dark": "high",
+        "low frame rate": "high"
+      }
+    }
+  ],
+  "detected": [
+    {
+      "shot": 0,
+      "frame": 6,
+      "coarse_frame": 8,
+      "reason": "task_set_changed",
+      "reference_start": 0,
+      "confirmation_windows": 2,
+      "confirmation_end": 16
+    }
+  ],
+  "segmentation_identifier_calls": 9
+}

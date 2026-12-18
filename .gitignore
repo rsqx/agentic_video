@@ -1,0 +1,71 @@
+# ---- 大数据与模型权重（绝不入库）----
+data/
+checkpoints/
+*.pth
+*.pt
+*.safetensors
+*.bin
+*.onnx
+*.ckpt
+
+# ---- 实验产物：保留脚本与报告，排除权重/图像/视频 ----
+experiments/**/*.pt
+experiments/**/*.pth
+experiments/**/*.safetensors
+experiments/**/*.bin
+experiments/**/*.png
+experiments/**/*.jpg
+experiments/**/*.jpeg
+experiments/**/*.webp
+experiments/**/*.mp4
+experiments/**/*.mkv
+experiments/**/*.avi
+experiments/**/*.mov
+experiments/**/*.npy
+experiments/**/*.npz
+experiments/**/epoch-*/
+experiments/**/checkpoint*/
+
+# ---- 第三方仓库里的数据集/文档大文件 ----
+external/**/*.mat
+external/**/*.pdf
+external/**/*.tar.gz
+external/**/*.zip
+external/**/*.pth
+external/**/*.pt
+external/**/*.bin
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.pytest-tmp-*
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# ---- 环境与会话 ----
+.env
+!.env.example
+.claude/settings.local.json
+
+# ---- 编辑器与系统 ----
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ---- 日志与临时 ----
+*.log
+logs/
+tmp/
+*.tmp
+nohup.out

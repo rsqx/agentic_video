@@ -1,0 +1,188 @@
+{
+  "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00072-c000-lowfps-medium",
+  "output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00072-c000-lowfps-medium/s00072-c000-lowfps-medium/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00072-c000-lowfps-medium/s00072-c000-lowfps-medium/result_frames",
+  "execution_mode": "reflection",
+  "quality_validated": false,
+  "mode": "model_agents",
+  "status": "complete",
+  "initial_plan": [
+    "video_frame_interpolation"
+  ],
+  "completed_tasks": [
+    "video_frame_interpolation"
+  ],
+  "pending_tasks": [],
+  "trials": [
+    {
+      "round": 1,
+      "task": "video_frame_interpolation",
+      "tool": "gimmvfi_r_arb",
+      "seconds": {
+        "tool": 36.94767891289666,
+        "assessor": 9.819270856678486,
+        "identifier_verification": 2.1688850591890514
+      },
+      "input_fps": 6.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "video_frame_interpolation",
+        "raw_score": 54.25,
+        "quality_0_100": 54.25,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          8,
+          17,
+          25,
+          34,
+          42,
+          51,
+          60
+        ],
+        "motion_frame_count": 61
+      },
+      "status": "accepted",
+      "selected": true,
+      "severity": "very low",
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "noise",
+            "very low"
+          ],
+          [
+            "compression",
+            "very low"
+          ],
+          [
+            "blur",
+            "very low"
+          ],
+          [
+            "dark",
+            "very low"
+          ],
+          [
+            "low resolution",
+            "very low"
+          ],
+          [
+            "low frame rate",
+            "very low"
+          ],
+          [
+            "rain",
+            "very low"
+          ],
+          [
+            "haze",
+            "very low"
+          ]
+        ]
+      ]
+    },
+    {
+      "round": 1,
+      "task": "video_frame_interpolation",
+      "tool": "gimmvfi_f_arb",
+      "seconds": {
+        "tool": 16.65612395014614,
+        "assessor": 0.2562476508319378
+      },
+      "input_fps": 6.0,
+      "output_fps": 24.0,
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "video_frame_interpolation",
+        "raw_score": 54.0,
+        "quality_0_100": 54.0,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          8,
+          17,
+          25,
+          34,
+          42,
+          51,
+          60
+        ],
+        "motion_frame_count": 61
+      },
+      "status": "scored"
+    }
+  ],
+  "evaluations": [
+    [
+      [
+        "noise",
+        "very low"
+      ],
+      [
+        "compression",
+        "very low"
+      ],
+      [
+        "blur",
+        "very low"
+      ],
+      [
+        "dark",
+        "very low"
+      ],
+      [
+        "low resolution",
+        "very low"
+      ],
+      [
+        "low frame rate",
+        "medium"
+      ],
+      [
+        "rain",
+        "very low"
+      ],
+      [
+        "haze",
+        "very low"
+      ]
+    ]
+  ],
+  "frame_count": 61,
+  "fps": 24.0,
+  "input_fps": 6.0,
+  "input_frame_count": 16,
+  "endpoint_span_seconds": 2.5,
+  "identifier_schema": "video8",
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "video_frame_interpolation",
+      "action": "accepted",
+      "frame_count_before": 16,
+      "fps_before": 6.0,
+      "frame_count_after": 61,
+      "fps_after": 24.0
+    }
+  ],
+  "timing": {
+    "total_seconds": 82.36081210384145,
+    "stages": {
+      "read_media": 0.06572730001062155,
+      "identifier_initial": 15.820118622854352,
+      "router": 1.0048039257526398e-05,
+      "tool": 53.6038028630428,
+      "assessor": 10.075518507510424,
+      "identifier_verification": 2.1688850591890514
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

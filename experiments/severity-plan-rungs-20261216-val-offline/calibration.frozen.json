@@ -1,0 +1,46 @@
+{
+  "dark": {
+    "centres": {
+      "none": 1.0,
+      "low": 1.6773141299304748,
+      "medium": 2.5340566558033677,
+      "high": 4.053506983141202
+    },
+    "cuts": [
+      1.3386570649652374,
+      2.1056853928669215,
+      3.2937818194722848
+    ],
+    "none_cut_extrapolated": false,
+    "samples": 48,
+    "levels_seen": [
+      "high",
+      "low",
+      "medium",
+      "none"
+    ],
+    "statistic": "reference_luma / window_luma"
+  },
+  "noise": {
+    "centres": {
+      "none": 0.0,
+      "low": 3.7630896307433592,
+      "medium": 9.694130465480164,
+      "high": 13.344845311181974
+    },
+    "cuts": [
+      1.8815448153716796,
+      6.728610048111761,
+      11.519487888331069
+    ],
+    "none_cut_extrapolated": false,
+    "samples": 48,
+    "levels_seen": [
+      "high",
+      "low",
+      "medium",
+      "none"
+    ],
+    "statistic": "sqrt(9/8 * (window - reference*gain^2) high-pass variance)"
+  }
+}

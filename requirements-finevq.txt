@@ -1,0 +1,2 @@
+# Install in a clean Python 3.11 venv, never in main.
+-r requirements/finevq.txt

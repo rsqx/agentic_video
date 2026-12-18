@@ -1,0 +1,8 @@
+pyiqa==0.1.16
+lpips>=0.1.4
+piq>=0.8
+torchmetrics[image]>=1.3
+# Distribution is openai-clip, imported as clip. PyPI "clip" is unrelated.
+openai-clip==1.0.1
+# openai-clip 1.0.1 imports pkg_resources, removed in setuptools 81.
+setuptools>=77,<81

@@ -1,0 +1,111 @@
+{
+  "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-lowlight-medium",
+  "output": "/data1/rrj/code/agentic_video/experiments/nontraining/perf-e2e/linear/s00001-c000-lowlight-medium/s00001-c000-lowlight-medium/result.mp4",
+  "lossless_output": "/data1/rrj/code/agentic_video/experiments/nontraining/perf-e2e/linear/s00001-c000-lowlight-medium/s00001-c000-lowlight-medium/result_frames",
+  "execution_mode": "linear",
+  "quality_validated": false,
+  "mode": "model_agents",
+  "status": "complete",
+  "initial_plan": [
+    "brightening"
+  ],
+  "completed_tasks": [
+    "brightening"
+  ],
+  "pending_tasks": [],
+  "trials": [
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "constant_shift",
+      "availability": {
+        "tool": "constant_shift",
+        "status": "available",
+        "reason": "CPU; no weights"
+      },
+      "seconds": {
+        "tool": 0.06876315176486969,
+        "assessor": 7.40218450082466
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "status": "executed",
+      "severity": "medium",
+      "assessment": {
+        "proxy": false,
+        "backend": "internlm",
+        "focus": "brightening",
+        "raw_score": 48.0,
+        "quality_0_100": 48.0,
+        "severity": "medium",
+        "severity_is_quality_proxy": true,
+        "spatial_frame_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "motion_frame_count": 9
+      }
+    }
+  ],
+  "evaluations": [
+    [
+      [
+        "noise",
+        "very low"
+      ],
+      [
+        "compression",
+        "very low"
+      ],
+      [
+        "blur",
+        "very low"
+      ],
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "low resolution",
+        "very low"
+      ],
+      [
+        "low frame rate",
+        "very low"
+      ],
+      [
+        "rain",
+        "very low"
+      ],
+      [
+        "haze",
+        "very low"
+      ]
+    ]
+  ],
+  "frame_count": 9,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 9,
+  "endpoint_span_seconds": 0.3333333333333333,
+  "identifier_schema": "video8",
+  "state_transitions": [],
+  "timing": {
+    "total_seconds": 24.425663001835346,
+    "stages": {
+      "read_media": 0.3639880078844726,
+      "identifier_initial": 16.06054436881095,
+      "router": 7.675029337406158e-06,
+      "tool": 0.06876315176486969,
+      "assessor": 7.40218450082466
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

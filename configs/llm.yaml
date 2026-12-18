@@ -1,0 +1,40 @@
+# LLM backend configuration
+# All three are OpenAI-compatible — switch by setting LLM_BACKEND
+
+LLM_BACKEND: custom  # 'gpt4' | 'custom' | 'local'
+
+# Plan A: DeepSeek-V3 (recommended — strong reasoning, very cheap)
+CUSTOM:
+  API_KEY: "${DEEPSEEK_API_KEY}"
+  BASE_URL: "https://api.deepseek.com/v1"
+  MODEL: "deepseek-chat"            # = DeepSeek-V3
+  MAX_TOKENS: 4000
+  TEMPERATURE: 0.0
+  TIMEOUT: 120
+
+# Plan B: 智谱 GLM-4-Plus (中文能力强，routing prompt 中文复述更稳)
+# CUSTOM:
+#   API_KEY: "${ZHIPU_API_KEY}"
+#   BASE_URL: "https://open.bigmodel.cn/api/paas/v4"
+#   MODEL: "glm-4-plus"
+#   MAX_TOKENS: 4000
+#   TEMPERATURE: 0.0
+#   TIMEOUT: 120
+
+# Plan D: OpenAI GPT (official endpoint). The registry entry `gpt` in
+# configs/llm_backends.yaml is the supported way to select it:
+#   selected_llm_backend: gpt        # or scripts/run/run_baseline.py --llm gpt
+# It needs OPENAI_API_KEY in the environment. To use a GPT relay instead, add a
+# sibling entry to the registry with that gateway's model/base_url/api_key_env.
+#
+# Plan C: Qwen2.5-Max (通义千问, OpenAI 兼容, 与 Qwen2.5-VL 视觉一致)
+# CUSTOM:
+#   API_KEY: "${DASHSCOPE_API_KEY}"
+#   BASE_URL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+#   MODEL: "qwen-max"
+#   MAX_TOKENS: 4000
+#   TEMPERATURE: 0.0
+#   TIMEOUT: 120
+
+MAX_TOKENS: 3000
+TEMPERATURE: 0.0

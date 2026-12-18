@@ -1,0 +1,1698 @@
+{
+  "schema_version": 1,
+  "run_dir": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4",
+  "run_integrity": {
+    "status": "ok",
+    "expected_pairs": 11,
+    "record_pairs": 11,
+    "missing": [],
+    "duplicates": [],
+    "extra": [],
+    "outside_declared_subset": [],
+    "issues": [],
+    "issue_counts": {},
+    "references": {
+      "snapshot": {
+        "path": "experiments/reproduction/p0-20261028-agent2-v4/snapshot.json",
+        "sha256": "096f9e3d9b23895b5ec609dea6d8db46b52ce2c6f6490f8505da5a6deb16462b",
+        "ok": true,
+        "weight_freeze": "full_sha256",
+        "changed_or_missing": []
+      },
+      "manifest_sha256": "1b9c45c5a83fcdfd0992842d14174dbc1fca479d5cff6c3f8d750f13ac85f1a2",
+      "cli_overlay": {
+        "variants": [
+          "reflection"
+        ],
+        "subset": false,
+        "tools": null,
+        "offline_router": true,
+        "router_type": "offline",
+        "metric_device": "cuda",
+        "alignment": "strict",
+        "sample_stride": 1,
+        "seed": 0
+      },
+      "cli_overlay_sha256": "21eee0908bd5943f5495911c734512ef21d3ea2353962e71608c220c735c610a",
+      "router_mode": "offline_proxy",
+      "variant_configs": {
+        "reflection": {
+          "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/config.yaml",
+          "sha256": "b27093f0b62171077bc7b9d88da44a34fab6104fc513d97b7350e9d0967e5ec2",
+          "router": {
+            "type": "offline",
+            "execution_mode": "reflection",
+            "with_retrieval": false,
+            "with_rollback": true,
+            "with_reschedule": true
+          },
+          "candidates": {
+            "low_light_enhancement": [
+              "mirnet",
+              "fastllve",
+              "rqllie_lolv1",
+              "rqllie_lolv2_real",
+              "rqllie_lolv2_syn"
+            ],
+            "video_decompression": [
+              "avernet"
+            ],
+            "video_denoising": [
+              "vrt_denoise",
+              "rvrt_denoise_davis"
+            ],
+            "video_deblurring": [
+              "vrt_deblur",
+              "rvrt_deblur_dvd",
+              "rvrt_deblur_gopro",
+              "dstnet_gopro",
+              "dstnet_gopro_large",
+              "dstnet_dvd",
+              "dstnet_bsd"
+            ],
+            "video_super_resolution": [
+              "vrt_sr",
+              "rvrt_sr_bi_reds",
+              "rvrt_sr_bi_vimeo",
+              "rvrt_sr_bd_vimeo",
+              "basicvsrpp"
+            ],
+            "video_dehazing": [
+              "mapnet",
+              "dehazeformer"
+            ],
+            "video_deraining": [
+              "rainmamba_lwdds",
+              "rainmamba_vidss",
+              "rainmamba_vrds"
+            ],
+            "video_frame_interpolation": [
+              "gimmvfi_r_arb",
+              "gimmvfi_f_arb"
+            ]
+          },
+          "selected_llm_backend": null
+        }
+      }
+    },
+    "note": "Integrity covers files, hashes, records and configuration only. It does not assert that any branch ran or that quality improved."
+  },
+  "execution_coverage": {
+    "cases": [
+      {
+        "variant": "reflection",
+        "id": "s00010-c000-blur-medium",
+        "status": "incomplete",
+        "returncode": 2,
+        "no_op": false,
+        "pending_tasks": [
+          "motion deblurring"
+        ],
+        "completed_tasks": [],
+        "initial_plan": [
+          "motion deblurring"
+        ],
+        "error": null,
+        "metrics_error": null,
+        "metric_state": {
+          "psnr": "ok",
+          "ssim": "ok",
+          "lpips": "ok",
+          "maniqa": "ok",
+          "clipiqa": "ok",
+          "musiq": "ok"
+        },
+        "evidence": {
+          "summary": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00010-c000-blur-medium/s00010-c000-blur-medium/summary.json",
+            "exists": true,
+            "within_run": true
+          },
+          "report": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00010-c000-blur-medium/report.json",
+            "exists": true
+          }
+        },
+        "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00010-c000-blur-medium",
+        "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00010-c000-clean-very_low",
+        "operations": [
+          "blur"
+        ],
+        "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00010-c000-blur-medium/s00010-c000-blur-medium/summary.json",
+        "findings": [],
+        "candidates": {
+          "multi_candidate_groups": [
+            {
+              "round": 1,
+              "task": "motion deblurring",
+              "scored": 7,
+              "distinct_tools": [
+                "dstnet_bsd",
+                "dstnet_dvd",
+                "dstnet_gopro",
+                "dstnet_gopro_large",
+                "rvrt_deblur_dvd",
+                "rvrt_deblur_gopro",
+                "vrt_deblur"
+              ],
+              "selected": {
+                "index": 1,
+                "tool": "rvrt_deblur_dvd",
+                "score": 57.0,
+                "status": "rejected",
+                "selected": true,
+                "verification": "identifier"
+              }
+            }
+          ],
+          "real_multi_candidate": true,
+          "accepted_trials": []
+        },
+        "transitions": {
+          "rollback": [
+            {
+              "round": 1,
+              "task": "motion deblurring",
+              "before": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "after": {
+                "frames": 64,
+                "fps": 24.0
+              }
+            }
+          ],
+          "rescheduled": [],
+          "other": []
+        },
+        "interpolation": null,
+        "mode": "model_agents"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00024-c000-blur_lowres-medium",
+        "status": "complete",
+        "returncode": 0,
+        "no_op": false,
+        "pending_tasks": [],
+        "completed_tasks": [
+          "super-resolution",
+          "motion deblurring"
+        ],
+        "initial_plan": [
+          "motion deblurring",
+          "super-resolution"
+        ],
+        "error": null,
+        "metrics_error": null,
+        "metric_state": {
+          "psnr": "ok",
+          "ssim": "ok",
+          "lpips": "ok",
+          "maniqa": "ok",
+          "clipiqa": "ok",
+          "musiq": "ok"
+        },
+        "evidence": {
+          "summary": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00024-c000-blur_lowres-medium/s00024-c000-blur_lowres-medium/summary.json",
+            "exists": true,
+            "within_run": true
+          },
+          "report": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00024-c000-blur_lowres-medium/report.json",
+            "exists": true
+          }
+        },
+        "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00024-c000-blur_lowres-medium",
+        "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00024-c000-clean-very_low",
+        "operations": [
+          "blur",
+          "low resolution"
+        ],
+        "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00024-c000-blur_lowres-medium/s00024-c000-blur_lowres-medium/summary.json",
+        "findings": [],
+        "candidates": {
+          "multi_candidate_groups": [
+            {
+              "round": 1,
+              "task": "motion deblurring",
+              "scored": 3,
+              "distinct_tools": [
+                "rvrt_deblur_dvd",
+                "rvrt_deblur_gopro",
+                "vrt_deblur"
+              ],
+              "selected": {
+                "index": 2,
+                "tool": "rvrt_deblur_gopro",
+                "score": 38.75,
+                "status": "rejected",
+                "selected": true,
+                "verification": "identifier"
+              }
+            },
+            {
+              "round": 2,
+              "task": "super-resolution",
+              "scored": 5,
+              "distinct_tools": [
+                "basicvsrpp",
+                "rvrt_sr_bd_vimeo",
+                "rvrt_sr_bi_reds",
+                "rvrt_sr_bi_vimeo",
+                "vrt_sr"
+              ],
+              "selected": {
+                "index": 10,
+                "tool": "rvrt_sr_bd_vimeo",
+                "score": 48.75,
+                "status": "accepted",
+                "selected": true,
+                "verification": "identifier"
+              }
+            },
+            {
+              "round": 3,
+              "task": "motion deblurring",
+              "scored": 3,
+              "distinct_tools": [
+                "rvrt_deblur_dvd",
+                "rvrt_deblur_gopro",
+                "vrt_deblur"
+              ],
+              "selected": {
+                "index": 13,
+                "tool": "rvrt_deblur_dvd",
+                "score": 49.5,
+                "status": "accepted",
+                "selected": true,
+                "verification": "identifier"
+              }
+            }
+          ],
+          "real_multi_candidate": true,
+          "accepted_trials": [
+            {
+              "round": 2,
+              "task": "super-resolution",
+              "tool": "rvrt_sr_bd_vimeo",
+              "severity": "very low",
+              "identifier_recheck": true
+            },
+            {
+              "round": 3,
+              "task": "motion deblurring",
+              "tool": "rvrt_deblur_dvd",
+              "severity": "very low",
+              "identifier_recheck": true
+            }
+          ]
+        },
+        "transitions": {
+          "rollback": [
+            {
+              "round": 1,
+              "task": "motion deblurring",
+              "before": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "after": {
+                "frames": 64,
+                "fps": 24.0
+              }
+            }
+          ],
+          "rescheduled": [
+            {
+              "round": 1,
+              "task": "motion deblurring",
+              "before": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "after": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "prior_plan": [
+                "motion deblurring",
+                "super-resolution"
+              ],
+              "new_plan": [
+                "super-resolution",
+                "motion deblurring"
+              ]
+            }
+          ],
+          "other": [
+            {
+              "round": 2,
+              "task": "super-resolution",
+              "action": "accepted"
+            },
+            {
+              "round": 3,
+              "task": "motion deblurring",
+              "action": "accepted"
+            }
+          ]
+        },
+        "interpolation": null,
+        "mode": "model_agents"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00035-c000-compression-medium",
+        "status": "incomplete",
+        "returncode": 2,
+        "no_op": false,
+        "pending_tasks": [
+          "video_decompression"
+        ],
+        "completed_tasks": [],
+        "initial_plan": [
+          "video_decompression"
+        ],
+        "error": null,
+        "metrics_error": null,
+        "metric_state": {
+          "psnr": "ok",
+          "ssim": "ok",
+          "lpips": "ok",
+          "maniqa": "ok",
+          "clipiqa": "ok",
+          "musiq": "ok"
+        },
+        "evidence": {
+          "summary": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00035-c000-compression-medium/s00035-c000-compression-medium/summary.json",
+            "exists": true,
+            "within_run": true
+          },
+          "report": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00035-c000-compression-medium/report.json",
+            "exists": true
+          }
+        },
+        "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00035-c000-compression-medium",
+        "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00035-c000-clean-very_low",
+        "operations": [
+          "compression"
+        ],
+        "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00035-c000-compression-medium/s00035-c000-compression-medium/summary.json",
+        "findings": [],
+        "candidates": {
+          "multi_candidate_groups": [
+            {
+              "round": 1,
+              "task": "video_decompression",
+              "scored": 1,
+              "distinct_tools": [
+                "avernet"
+              ],
+              "selected": {
+                "index": 0,
+                "tool": "avernet",
+                "score": 42.75,
+                "status": "rejected",
+                "selected": true,
+                "verification": "identifier"
+              },
+              "reason_not_multi": "fewer than two distinct tools scored in this round/task"
+            }
+          ],
+          "real_multi_candidate": false,
+          "accepted_trials": []
+        },
+        "transitions": {
+          "rollback": [
+            {
+              "round": 1,
+              "task": "video_decompression",
+              "before": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "after": {
+                "frames": 64,
+                "fps": 24.0
+              }
+            }
+          ],
+          "rescheduled": [],
+          "other": []
+        },
+        "interpolation": null,
+        "mode": "model_agents"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00055-c000-haze-medium",
+        "status": "complete",
+        "returncode": 0,
+        "no_op": false,
+        "pending_tasks": [],
+        "completed_tasks": [
+          "dehazing"
+        ],
+        "initial_plan": [
+          "dehazing"
+        ],
+        "error": null,
+        "metrics_error": null,
+        "metric_state": {
+          "psnr": "ok",
+          "ssim": "ok",
+          "lpips": "ok",
+          "maniqa": "ok",
+          "clipiqa": "ok",
+          "musiq": "ok"
+        },
+        "evidence": {
+          "summary": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00055-c000-haze-medium/s00055-c000-haze-medium/summary.json",
+            "exists": true,
+            "within_run": true
+          },
+          "report": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00055-c000-haze-medium/report.json",
+            "exists": true
+          }
+        },
+        "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00055-c000-haze-medium",
+        "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00055-c000-clean-very_low",
+        "operations": [
+          "haze"
+        ],
+        "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00055-c000-haze-medium/s00055-c000-haze-medium/summary.json",
+        "findings": [],
+        "candidates": {
+          "multi_candidate_groups": [
+            {
+              "round": 1,
+              "task": "dehazing",
+              "scored": 2,
+              "distinct_tools": [
+                "dehazeformer",
+                "mapnet"
+              ],
+              "selected": {
+                "index": 1,
+                "tool": "dehazeformer",
+                "score": 63.0,
+                "status": "accepted",
+                "selected": true,
+                "verification": "identifier"
+              }
+            }
+          ],
+          "real_multi_candidate": true,
+          "accepted_trials": [
+            {
+              "round": 1,
+              "task": "dehazing",
+              "tool": "dehazeformer",
+              "severity": "very low",
+              "identifier_recheck": true
+            }
+          ]
+        },
+        "transitions": {
+          "rollback": [],
+          "rescheduled": [],
+          "other": [
+            {
+              "round": 1,
+              "task": "dehazing",
+              "action": "accepted"
+            }
+          ]
+        },
+        "interpolation": null,
+        "mode": "model_agents"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00066-c000-haze_rain-medium",
+        "status": "incomplete",
+        "returncode": 2,
+        "no_op": false,
+        "pending_tasks": [
+          "deraining"
+        ],
+        "completed_tasks": [
+          "dehazing"
+        ],
+        "initial_plan": [
+          "deraining",
+          "dehazing"
+        ],
+        "error": null,
+        "metrics_error": null,
+        "metric_state": {
+          "psnr": "ok",
+          "ssim": "ok",
+          "lpips": "ok",
+          "maniqa": "ok",
+          "clipiqa": "ok",
+          "musiq": "ok"
+        },
+        "evidence": {
+          "summary": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00066-c000-haze_rain-medium/s00066-c000-haze_rain-medium/summary.json",
+            "exists": true,
+            "within_run": true
+          },
+          "report": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00066-c000-haze_rain-medium/report.json",
+            "exists": true
+          }
+        },
+        "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00066-c000-haze_rain-medium",
+        "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00066-c000-clean-very_low",
+        "operations": [
+          "haze",
+          "rain"
+        ],
+        "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00066-c000-haze_rain-medium/s00066-c000-haze_rain-medium/summary.json",
+        "findings": [],
+        "candidates": {
+          "multi_candidate_groups": [
+            {
+              "round": 1,
+              "task": "deraining",
+              "scored": 3,
+              "distinct_tools": [
+                "rainmamba_lwdds",
+                "rainmamba_vidss",
+                "rainmamba_vrds"
+              ],
+              "selected": {
+                "index": 2,
+                "tool": "rainmamba_vrds",
+                "score": 53.75,
+                "status": "rejected",
+                "selected": true,
+                "verification": "identifier"
+              }
+            },
+            {
+              "round": 2,
+              "task": "dehazing",
+              "scored": 2,
+              "distinct_tools": [
+                "dehazeformer",
+                "mapnet"
+              ],
+              "selected": {
+                "index": 3,
+                "tool": "mapnet",
+                "score": 49.5,
+                "status": "accepted",
+                "selected": true,
+                "verification": "identifier"
+              }
+            },
+            {
+              "round": 3,
+              "task": "deraining",
+              "scored": 3,
+              "distinct_tools": [
+                "rainmamba_lwdds",
+                "rainmamba_vidss",
+                "rainmamba_vrds"
+              ],
+              "selected": {
+                "index": 7,
+                "tool": "rainmamba_vrds",
+                "score": 50.25,
+                "status": "rejected",
+                "selected": true,
+                "verification": "identifier"
+              }
+            }
+          ],
+          "real_multi_candidate": true,
+          "accepted_trials": [
+            {
+              "round": 2,
+              "task": "dehazing",
+              "tool": "mapnet",
+              "severity": "very low",
+              "identifier_recheck": true
+            }
+          ]
+        },
+        "transitions": {
+          "rollback": [
+            {
+              "round": 1,
+              "task": "deraining",
+              "before": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "after": {
+                "frames": 64,
+                "fps": 24.0
+              }
+            },
+            {
+              "round": 3,
+              "task": "deraining",
+              "before": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "after": {
+                "frames": 64,
+                "fps": 24.0
+              }
+            }
+          ],
+          "rescheduled": [
+            {
+              "round": 1,
+              "task": "deraining",
+              "before": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "after": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "prior_plan": [
+                "deraining",
+                "dehazing"
+              ],
+              "new_plan": [
+                "dehazing",
+                "deraining"
+              ]
+            }
+          ],
+          "other": [
+            {
+              "round": 2,
+              "task": "dehazing",
+              "action": "accepted"
+            }
+          ]
+        },
+        "interpolation": null,
+        "mode": "model_agents"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00072-c000-lowfps-medium",
+        "status": "complete",
+        "returncode": 0,
+        "no_op": false,
+        "pending_tasks": [],
+        "completed_tasks": [
+          "video_frame_interpolation"
+        ],
+        "initial_plan": [
+          "video_frame_interpolation"
+        ],
+        "error": null,
+        "metrics_error": null,
+        "metric_state": {
+          "psnr": "ok",
+          "ssim": "ok",
+          "lpips": "ok",
+          "maniqa": "ok",
+          "clipiqa": "ok",
+          "musiq": "ok"
+        },
+        "evidence": {
+          "summary": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00072-c000-lowfps-medium/s00072-c000-lowfps-medium/summary.json",
+            "exists": true,
+            "within_run": true
+          },
+          "report": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00072-c000-lowfps-medium/report.json",
+            "exists": true
+          }
+        },
+        "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00072-c000-lowfps-medium",
+        "gt": "/data1/rrj/code/agentic_video/experiments/reproduction/p0-20261028-agent2-v4/references/s00072-c000-lowfps-medium",
+        "operations": [
+          "low frame rate"
+        ],
+        "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00072-c000-lowfps-medium/s00072-c000-lowfps-medium/summary.json",
+        "findings": [],
+        "candidates": {
+          "multi_candidate_groups": [
+            {
+              "round": 1,
+              "task": "video_frame_interpolation",
+              "scored": 2,
+              "distinct_tools": [
+                "gimmvfi_f_arb",
+                "gimmvfi_r_arb"
+              ],
+              "selected": {
+                "index": 0,
+                "tool": "gimmvfi_r_arb",
+                "score": 54.25,
+                "status": "accepted",
+                "selected": true,
+                "verification": "identifier"
+              }
+            }
+          ],
+          "real_multi_candidate": true,
+          "accepted_trials": [
+            {
+              "round": 1,
+              "task": "video_frame_interpolation",
+              "tool": "gimmvfi_r_arb",
+              "severity": "very low",
+              "identifier_recheck": true
+            }
+          ]
+        },
+        "transitions": {
+          "rollback": [],
+          "rescheduled": [],
+          "other": [
+            {
+              "round": 1,
+              "task": "video_frame_interpolation",
+              "action": "accepted"
+            }
+          ]
+        },
+        "interpolation": {
+          "input_fps": 6.0,
+          "input_frames": 16,
+          "output_fps": 24.0,
+          "output_frames": 61,
+          "trials": 2,
+          "completed": true,
+          "fps_ratio": 4.0,
+          "factor": 4,
+          "expected_frames": 61,
+          "frame_rule_ok": true,
+          "target_fps": 24,
+          "output_span_seconds": 2.5,
+          "input_span_seconds": 2.5,
+          "gt_expected_frames": 61,
+          "gt_frames": 61,
+          "gt_fps": 24.0
+        },
+        "mode": "model_agents"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00077-c000-lowlight-medium",
+        "status": "incomplete",
+        "returncode": 2,
+        "no_op": false,
+        "pending_tasks": [
+          "brightening"
+        ],
+        "completed_tasks": [],
+        "initial_plan": [
+          "brightening"
+        ],
+        "error": null,
+        "metrics_error": null,
+        "metric_state": {
+          "psnr": "ok",
+          "ssim": "ok",
+          "lpips": "ok",
+          "maniqa": "ok",
+          "clipiqa": "ok",
+          "musiq": "ok"
+        },
+        "evidence": {
+          "summary": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00077-c000-lowlight-medium/s00077-c000-lowlight-medium/summary.json",
+            "exists": true,
+            "within_run": true
+          },
+          "report": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00077-c000-lowlight-medium/report.json",
+            "exists": true
+          }
+        },
+        "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00077-c000-lowlight-medium",
+        "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00077-c000-clean-very_low",
+        "operations": [
+          "dark"
+        ],
+        "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00077-c000-lowlight-medium/s00077-c000-lowlight-medium/summary.json",
+        "findings": [],
+        "candidates": {
+          "multi_candidate_groups": [
+            {
+              "round": 1,
+              "task": "brightening",
+              "scored": 4,
+              "distinct_tools": [
+                "mirnet",
+                "rqllie_lolv1",
+                "rqllie_lolv2_real",
+                "rqllie_lolv2_syn"
+              ],
+              "selected": {
+                "index": 4,
+                "tool": "rqllie_lolv2_syn",
+                "score": 59.5,
+                "status": "rejected",
+                "selected": true,
+                "verification": "identifier"
+              }
+            }
+          ],
+          "real_multi_candidate": true,
+          "accepted_trials": []
+        },
+        "transitions": {
+          "rollback": [
+            {
+              "round": 1,
+              "task": "brightening",
+              "before": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "after": {
+                "frames": 64,
+                "fps": 24.0
+              }
+            }
+          ],
+          "rescheduled": [],
+          "other": []
+        },
+        "interpolation": null,
+        "mode": "model_agents"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00091-c000-lowres-medium",
+        "status": "complete",
+        "returncode": 0,
+        "no_op": false,
+        "pending_tasks": [],
+        "completed_tasks": [
+          "super-resolution"
+        ],
+        "initial_plan": [
+          "super-resolution"
+        ],
+        "error": null,
+        "metrics_error": null,
+        "metric_state": {
+          "psnr": "ok",
+          "ssim": "ok",
+          "lpips": "ok",
+          "maniqa": "ok",
+          "clipiqa": "ok",
+          "musiq": "ok"
+        },
+        "evidence": {
+          "summary": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00091-c000-lowres-medium/s00091-c000-lowres-medium/summary.json",
+            "exists": true,
+            "within_run": true
+          },
+          "report": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00091-c000-lowres-medium/report.json",
+            "exists": true
+          }
+        },
+        "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00091-c000-lowres-medium",
+        "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00091-c000-clean-very_low",
+        "operations": [
+          "low resolution"
+        ],
+        "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00091-c000-lowres-medium/s00091-c000-lowres-medium/summary.json",
+        "findings": [],
+        "candidates": {
+          "multi_candidate_groups": [
+            {
+              "round": 1,
+              "task": "super-resolution",
+              "scored": 5,
+              "distinct_tools": [
+                "basicvsrpp",
+                "rvrt_sr_bd_vimeo",
+                "rvrt_sr_bi_reds",
+                "rvrt_sr_bi_vimeo",
+                "vrt_sr"
+              ],
+              "selected": {
+                "index": 1,
+                "tool": "rvrt_sr_bi_reds",
+                "score": 45.75,
+                "status": "accepted",
+                "selected": true,
+                "verification": "identifier"
+              }
+            }
+          ],
+          "real_multi_candidate": true,
+          "accepted_trials": [
+            {
+              "round": 1,
+              "task": "super-resolution",
+              "tool": "rvrt_sr_bi_reds",
+              "severity": "very low",
+              "identifier_recheck": true
+            }
+          ]
+        },
+        "transitions": {
+          "rollback": [],
+          "rescheduled": [],
+          "other": [
+            {
+              "round": 1,
+              "task": "super-resolution",
+              "action": "accepted"
+            }
+          ]
+        },
+        "interpolation": null,
+        "mode": "model_agents"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00098-c000-noise-medium",
+        "status": "incomplete",
+        "returncode": 2,
+        "no_op": false,
+        "pending_tasks": [
+          "denoising"
+        ],
+        "completed_tasks": [],
+        "initial_plan": [
+          "denoising"
+        ],
+        "error": null,
+        "metrics_error": null,
+        "metric_state": {
+          "psnr": "ok",
+          "ssim": "ok",
+          "lpips": "ok",
+          "maniqa": "ok",
+          "clipiqa": "ok",
+          "musiq": "ok"
+        },
+        "evidence": {
+          "summary": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00098-c000-noise-medium/s00098-c000-noise-medium/summary.json",
+            "exists": true,
+            "within_run": true
+          },
+          "report": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00098-c000-noise-medium/report.json",
+            "exists": true
+          }
+        },
+        "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00098-c000-noise-medium",
+        "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00098-c000-clean-very_low",
+        "operations": [
+          "noise"
+        ],
+        "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00098-c000-noise-medium/s00098-c000-noise-medium/summary.json",
+        "findings": [],
+        "candidates": {
+          "multi_candidate_groups": [
+            {
+              "round": 1,
+              "task": "denoising",
+              "scored": 2,
+              "distinct_tools": [
+                "rvrt_denoise_davis",
+                "vrt_denoise"
+              ],
+              "selected": {
+                "index": 0,
+                "tool": "vrt_denoise",
+                "score": 61.5,
+                "status": "rejected",
+                "selected": true,
+                "verification": "identifier"
+              }
+            }
+          ],
+          "real_multi_candidate": true,
+          "accepted_trials": []
+        },
+        "transitions": {
+          "rollback": [
+            {
+              "round": 1,
+              "task": "denoising",
+              "before": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "after": {
+                "frames": 64,
+                "fps": 24.0
+              }
+            }
+          ],
+          "rescheduled": [],
+          "other": []
+        },
+        "interpolation": null,
+        "mode": "model_agents"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00103-c000-noise_lowlight-medium",
+        "status": "complete",
+        "returncode": 0,
+        "no_op": false,
+        "pending_tasks": [],
+        "completed_tasks": [
+          "denoising",
+          "brightening"
+        ],
+        "initial_plan": [
+          "denoising",
+          "brightening"
+        ],
+        "error": null,
+        "metrics_error": null,
+        "metric_state": {
+          "psnr": "ok",
+          "ssim": "ok",
+          "lpips": "ok",
+          "maniqa": "ok",
+          "clipiqa": "ok",
+          "musiq": "ok"
+        },
+        "evidence": {
+          "summary": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00103-c000-noise_lowlight-medium/s00103-c000-noise_lowlight-medium/summary.json",
+            "exists": true,
+            "within_run": true
+          },
+          "report": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00103-c000-noise_lowlight-medium/report.json",
+            "exists": true
+          }
+        },
+        "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00103-c000-noise_lowlight-medium",
+        "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00103-c000-clean-very_low",
+        "operations": [
+          "noise",
+          "dark"
+        ],
+        "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00103-c000-noise_lowlight-medium/s00103-c000-noise_lowlight-medium/summary.json",
+        "findings": [],
+        "candidates": {
+          "multi_candidate_groups": [
+            {
+              "round": 1,
+              "task": "denoising",
+              "scored": 2,
+              "distinct_tools": [
+                "rvrt_denoise_davis",
+                "vrt_denoise"
+              ],
+              "selected": {
+                "index": 1,
+                "tool": "rvrt_denoise_davis",
+                "score": 72.5,
+                "status": "accepted",
+                "selected": true,
+                "verification": "identifier"
+              }
+            },
+            {
+              "round": 2,
+              "task": "brightening",
+              "scored": 4,
+              "distinct_tools": [
+                "mirnet",
+                "rqllie_lolv1",
+                "rqllie_lolv2_real",
+                "rqllie_lolv2_syn"
+              ],
+              "selected": {
+                "index": 4,
+                "tool": "rqllie_lolv1",
+                "score": 68.5,
+                "status": "accepted",
+                "selected": true,
+                "verification": "identifier"
+              }
+            }
+          ],
+          "real_multi_candidate": true,
+          "accepted_trials": [
+            {
+              "round": 1,
+              "task": "denoising",
+              "tool": "rvrt_denoise_davis",
+              "severity": "very low",
+              "identifier_recheck": true
+            },
+            {
+              "round": 2,
+              "task": "brightening",
+              "tool": "rqllie_lolv1",
+              "severity": "very low",
+              "identifier_recheck": true
+            }
+          ]
+        },
+        "transitions": {
+          "rollback": [],
+          "rescheduled": [],
+          "other": [
+            {
+              "round": 1,
+              "task": "denoising",
+              "action": "accepted"
+            },
+            {
+              "round": 2,
+              "task": "brightening",
+              "action": "accepted"
+            }
+          ]
+        },
+        "interpolation": null,
+        "mode": "model_agents"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00107-c000-rain-medium",
+        "status": "incomplete",
+        "returncode": 2,
+        "no_op": false,
+        "pending_tasks": [
+          "deraining"
+        ],
+        "completed_tasks": [],
+        "initial_plan": [
+          "deraining"
+        ],
+        "error": null,
+        "metrics_error": null,
+        "metric_state": {
+          "psnr": "ok",
+          "ssim": "ok",
+          "lpips": "ok",
+          "maniqa": "ok",
+          "clipiqa": "ok",
+          "musiq": "ok"
+        },
+        "evidence": {
+          "summary": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00107-c000-rain-medium/s00107-c000-rain-medium/summary.json",
+            "exists": true,
+            "within_run": true
+          },
+          "report": {
+            "path": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00107-c000-rain-medium/report.json",
+            "exists": true
+          }
+        },
+        "input": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00107-c000-rain-medium",
+        "gt": "/data0/rrj/datasets/agentic-video-identifier-reds-v1/clips/s00107-c000-clean-very_low",
+        "operations": [
+          "rain"
+        ],
+        "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/reflection/s00107-c000-rain-medium/s00107-c000-rain-medium/summary.json",
+        "findings": [],
+        "candidates": {
+          "multi_candidate_groups": [
+            {
+              "round": 1,
+              "task": "deraining",
+              "scored": 3,
+              "distinct_tools": [
+                "rainmamba_lwdds",
+                "rainmamba_vidss",
+                "rainmamba_vrds"
+              ],
+              "selected": {
+                "index": 2,
+                "tool": "rainmamba_vrds",
+                "score": 63.5,
+                "status": "rejected",
+                "selected": true,
+                "verification": "identifier"
+              }
+            }
+          ],
+          "real_multi_candidate": true,
+          "accepted_trials": []
+        },
+        "transitions": {
+          "rollback": [
+            {
+              "round": 1,
+              "task": "deraining",
+              "before": {
+                "frames": 64,
+                "fps": 24.0
+              },
+              "after": {
+                "frames": 64,
+                "fps": 24.0
+              }
+            }
+          ],
+          "rescheduled": [],
+          "other": []
+        },
+        "interpolation": null,
+        "mode": "model_agents"
+      }
+    ],
+    "mode_counts": {
+      "model_agents": 11
+    },
+    "real_model_agent_cases": 11,
+    "branches": {
+      "multi_candidate_same_round_task": {
+        "branch": "multi_candidate_same_round_task",
+        "observed": true,
+        "status": "observed",
+        "note": "10 case(s) scored at least two distinct tools in one round/task",
+        "cpu_branch_evidence": []
+      },
+      "accepted_with_identifier_recheck": {
+        "branch": "accepted_with_identifier_recheck",
+        "observed": true,
+        "status": "observed",
+        "note": "8 accepted trial(s) carry an Identifier re-evaluation",
+        "cpu_branch_evidence": []
+      },
+      "rollback": {
+        "branch": "rollback",
+        "observed": true,
+        "status": "observed",
+        "note": "8 rollback transition(s) with frame/fps evidence",
+        "cpu_branch_evidence": []
+      },
+      "reschedule": {
+        "branch": "reschedule",
+        "observed": true,
+        "status": "observed",
+        "note": "2 reschedule transition(s) with prior/new plan",
+        "cpu_branch_evidence": []
+      },
+      "frame_interpolation": {
+        "branch": "frame_interpolation",
+        "observed": true,
+        "status": "observed",
+        "note": "1 case(s) required interpolation",
+        "cpu_branch_evidence": []
+      }
+    },
+    "multi_candidate_cases": [
+      {
+        "variant": "reflection",
+        "id": "s00010-c000-blur-medium"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00024-c000-blur_lowres-medium"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00055-c000-haze-medium"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00066-c000-haze_rain-medium"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00072-c000-lowfps-medium"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00077-c000-lowlight-medium"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00091-c000-lowres-medium"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00098-c000-noise-medium"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00103-c000-noise_lowlight-medium"
+      },
+      {
+        "variant": "reflection",
+        "id": "s00107-c000-rain-medium"
+      }
+    ],
+    "accepted_trials": [
+      {
+        "variant": "reflection",
+        "id": "s00024-c000-blur_lowres-medium",
+        "round": 2,
+        "task": "super-resolution",
+        "tool": "rvrt_sr_bd_vimeo",
+        "severity": "very low",
+        "identifier_recheck": true
+      },
+      {
+        "variant": "reflection",
+        "id": "s00024-c000-blur_lowres-medium",
+        "round": 3,
+        "task": "motion deblurring",
+        "tool": "rvrt_deblur_dvd",
+        "severity": "very low",
+        "identifier_recheck": true
+      },
+      {
+        "variant": "reflection",
+        "id": "s00055-c000-haze-medium",
+        "round": 1,
+        "task": "dehazing",
+        "tool": "dehazeformer",
+        "severity": "very low",
+        "identifier_recheck": true
+      },
+      {
+        "variant": "reflection",
+        "id": "s00066-c000-haze_rain-medium",
+        "round": 2,
+        "task": "dehazing",
+        "tool": "mapnet",
+        "severity": "very low",
+        "identifier_recheck": true
+      },
+      {
+        "variant": "reflection",
+        "id": "s00072-c000-lowfps-medium",
+        "round": 1,
+        "task": "video_frame_interpolation",
+        "tool": "gimmvfi_r_arb",
+        "severity": "very low",
+        "identifier_recheck": true
+      },
+      {
+        "variant": "reflection",
+        "id": "s00091-c000-lowres-medium",
+        "round": 1,
+        "task": "super-resolution",
+        "tool": "rvrt_sr_bi_reds",
+        "severity": "very low",
+        "identifier_recheck": true
+      },
+      {
+        "variant": "reflection",
+        "id": "s00103-c000-noise_lowlight-medium",
+        "round": 1,
+        "task": "denoising",
+        "tool": "rvrt_denoise_davis",
+        "severity": "very low",
+        "identifier_recheck": true
+      },
+      {
+        "variant": "reflection",
+        "id": "s00103-c000-noise_lowlight-medium",
+        "round": 2,
+        "task": "brightening",
+        "tool": "rqllie_lolv1",
+        "severity": "very low",
+        "identifier_recheck": true
+      }
+    ],
+    "rollbacks": [
+      {
+        "variant": "reflection",
+        "id": "s00010-c000-blur-medium",
+        "round": 1,
+        "task": "motion deblurring",
+        "before": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "after": {
+          "frames": 64,
+          "fps": 24.0
+        }
+      },
+      {
+        "variant": "reflection",
+        "id": "s00024-c000-blur_lowres-medium",
+        "round": 1,
+        "task": "motion deblurring",
+        "before": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "after": {
+          "frames": 64,
+          "fps": 24.0
+        }
+      },
+      {
+        "variant": "reflection",
+        "id": "s00035-c000-compression-medium",
+        "round": 1,
+        "task": "video_decompression",
+        "before": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "after": {
+          "frames": 64,
+          "fps": 24.0
+        }
+      },
+      {
+        "variant": "reflection",
+        "id": "s00066-c000-haze_rain-medium",
+        "round": 1,
+        "task": "deraining",
+        "before": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "after": {
+          "frames": 64,
+          "fps": 24.0
+        }
+      },
+      {
+        "variant": "reflection",
+        "id": "s00066-c000-haze_rain-medium",
+        "round": 3,
+        "task": "deraining",
+        "before": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "after": {
+          "frames": 64,
+          "fps": 24.0
+        }
+      },
+      {
+        "variant": "reflection",
+        "id": "s00077-c000-lowlight-medium",
+        "round": 1,
+        "task": "brightening",
+        "before": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "after": {
+          "frames": 64,
+          "fps": 24.0
+        }
+      },
+      {
+        "variant": "reflection",
+        "id": "s00098-c000-noise-medium",
+        "round": 1,
+        "task": "denoising",
+        "before": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "after": {
+          "frames": 64,
+          "fps": 24.0
+        }
+      },
+      {
+        "variant": "reflection",
+        "id": "s00107-c000-rain-medium",
+        "round": 1,
+        "task": "deraining",
+        "before": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "after": {
+          "frames": 64,
+          "fps": 24.0
+        }
+      }
+    ],
+    "reschedules": [
+      {
+        "variant": "reflection",
+        "id": "s00024-c000-blur_lowres-medium",
+        "round": 1,
+        "task": "motion deblurring",
+        "before": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "after": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "prior_plan": [
+          "motion deblurring",
+          "super-resolution"
+        ],
+        "new_plan": [
+          "super-resolution",
+          "motion deblurring"
+        ]
+      },
+      {
+        "variant": "reflection",
+        "id": "s00066-c000-haze_rain-medium",
+        "round": 1,
+        "task": "deraining",
+        "before": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "after": {
+          "frames": 64,
+          "fps": 24.0
+        },
+        "prior_plan": [
+          "deraining",
+          "dehazing"
+        ],
+        "new_plan": [
+          "dehazing",
+          "deraining"
+        ]
+      }
+    ],
+    "interpolation": [
+      {
+        "variant": "reflection",
+        "id": "s00072-c000-lowfps-medium",
+        "input_fps": 6.0,
+        "input_frames": 16,
+        "output_fps": 24.0,
+        "output_frames": 61,
+        "trials": 2,
+        "completed": true,
+        "fps_ratio": 4.0,
+        "factor": 4,
+        "expected_frames": 61,
+        "frame_rule_ok": true,
+        "target_fps": 24,
+        "output_span_seconds": 2.5,
+        "input_span_seconds": 2.5,
+        "gt_expected_frames": 61,
+        "gt_frames": 61,
+        "gt_fps": 24.0
+      }
+    ]
+  },
+  "metric_coverage": {
+    "per_variant": {
+      "reflection": {
+        "attempted": 11,
+        "complete": 5,
+        "status_counts": {
+          "incomplete": 6,
+          "complete": 5
+        },
+        "no_op": 0,
+        "metrics": {
+          "psnr": {
+            "denominator_all": 11,
+            "denominator_complete": 5,
+            "mean_all": 21.465694559602017,
+            "mean_complete": 20.86805683530745
+          },
+          "ssim": {
+            "denominator_all": 11,
+            "denominator_complete": 5,
+            "mean_all": 0.7326960708346056,
+            "mean_complete": 0.7374677849198634
+          },
+          "lpips": {
+            "denominator_all": 11,
+            "denominator_complete": 5,
+            "mean_all": 0.2189854627664946,
+            "mean_complete": 0.1618259899176993
+          },
+          "maniqa": {
+            "denominator_all": 11,
+            "denominator_complete": 5,
+            "mean_all": 0.3537112106740872,
+            "mean_complete": 0.38087681444880905
+          },
+          "clipiqa": {
+            "denominator_all": 11,
+            "denominator_complete": 5,
+            "mean_all": 0.3809744214757739,
+            "mean_complete": 0.4168619519733198
+          },
+          "musiq": {
+            "denominator_all": 11,
+            "denominator_complete": 5,
+            "mean_all": 61.84494739029162,
+            "mean_complete": 68.11146541990217
+          }
+        },
+        "nonfinite": []
+      }
+    },
+    "aggregation_note": "Means are diagnostics only; 11 deterministic cases cannot estimate population quality and must not be compared to the paper tables."
+  },
+  "branch_not_observed": [],
+  "limitations": [
+    "quality_validated=false and paper_comparable=false: this audit inspects evidence, not restoration quality or paper parity.",
+    "Router is the offline ordering proxy; GPT-4o routing and retrieval gains are not exercised.",
+    "Local REDS synthetic proxy and FineVD/InternLM3 substitutes, not MoA-VD/Res-VQ.",
+    "A run directory can only evidence the branches it actually exercised; not_observed branches rest on CPU branch tests listed in evidence.",
+    "Cross-user GPU preemption cannot be detected from run artifacts alone; consult launch.json."
+  ],
+  "evidence_paths": {
+    "run_dir": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4",
+    "protocol": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/protocol.json",
+    "results": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/results.jsonl",
+    "summary": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/summary.json",
+    "existing_acceptance": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4/execution_acceptance.json",
+    "manifest": "experiments/reproduction/p0-20261028-agent2-v4/manifest.json",
+    "snapshot": "experiments/reproduction/p0-20261028-agent2-v4/snapshot.json",
+    "launcher": "/data1/rrj/code/agentic_video/experiments/reproduction/p1-agent2-v4.launcher",
+    "cpu_branch_tests": [
+      "tests/test_reproduction.py",
+      "tests/test_pipeline.py",
+      "tests/test_priority_regressions.py"
+    ]
+  },
+  "quality_validated": false,
+  "paper_comparable": false
+}

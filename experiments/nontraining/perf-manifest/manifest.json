@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "id": "s00001-c000-noise-medium",
+      "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-noise-medium",
+      "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+      "operations": [
+        "noise"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "s00001-c000-blur-medium",
+      "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-blur-medium",
+      "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+      "operations": [
+        "blur"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "s00001-c000-haze-medium",
+      "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-haze-medium",
+      "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+      "operations": [
+        "haze"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "s00001-c000-lowlight-medium",
+      "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-lowlight-medium",
+      "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+      "operations": [
+        "lowlight"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "s00001-c000-compression-medium",
+      "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-compression-medium",
+      "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+      "operations": [
+        "compression"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "s00001-c000-rain-medium",
+      "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-rain-medium",
+      "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+      "operations": [
+        "rain"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "s00001-c000-lowres-medium",
+      "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-lowres-medium",
+      "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+      "operations": [
+        "lowres"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "s00001-c000-haze_rain-medium",
+      "input": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-haze_rain-medium",
+      "gt": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips/s00001-c000-clean-very_low",
+      "operations": [
+        "haze_rain"
+      ],
+      "severity": "medium"
+    }
+  ],
+  "split": "test",
+  "dataset": "/data1/rrj/code/agentic_video/data/identifier-smoke/clips",
+  "paper_exact_recipe": false,
+  "subset": true,
+  "training": false
+}

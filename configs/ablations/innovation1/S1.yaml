@@ -1,0 +1,778 @@
+selected_llm_backend: myds
+llm:
+  backend: custom
+  config: configs/llm.yaml
+agents:
+  identifier:
+    type: qwen_vl_local
+    schema: video8
+    max_video_frames: 16
+    reference_fps: 24
+    model_path: /data0/rrj/models/Qwen2.5-VL-7B-Instruct
+    device: cuda
+    dtype: bfloat16
+    sample_stride: 8
+    max_new_tokens: 512
+    max_parse_attempts: 1
+    min_pixels: 3136
+    max_pixels: 100352
+    severity_levels:
+    - none
+    - low
+    - medium
+    - high
+    degradations:
+    - noise
+    - compression
+    - blur
+    - dark
+    - low resolution
+    - low frame rate
+    - rain
+    - haze
+    lora_path: /data1/rrj/code/agentic_video/experiments/identifier-qwen-reds236-run2-fourlevel/epoch-015/adapter
+    lora_trainable: false
+    processor_path: /data1/rrj/code/agentic_video/experiments/identifier-qwen-reds236-run2-fourlevel/epoch-015/processor
+    severity_schema: four_level
+  router:
+    type: offline
+    execution_mode: linear
+    with_retrieval: false
+    with_rollback: false
+    with_reschedule: false
+    trigger_level: low
+  assessor:
+    type: internlm_local
+    model_path: /data0/rrj/models/InternLM3-8B-Instruct
+    language_backend: internlm3_llama
+    spatial_encoder: clip
+    spatial_model_path: /data0/rrj/models/assessor/clip-vit-base-patch32-vision
+    motion_model_path: /data0/rrj/models/assessor/slowfast-r50-features.ts
+    regression_checkpoint: checkpoints/assessor_regression.pt
+    lora_path: null
+    spatial_lora_path: null
+    device: cuda
+    dtype: bfloat16
+    trust_remote_code: true
+    sample_frames: 8
+    motion_frames: 32
+    slowfast_alpha: 4
+    motion_size: 224
+    motion_dim: 2304
+    motion_mean:
+    - 0.45
+    - 0.45
+    - 0.45
+    motion_std:
+    - 0.225
+    - 0.225
+    - 0.225
+toolbox:
+  adapter: local
+  video_tools: {}
+  image_tools:
+    super_resolution:
+    - hat
+    - realbasicvsr
+    - realesrgan
+    - vrt_sr
+    - basicvsrpp
+    denoising:
+    - swinir_15
+    - nafnet
+    - vrt_denoise
+    jpeg_artifact_removal:
+    - fbcnn_5
+    - swinir_jpeg
+    motion_deblurring:
+    - restormer
+    - vrt_deblur
+    defocus_deblurring:
+    - drbnet
+    deraining:
+    - restormer_derain
+    dehazing:
+    - dehazeformer
+    - griddehaze
+    low_light_enhancement:
+    - mirnet
+    - fastllve
+    - rqllie_lolv1
+    - rqllie_lolv2_real
+    - rqllie_lolv2_syn
+    brightening:
+    - constant_shift
+    all_in_one:
+    - avernet
+    video_decompression:
+    - avernet
+    video_denoising:
+    - vrt_denoise
+    - rvrt_denoise_davis
+    video_deblurring:
+    - vrt_deblur
+    - rvrt_deblur_dvd
+    - rvrt_deblur_gopro
+    - dstnet_gopro
+    - dstnet_gopro_large
+    - dstnet_dvd
+    - dstnet_bsd
+    video_super_resolution:
+    - vrt_sr
+    - rvrt_sr_bi_reds
+    - rvrt_sr_bi_vimeo
+    - rvrt_sr_bd_vimeo
+    - basicvsrpp
+    video_dehazing:
+    - mapnet
+    - dehazeformer
+    video_deraining:
+    - s2vd_nturain
+    - rainmamba_lwdds
+    - rainmamba_vidss
+    - rainmamba_vrds
+    video_frame_interpolation:
+    - gimmvfi_r_arb
+    - gimmvfi_f_arb
+  models:
+    hat:
+      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      repo: external/HAT
+      architecture: hat/archs/hat_arch.py
+      class_name: HAT
+      checkpoint: external/HAT/experiments/pretrained_models/HAT_SRx4_ImageNet-pretrain.pth
+      state_key: params_ema
+      device: cuda
+      scale: 4
+      pad_multiple: 16
+      model_kwargs:
+        upscale: 4
+        in_chans: 3
+        img_size: 64
+        window_size: 16
+        compress_ratio: 3
+        squeeze_factor: 30
+        conv_scale: 0.01
+        overlap_ratio: 0.5
+        img_range: 1.0
+        depths:
+        - 6
+        - 6
+        - 6
+        - 6
+        - 6
+        - 6
+        embed_dim: 180
+        num_heads:
+        - 6
+        - 6
+        - 6
+        - 6
+        - 6
+        - 6
+        mlp_ratio: 2
+        upsampler: pixelshuffle
+        resi_connection: 1conv
+    swinir_15:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/KAIR
+      architecture: models/network_swinir.py
+      class_name: SwinIR
+      checkpoint: checkpoints/005_colorDN_DFWB_s128w8_SwinIR-M_noise15.pth
+      state_key: params
+      device: cuda
+      pad_multiple: 8
+      model_kwargs:
+        upscale: 1
+        in_chans: 3
+        img_size: 128
+        window_size: 8
+        img_range: 1.0
+        depths:
+        - 6
+        - 6
+        - 6
+        - 6
+        - 6
+        - 6
+        embed_dim: 180
+        num_heads:
+        - 6
+        - 6
+        - 6
+        - 6
+        - 6
+        - 6
+        mlp_ratio: 2
+        upsampler: ''
+        resi_connection: 1conv
+    fbcnn_5:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/FBCNN
+      architecture: models/network_fbcnn.py
+      class_name: FBCNN
+      checkpoint: /data0/rrj/checkpoints/fbcnn_color.pth
+      device: cuda
+      pad_multiple: 8
+      model_kwargs:
+        in_nc: 3
+        out_nc: 3
+    restormer:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/Restormer
+      architecture: basicsr/models/archs/restormer_arch.py
+      class_name: Restormer
+      checkpoint: /data0/rrj/checkpoints/motion_deblurring.pth
+      state_key: params
+      device: cuda
+      pad_multiple: 8
+      model_kwargs: &id001
+        LayerNorm_type: WithBias
+    restormer_derain:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/Restormer
+      architecture: basicsr/models/archs/restormer_arch.py
+      class_name: Restormer
+      checkpoint: /data0/rrj/checkpoints/deraining.pth
+      state_key: params
+      device: cuda
+      pad_multiple: 8
+      model_kwargs: *id001
+    drbnet:
+      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      repo: external/DRBNet
+      script: run.py
+      architecture: models/DRBNet.py
+      class_name: DRBNet_single
+      pad_multiple: 16
+      checkpoint: /data0/rrj/checkpoints/DRBNet/single_image_defocus_deblurring.pth
+      device: cuda
+    dehazeformer:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/DehazeFormer
+      architecture: models/dehazeformer.py
+      class_name: dehazeformer_b
+      normalize_minus_one_to_one: true
+      checkpoint: /data0/rrj/checkpoints/dehazeformer/saved_models/indoor/dehazeformer-b.pth
+      state_key: state_dict
+      device: cuda
+      pad_multiple: 4
+    constant_shift:
+      shift: 40
+    realbasicvsr:
+      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      repo: external/RealBasicVSR
+      script: inference_realbasicvsr.py
+      architecture_module: mmedit.models.backbones.sr_backbones.real_basicvsr_net
+      architecture_from_environment: true
+      class_name: RealBasicVSRNet
+      scale: 4
+      model_kwargs:
+        is_sequential_cleaning: true
+        spynet_pretrained: null
+      config: configs/realbasicvsr_x4.py
+      checkpoint: /data0/rrj/checkpoints/realbasicvsr/RealBasicVSR_x4_generator_ema.pth
+      device: cuda
+      pad_multiple: 8
+    vrt_denoise:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/VRT-main
+      script: main_test_vrt.py
+      task: 008_VRT_videodenoising_DAVIS
+      sigma: 10
+      checkpoint: /data0/rrj/checkpoints/vrt/008_videodenoising_DAVIS.pth
+      spynet_checkpoint: /data0/rrj/checkpoints/vrt/spynet_sintel_final.pth
+      probe_size: 72
+      device: cuda
+    vrt_deblur:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/VRT-main
+      script: main_test_vrt.py
+      task: 006_VRT_videodeblurring_GoPro
+      checkpoint: /data0/rrj/checkpoints/vrt/006_videodeblurring_GoPro.pth
+      spynet_checkpoint: /data0/rrj/checkpoints/vrt/spynet_sintel_final.pth
+      probe_size: 72
+      device: cuda
+    vrt_sr:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/VRT-main
+      script: main_test_vrt.py
+      task: 003_VRT_videosr_bi_Vimeo_7frames
+      checkpoint: /data0/rrj/checkpoints/vrt/003_videosr_bi_Vimeo_7frames.pth
+      spynet_checkpoint: /data0/rrj/checkpoints/vrt/spynet_sintel_final.pth
+      scale: 4
+      probe_size: 72
+      device: cuda
+    avernet:
+      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      repo: external/AverNet
+      architecture: basicsr/archs/avernet_arch.py
+      architecture_module: basicsr.archs.avernet_arch
+      architecture_namespaces:
+      - basicsr
+      - basicsr.archs
+      - basicsr.utils
+      class_name: AverNet
+      checkpoint: /data0/rrj/checkpoints/avernet/AverNet_final.pth
+      state_key: params
+      device: cuda
+      pad_multiple: 8
+      probe_size: 256
+      probe_frames: 3
+      model_kwargs:
+        mid_channels: 96
+        prompt_dim: 96
+        num_blocks: 7
+        spynet_pretrained: null
+    basicvsrpp:
+      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      repo: external/BasicVSR_PlusPlus
+      architecture: mmedit/models/backbones/sr_backbones/basicvsr_pp.py
+      architecture_module: mmedit.models.backbones.sr_backbones.basicvsr_pp
+      architecture_from_environment: true
+      class_name: BasicVSRPlusPlus
+      checkpoint: /data0/rrj/checkpoints/basicvsr++/basicvsr_plusplus_reds4.pth
+      state_key: state_dict
+      state_prefix: generator.
+      device: cuda
+      scale: 4
+      pad_multiple: 8
+      model_kwargs:
+        mid_channels: 64
+        num_blocks: 7
+        max_residue_magnitude: 10
+        is_low_res_input: true
+        spynet_pretrained: null
+    fastllve:
+      python: /data1/rrj/conda_envs/rainmamba/bin/python
+      cuda_home: /data1/rrj/conda_envs/cuda121-build
+      repo: external/FastLLVE
+      architecture: models/IALUT/IALUT_model.py
+      architecture_module: models.IALUT.IALUT_model
+      architecture_namespaces:
+      - models
+      - models.IALUT
+      class_name: IALUT_LLVE
+      checkpoint: /data0/rrj/checkpoints/fastllve/indoor.pth
+      device: cuda
+      pad_multiple: 32
+      probe_size: 70
+      model_kwargs:
+        n_ranks: 3
+        n_vertices_4d: 33
+        n_base_feats: 8
+        smooth_factor: 0
+        monotonicity_factor: 10
+    realesrgan:
+      architecture: inference_realesrgan.py
+      architecture_module: basicsr.archs.rrdbnet_arch
+      class_name: RRDBNet
+      state_key: params_ema
+      model_kwargs:
+        num_in_ch: 3
+        num_out_ch: 3
+        num_feat: 64
+        num_block: 23
+        num_grow_ch: 32
+        scale: 4
+      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      repo: external/RealESRGAN
+      script: inference_realesrgan.py
+      model_name: RealESRGAN_x4plus
+      scale: 4
+      checkpoint: /data0/rrj/checkpoints/RealESRGAN_x4plus.pth
+      device: cuda
+    nafnet:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/NAFNet
+      architecture: basicsr/models/archs/NAFNet_arch.py
+      class_name: NAFNet
+      checkpoint: /data0/rrj/checkpoints/nafnet/NAFNet-SIDD-width64.pth
+      state_key: params
+      device: cuda
+      pad_multiple: 8
+      model_kwargs:
+        img_channel: 3
+        width: 64
+        middle_blk_num: 12
+        enc_blk_nums:
+        - 2
+        - 2
+        - 4
+        - 8
+        dec_blk_nums:
+        - 2
+        - 2
+        - 2
+        - 2
+      temporal_smoothing:
+        enabled: true
+        mode: gaussian
+        window: 3
+        strength: 0.4
+    swinir_jpeg:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/KAIR
+      architecture: models/network_swinir.py
+      class_name: SwinIR
+      checkpoint: /data0/rrj/checkpoints/SwinIR_JPEG_q40.pth
+      state_key: params
+      device: cuda
+      pad_multiple: 8
+      model_kwargs:
+        upscale: 1
+        in_chans: 3
+        img_size: 126
+        window_size: 7
+        img_range: 1.0
+        depths:
+        - 6
+        - 6
+        - 6
+        - 6
+        - 6
+        - 6
+        embed_dim: 180
+        num_heads:
+        - 6
+        - 6
+        - 6
+        - 6
+        - 6
+        - 6
+        mlp_ratio: 2
+        upsampler: ''
+        resi_connection: 1conv
+        task: jpeg_car
+    mirnet:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: /data0/rrj/checkpoints/mirnet_lowlight
+      architecture: model/MIRNet/model.py
+      class_name: MIRNet
+      checkpoint: /data0/rrj/checkpoints/mirnet_lowlight/mirnet_finetuned.pth
+      state_key: model_state_dict
+      device: cuda
+      pad_multiple: 8
+      model_kwargs:
+        in_channels: 3
+        out_channels: 3
+        num_features: 64
+        kernel_size: 3
+        stride: 2
+        number_msrb: 2
+        number_rrg: 3
+        height: 3
+        width: 2
+        bias: false
+    griddehaze:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/GridDehazeNet
+      architecture: model.py
+      class_name: GridDehazeNet
+      checkpoint: /data0/rrj/checkpoints/griddehaze_indoor.pth
+      device: cuda
+      pad_multiple: 4
+      model_kwargs:
+        in_channels: 3
+        depth_rate: 16
+    rvrt_sr_bi_reds:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/RVRT-main
+      script: main_test_rvrt.py
+      task: 001_RVRT_videosr_bi_REDS_30frames
+      checkpoint: /data0/rrj/checkpoints/rvrt/001_RVRT_videosr_bi_REDS_30frames.pth
+      tile:
+      - 30
+      - 64
+      - 64
+      tile_overlap:
+      - 2
+      - 8
+      - 8
+      scale: 4
+      min_input_size: 40
+      probe_size: 72
+      probe_sizes:
+      - 72
+      - 32
+      device: cuda
+    rvrt_sr_bi_vimeo:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/RVRT-main
+      script: main_test_rvrt.py
+      task: 002_RVRT_videosr_bi_Vimeo_14frames
+      checkpoint: /data0/rrj/checkpoints/rvrt/002_RVRT_videosr_bi_Vimeo_14frames.pth
+      tile:
+      - 14
+      - 64
+      - 64
+      tile_overlap:
+      - 2
+      - 8
+      - 8
+      scale: 4
+      min_input_size: 40
+      probe_size: 72
+      probe_sizes:
+      - 72
+      - 32
+      device: cuda
+    rvrt_sr_bd_vimeo:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/RVRT-main
+      script: main_test_rvrt.py
+      task: 003_RVRT_videosr_bd_Vimeo_14frames
+      checkpoint: /data0/rrj/checkpoints/rvrt/003_RVRT_videosr_bd_Vimeo_14frames.pth
+      tile:
+      - 14
+      - 64
+      - 64
+      tile_overlap:
+      - 2
+      - 8
+      - 8
+      scale: 4
+      min_input_size: 40
+      probe_size: 72
+      probe_sizes:
+      - 72
+      - 32
+      device: cuda
+    rvrt_deblur_dvd:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/RVRT-main
+      script: main_test_rvrt.py
+      task: 004_RVRT_videodeblurring_DVD_16frames
+      checkpoint: /data0/rrj/checkpoints/rvrt/004_RVRT_videodeblurring_DVD_16frames.pth
+      tile:
+      - 16
+      - 256
+      - 256
+      tile_overlap:
+      - 2
+      - 20
+      - 20
+      scale: 1
+      min_input_size: 136
+      probe_size: 144
+      probe_sizes:
+      - 144
+      - 96
+      device: cuda
+    rvrt_deblur_gopro:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/RVRT-main
+      script: main_test_rvrt.py
+      task: 005_RVRT_videodeblurring_GoPro_16frames
+      checkpoint: /data0/rrj/checkpoints/rvrt/005_RVRT_videodeblurring_GoPro_16frames.pth
+      tile:
+      - 16
+      - 256
+      - 256
+      tile_overlap:
+      - 2
+      - 20
+      - 20
+      scale: 1
+      min_input_size: 136
+      probe_size: 144
+      probe_sizes:
+      - 144
+      - 96
+      device: cuda
+    rvrt_denoise_davis:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/RVRT-main
+      script: main_test_rvrt.py
+      task: 006_RVRT_videodenoising_DAVIS_16frames
+      checkpoint: /data0/rrj/checkpoints/rvrt/006_RVRT_videodenoising_DAVIS_16frames.pth
+      sigma: 10
+      tile:
+      - 0
+      - 256
+      - 256
+      tile_overlap:
+      - 0
+      - 20
+      - 20
+      scale: 1
+      min_input_size: 136
+      probe_size: 144
+      probe_sizes:
+      - 144
+      - 96
+      device: cuda
+    mapnet:
+      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      repo: external/MAP-Net-main
+      script: tools/test.py
+      checkpoint: /data0/rrj/checkpoints/mapnet/mapnet_hazeworld_40k_state.pth
+      device: cuda
+    dstnet_gopro:
+      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      cuda_home: /data1/rrj/conda_envs/cuda118-build
+      repo: external/DSTNet-main
+      script: basicsr/test.py
+      checkpoint: /data0/rrj/checkpoints/dstnet/GOPRO.pth
+      num_frame: 5
+      device: cuda
+    dstnet_gopro_large:
+      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      cuda_home: /data1/rrj/conda_envs/cuda118-build
+      network_options:
+        num_feat: 64
+      repo: external/DSTNet-main
+      script: basicsr/test.py
+      checkpoint: /data0/rrj/checkpoints/dstnet/GOPRO_Large.pth
+      num_frame: 5
+      device: cuda
+    dstnet_dvd:
+      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      cuda_home: /data1/rrj/conda_envs/cuda118-build
+      repo: external/DSTNet-main
+      script: basicsr/test.py
+      checkpoint: /data0/rrj/checkpoints/dstnet/DVD.pth
+      num_frame: 5
+      device: cuda
+    dstnet_bsd:
+      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      cuda_home: /data1/rrj/conda_envs/cuda118-build
+      repo: external/DSTNet-main
+      script: basicsr/test.py
+      checkpoint: /data0/rrj/checkpoints/dstnet/BSD.pth
+      num_frame: 5
+      device: cuda
+    rainmamba_lwdds:
+      python: /data1/rrj/conda_envs/rainmamba/bin/python
+      cuda_home: /data1/rrj/conda_envs/cuda121-build
+      repo: external/RainMamba-main
+      script: code/LWDDS/tools/test.py
+      checkpoint: /data0/rrj/checkpoints/rainmamba/LWDDS.pth
+      device: cuda
+    rainmamba_vidss:
+      python: /data1/rrj/conda_envs/rainmamba/bin/python
+      cuda_home: /data1/rrj/conda_envs/cuda121-build
+      repo: external/RainMamba-main
+      script: code/RainVIDSS/tools/test.py
+      checkpoint: /data0/rrj/checkpoints/rainmamba/RainVIDSS.pth
+      device: cuda
+    rainmamba_vrds:
+      python: /data1/rrj/conda_envs/rainmamba/bin/python
+      cuda_home: /data1/rrj/conda_envs/cuda121-build
+      repo: external/RainMamba-main
+      script: code/VRDS/tools/test.py
+      checkpoint: /data0/rrj/checkpoints/rainmamba/VRDS.pth
+      device: cuda
+    vimpnet:
+      python: /data1/rrj/conda_envs/rainmamba/bin/python
+      cuda_home: /data1/rrj/conda_envs/cuda121-build
+      repo: external/ViMP-Net-main
+      script: tools/test.py
+      checkpoint: /data0/rrj/checkpoints/vimpnet/model.pth
+      state_key: state_dict
+      device: cuda
+      min_side: 256
+      tile_frames: 5
+      timeout: 1800
+      probe_frames: 5
+      probe_size: 256
+    s2vd_nturain:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/S2VD-main
+      architecture: networks/derain_net.py
+      class_name: DerainNet
+      checkpoint: /data0/rrj/checkpoints/s2vd_nturain/derainer_rho05.pt
+      device: cuda
+      truncate: 24
+      context_frames: 2
+      size_multiple: 2
+      timeout: 900
+      probe_frames: 5
+      probe_size: 64
+      model_kwargs:
+        n_channels: 3
+        upscale_factor: 2
+        n_features: 32
+        n_resblocks: 8
+    gimmvfi_r_arb:
+      python: /data1/rrj/conda_envs/gimmvfi/bin/python
+      cuda_home: /data1/rrj/conda_envs/cuda121-build
+      repo: external/GIMMVFI-main
+      script: src/video_Nx.py
+      config: configs/gimmvfi/gimmvfi_r_arb.yaml
+      checkpoint: /data0/rrj/checkpoints/gimmvfi/gimmvfi_r_arb_lpips.pt
+      raft_weights: /data0/rrj/checkpoints/gimmvfi/raft-things.pth
+      n_interp: 8
+      ds_factor: 1.0
+      device: cuda
+    gimmvfi_f_arb:
+      python: /data1/rrj/conda_envs/gimmvfi/bin/python
+      cuda_home: /data1/rrj/conda_envs/cuda121-build
+      repo: external/GIMMVFI-main
+      script: src/video_Nx.py
+      config: configs/gimmvfi/gimmvfi_f_arb.yaml
+      checkpoint: /data0/rrj/checkpoints/gimmvfi/gimmvfi_f_arb_lpips.pt
+      raft_weights: /data0/rrj/checkpoints/gimmvfi/flowformer_sintel.pth
+      n_interp: 8
+      ds_factor: 1.0
+      device: cuda
+    rqllie_lolv1:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/RQLLIE-main
+      architecture: models/arch/network.py
+      class_name: Network
+      model_kwargs:
+        stage: 2
+        depth: 6
+      pad_multiple: 8
+      checkpoint: /data0/rrj/checkpoints/rqllie/LOLv1.pth
+      device: cuda
+    rqllie_lolv2_real:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/RQLLIE-main
+      architecture: models/arch/network.py
+      class_name: Network
+      model_kwargs:
+        stage: 2
+        depth: 8
+      pad_multiple: 8
+      checkpoint: /data0/rrj/checkpoints/rqllie/LOLv2Real.pth
+      device: cuda
+    rqllie_lolv2_syn:
+      python: /data1/rrj/conda_envs/agentic_video/bin/python
+      repo: external/RQLLIE-main
+      architecture: models/arch/network.py
+      class_name: Network
+      model_kwargs:
+        stage: 2
+        depth: 6
+      pad_multiple: 8
+      checkpoint: /data0/rrj/checkpoints/rqllie/LOLv2Synthetic.pth
+      device: cuda
+inference:
+  save_lossless: true
+  save_intermediates: false
+  temporal_smoothing_defaults:
+    enabled: false
+    mode: gaussian
+    window: 3
+    strength: 0.3
+orchestrator:
+  type: local_restoration
+  planning_scope: local
+  window_frames: 8
+  halo_frames: 2
+  max_tool_calls: null
+  shot_detection:
+    enabled: true
+    threshold: 0.2
+    min_shot_frames: 4
+  adaptive_segmentation:
+    enabled: true
+    observation_frames: 4
+    confirmation_windows: 1
+    min_segment_frames: 4
+    severity_delta: 4
+    refinement_frames: 0
+  coordination:
+    enabled: false
