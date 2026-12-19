@@ -1,0 +1,198 @@
+{
+  "id": "055-test-04-temporal",
+  "input_psnr": 21.910403550479746,
+  "status": "incomplete",
+  "summary": {
+    "execution_mode": "linear",
+    "quality_validated": false,
+    "mode": "model_agents",
+    "status": "incomplete",
+    "initial_plan": [
+      "denoising"
+    ],
+    "plan_source": "local",
+    "task_severities": {
+      "denoising": "low"
+    },
+    "core_range": null,
+    "completed_tasks": [
+      "denoising"
+    ],
+    "infeasible_tasks": [],
+    "task_order": {
+      "policy": "router",
+      "seed": null,
+      "changes_order_only": true,
+      "agenda": [
+        "denoising"
+      ],
+      "planned_order": [
+        "denoising"
+      ],
+      "policy_record": {
+        "policy": "router",
+        "changes_order_only": true,
+        "affects": [
+          "task_order"
+        ],
+        "fixed": [
+          "diagnosis",
+          "task_set",
+          "candidate_tools",
+          "budget",
+          "reflection",
+          "rollback",
+          "reschedule"
+        ],
+        "effective_order": [
+          "denoising"
+        ]
+      },
+      "executed_order": [
+        "denoising"
+      ]
+    },
+    "experience": {
+      "domain": null,
+      "kind": "disabled"
+    },
+    "pending_tasks": [
+      "denoising"
+    ],
+    "trials": [
+      {
+        "round": 1,
+        "task": "denoising",
+        "tool": "vrt_denoise",
+        "availability": {
+          "tool": "vrt_denoise",
+          "status": "ready_unverified",
+          "reason": "Assets found; use --probe to verify model loading"
+        },
+        "seconds": {
+          "tool": 606.0417787330007
+        },
+        "worker_cleanup": {
+          "tool": "vrt_denoise",
+          "pgid": 3319652,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "status": "error",
+        "error_type": "TimeoutExpired",
+        "error": "Command '['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/src/baseline/tools/worker.py', '--name', 'vrt_denoise', '--config', '{\"python\": \"/data1/rrj/conda_envs/agentic_video/bin/python\", \"repo\": \"external/VRT-main\", \"script\": \"main_test_vrt.py\", \"task\": \"008_VRT_videodenoising_DAVIS\", \"sigma\": 10, \"checkpoint\": \"/data0/rrj/checkpoints/vrt/008_videodenoising_DAVIS.pth\", \"spynet_checkpoint\": \"/data0/rrj/checkpoints/vrt/spynet_sintel_final.pth\", \"probe_size\": 72, \"device\": \"cuda\"}', '--input', '/tmp/baseline-local-oq04lioq/input', '--output', '/tmp/baseline-local-oq04lioq/output']' timed out after 600 seconds"
+      },
+      {
+        "round": 1,
+        "task": "denoising",
+        "tool": "rvrt_denoise_davis",
+        "availability": {
+          "tool": "rvrt_denoise_davis",
+          "status": "ready_unverified",
+          "reason": "Assets found; use --probe to verify model loading"
+        },
+        "seconds": {
+          "tool": 115.07246630200098,
+          "assessor": 0.4844953040010296
+        },
+        "worker_cleanup": {
+          "tool": "rvrt_denoise_davis",
+          "pgid": 3349634,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "input_fps": 24.0,
+        "output_fps": 24.0,
+        "status": "assessment_error",
+        "error_type": "FileNotFoundError"
+      }
+    ],
+    "evaluations": [
+      [
+        [
+          "noise",
+          "low"
+        ],
+        [
+          "compression",
+          "none"
+        ],
+        [
+          "blur",
+          "none"
+        ],
+        [
+          "dark",
+          "none"
+        ],
+        [
+          "low resolution",
+          "none"
+        ],
+        [
+          "low frame rate",
+          "none"
+        ],
+        [
+          "rain",
+          "none"
+        ],
+        [
+          "haze",
+          "none"
+        ]
+      ]
+    ],
+    "frame_count": 100,
+    "fps": 24.0,
+    "input_fps": 24.0,
+    "input_frame_count": 100,
+    "endpoint_span_seconds": 4.125,
+    "identifier_schema": "video8",
+    "closed_loop_protocol": "engineering",
+    "protocol_resolution": {
+      "protocol": "engineering",
+      "acceptance": "identifier",
+      "execution_mode": "linear",
+      "with_rollback": false,
+      "with_reschedule": false,
+      "rollback_recovers_best": true
+    },
+    "state_transitions": [],
+    "budget": null,
+    "budget_exhausted": false,
+    "call_counts": {
+      "identifier": 1,
+      "router": 1,
+      "router_schedule": 1,
+      "assessor": 1
+    },
+    "router_cost": {
+      "schedule_calls": 1,
+      "reschedule_calls": 0,
+      "backend_calls": 0,
+      "http_attempts": 0,
+      "model_turns": 0,
+      "usage_responses": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "timing": {
+      "total_seconds": 723.702631431006,
+      "stages": {
+        "identifier_initial": 2.101976010002545,
+        "router": 3.4996999602299184e-05,
+        "tool": 721.1142450350017,
+        "assessor": 0.4844953040010296
+      },
+      "includes_lazy_model_load": true,
+      "clock": "wall_perf_counter"
+    }
+  },
+  "psnr": 22.928480081539018,
+  "seconds": 724.1709531160013
+}

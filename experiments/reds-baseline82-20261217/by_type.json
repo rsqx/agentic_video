@@ -1,0 +1,58 @@
+{
+  "blur": {
+    "count": 25,
+    "scored": 25,
+    "mean_db": 3.0626493960527843,
+    "worse": 4,
+    "no_plan": 2
+  },
+  "compression": {
+    "count": 28,
+    "scored": 28,
+    "mean_db": 3.2590059700805574,
+    "worse": 1,
+    "no_plan": 3
+  },
+  "dark": {
+    "count": 23,
+    "scored": 23,
+    "mean_db": 6.2863788644359415,
+    "worse": 1,
+    "no_plan": 0
+  },
+  "haze": {
+    "count": 26,
+    "scored": 26,
+    "mean_db": 3.565171139865595,
+    "worse": 4,
+    "no_plan": 0
+  },
+  "low frame rate": {
+    "count": 23,
+    "scored": 23,
+    "mean_db": 1.7331349252828843,
+    "worse": 1,
+    "no_plan": 1
+  },
+  "low resolution": {
+    "count": 25,
+    "scored": 25,
+    "mean_db": 1.4101298599395047,
+    "worse": 4,
+    "no_plan": 1
+  },
+  "noise": {
+    "count": 26,
+    "scored": 26,
+    "mean_db": 2.4605910186997906,
+    "worse": 3,
+    "no_plan": 2
+  },
+  "rain": {
+    "count": 26,
+    "scored": 26,
+    "mean_db": 2.6835104826396186,
+    "worse": 4,
+    "no_plan": 1
+  }
+}

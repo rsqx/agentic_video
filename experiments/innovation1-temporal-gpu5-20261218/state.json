@@ -1,12 +1,6 @@
 {
-  "stage": "waiting_previous",
-  "pid": 186436,
-  "time": "Fri Dec 18 18:14:58 2026",
-  "previous": {
-    "stage": "cancelled",
-    "time": "Fri Dec 18 16:48:29 2026",
-    "pid": 169942,
-    "records": 4,
-    "reason": "user cancelled queue"
-  }
+  "stage": "waiting_gpu5",
+  "pid": 1202133,
+  "time": "Sat Dec 19 06:33:38 2026",
+  "group": "B"
 }

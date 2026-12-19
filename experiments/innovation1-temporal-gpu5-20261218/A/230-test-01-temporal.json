@@ -1,0 +1,219 @@
+{
+  "id": "230-test-01-temporal",
+  "input_psnr": 20.558956856608894,
+  "status": "incomplete",
+  "summary": {
+    "execution_mode": "linear",
+    "quality_validated": false,
+    "mode": "model_agents",
+    "status": "incomplete",
+    "initial_plan": [
+      "deraining",
+      "dehazing"
+    ],
+    "plan_source": "local",
+    "task_severities": {
+      "deraining": "low",
+      "dehazing": "low"
+    },
+    "core_range": null,
+    "completed_tasks": [
+      "deraining",
+      "dehazing"
+    ],
+    "infeasible_tasks": [],
+    "task_order": {
+      "policy": "router",
+      "seed": null,
+      "changes_order_only": true,
+      "agenda": [
+        "deraining",
+        "dehazing"
+      ],
+      "planned_order": [
+        "deraining",
+        "dehazing"
+      ],
+      "policy_record": {
+        "policy": "router",
+        "changes_order_only": true,
+        "affects": [
+          "task_order"
+        ],
+        "fixed": [
+          "diagnosis",
+          "task_set",
+          "candidate_tools",
+          "budget",
+          "reflection",
+          "rollback",
+          "reschedule"
+        ],
+        "effective_order": [
+          "deraining",
+          "dehazing"
+        ]
+      },
+      "executed_order": [
+        "deraining",
+        "dehazing"
+      ]
+    },
+    "experience": {
+      "domain": null,
+      "kind": "disabled"
+    },
+    "pending_tasks": [
+      "deraining",
+      "dehazing"
+    ],
+    "trials": [
+      {
+        "round": 1,
+        "task": "deraining",
+        "tool": "s2vd_nturain",
+        "availability": {
+          "tool": "s2vd_nturain",
+          "status": "ready_unverified",
+          "reason": "Assets found; use --probe to verify model loading"
+        },
+        "seconds": {
+          "tool": 21.429231888003414,
+          "assessor": 0.5180710760032525
+        },
+        "worker_cleanup": {
+          "tool": "s2vd_nturain",
+          "pgid": 3493576,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "input_fps": 24.0,
+        "output_fps": 24.0,
+        "status": "assessment_error",
+        "error_type": "FileNotFoundError"
+      },
+      {
+        "round": 2,
+        "task": "dehazing",
+        "tool": "mapnet",
+        "availability": {
+          "tool": "mapnet",
+          "status": "unavailable",
+          "reason": "python: /data1/rrj/conda_envs/video-legacy/bin/python"
+        },
+        "status": "unavailable"
+      },
+      {
+        "round": 2,
+        "task": "dehazing",
+        "tool": "dehazeformer",
+        "availability": {
+          "tool": "dehazeformer",
+          "status": "ready_unverified",
+          "reason": "Assets found; use --probe to verify model loading"
+        },
+        "seconds": {
+          "tool": 45.58657748599944,
+          "assessor": 0.5719910129992059
+        },
+        "worker_cleanup": {
+          "tool": "dehazeformer",
+          "pgid": 3495166,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "input_fps": 24.0,
+        "output_fps": 24.0,
+        "status": "assessment_error",
+        "error_type": "FileNotFoundError"
+      }
+    ],
+    "evaluations": [
+      [
+        [
+          "noise",
+          "none"
+        ],
+        [
+          "compression",
+          "none"
+        ],
+        [
+          "blur",
+          "none"
+        ],
+        [
+          "dark",
+          "none"
+        ],
+        [
+          "low resolution",
+          "none"
+        ],
+        [
+          "low frame rate",
+          "none"
+        ],
+        [
+          "rain",
+          "low"
+        ],
+        [
+          "haze",
+          "low"
+        ]
+      ]
+    ],
+    "frame_count": 100,
+    "fps": 24.0,
+    "input_fps": 24.0,
+    "input_frame_count": 100,
+    "endpoint_span_seconds": 4.125,
+    "identifier_schema": "video8",
+    "closed_loop_protocol": "engineering",
+    "protocol_resolution": {
+      "protocol": "engineering",
+      "acceptance": "identifier",
+      "execution_mode": "linear",
+      "with_rollback": false,
+      "with_reschedule": false,
+      "rollback_recovers_best": true
+    },
+    "state_transitions": [],
+    "budget": null,
+    "budget_exhausted": false,
+    "call_counts": {
+      "identifier": 1,
+      "router": 1,
+      "router_schedule": 1,
+      "assessor": 2
+    },
+    "router_cost": {
+      "schedule_calls": 1,
+      "reschedule_calls": 0,
+      "backend_calls": 0,
+      "http_attempts": 0,
+      "model_turns": 0,
+      "usage_responses": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "timing": {
+      "total_seconds": 70.21043151499907,
+      "stages": {
+        "identifier_initial": 2.101515616996039,
+        "router": 4.9613998271524906e-05,
+        "tool": 67.01580937400286,
+        "assessor": 1.0900620890024584
+      },
+      "includes_lazy_model_load": true,
+      "clock": "wall_perf_counter"
+    }
+  },
+  "psnr": 20.408449823025865,
+  "seconds": 70.73169533900364
+}

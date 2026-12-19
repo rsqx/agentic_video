@@ -3,6 +3,7 @@ import os,sys,json,time,fcntl,subprocess,statistics,traceback
 gpu='GPU-719f554c-85eb-0c60-6eff-2f9f059a9a71'
 os.environ['CUDA_VISIBLE_DEVICES']=gpu
 out=Path(__file__).resolve().parent
+sys.path[:]=[x for x in sys.path if Path(x).resolve()!=out]
 root=out.parents[1]
 os.chdir(root)
 sys.path.insert(0,str(root/'scripts/run'))
@@ -64,7 +65,7 @@ def aggregate(done):
 def idle():
     def query(q):
         return subprocess.check_output(['nvidia-smi','-i','5','--query-'+q,'--format=csv,noheader,nounits'],text=True,timeout=15).strip()
-    try:return query('gpu=uuid')==gpu and not query('compute-apps=pid') and int(query('gpu=memory.free'))>=40000
+    try:return query('gpu=uuid')==gpu and int(query('gpu=memory.free'))>=30000
     except subprocess.SubprocessError:return False
 if '--worker' in sys.argv:
     worker(sys.argv[-1])
@@ -81,7 +82,7 @@ if '--check' in sys.argv:sys.exit()
 try:
     while True:
         prior=json.loads((prev/'state.json').read_text())
-        if prior['stage'] in ('complete','failed'):break
+        if prior['stage'] in ('complete','failed','cancelled'):break
         state('waiting_previous',previous=prior)
         time.sleep(30)
     done=[]

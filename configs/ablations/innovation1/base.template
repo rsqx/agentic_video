@@ -48,9 +48,9 @@ agents:
     spatial_encoder: clip
     spatial_model_path: /data0/rrj/models/assessor/clip-vit-base-patch32-vision
     motion_model_path: /data0/rrj/models/assessor/slowfast-r50-features.ts
-    regression_checkpoint: checkpoints/assessor_regression.pt
-    lora_path: null
-    spatial_lora_path: null
+    regression_checkpoint: /data1/rrj/code/agentic_video/experiments/assessor-finevd-run4-cosine/epoch-021/assessor_regression.pt
+    lora_path: /data1/rrj/code/agentic_video/experiments/assessor-finevd-run4-cosine/epoch-021/language_adapter
+    spatial_lora_path: /data1/rrj/code/agentic_video/experiments/assessor-finevd-run4-cosine/epoch-021/spatial_adapter
     device: cuda
     dtype: bfloat16
     trust_remote_code: true
