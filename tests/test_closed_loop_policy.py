@@ -499,3 +499,359 @@ def test_production_config_recovers_on_any_strict_gain():
     """The shipped config is the measured policy, not the historical default."""
     cfg = load_config(ROOT / "configs/moa_vr.yaml")
     assert cfg["agents"]["router"]["recovery_min_gain"] == 0
+
+
+def test_partial_recovery_rediagnoses_retained_frames_and_keeps_capped_task_pending():
+    from baseline.orchestrator.factory import build_loop
+
+    cfg = _cfg(with_reschedule=True, rollback_recovers_best=True)
+    cfg["agents"]["assessor"]["type"] = "internlm_local"
+    cfg["orchestrator"] = {"reflection_policy": {"audit_risk": True, "post_commit": True}}
+
+    class Gain:
+        tool_name = "gain"
+
+        def run(self, frames):
+            return [image + 30 for image in frames]
+
+    class Probe:
+        seen = []
+
+        def evaluate(self, frames, **kwargs):
+            value = int(frames[0][0, 0, 0])
+            self.seen.append(value)
+            return [[("dark", "high" if value == 20 else "medium")]]
+
+    probe = Probe()
+    loop = build_loop(cfg, identifier=probe, assessor=Stub(["low"]),
+                      toolbox={"brightening": [Gain()]})
+    result = loop.restore_frames([np.full((16, 24, 3), 20, np.uint8)] * 4, 24)
+    assert probe.seen == [20, 50, 20, 50]
+    assert result.summary["status"] == "incomplete"
+    assert result.summary["pending_tasks"] == ["brightening"]
+    trial, = result.summary["trials"]
+    assert trial["retained_action"] == "recover_best"
+    assert trial["version_after"] == 1
+    assert trial["risk"]["target_gain_levels"] == 1
+    assert result.summary["state_transitions"][-1]["blocked_by_commit_cap"] == ["brightening"]
+
+
+def test_audit_preserves_decisions_and_ignores_halo(tmp_path):
+    from baseline.orchestrator.factory import build_loop
+
+    class HaloFlash:
+        tool_name = "halo_flash"
+
+        def run(self, frames):
+            return [frames[0] + 80, *frames[1:]]
+
+    frames = [np.full((16, 24, 3), 30, np.uint8)] * 5
+    runs = []
+    for enabled in (False, True):
+        cfg = _cfg()
+        cfg["agents"]["assessor"]["type"] = "internlm_local"
+        cfg["orchestrator"] = {"reflection_policy": {"audit_risk": enabled}}
+        cfg["inference"]["save_intermediates"] = True
+        loop = build_loop(cfg, identifier=Identify([[("noise", "high")], [("noise", "none")]]),
+                          assessor=Stub(["low"]), toolbox={"denoising": [HaloFlash()]})
+        runs.append(loop.restore_frames(frames, 24, work=tmp_path, core_range=(1, 5)))
+    assert runs[0].summary["state_transitions"] == runs[1].summary["state_transitions"]
+    assert runs[0].summary["call_counts"] == runs[1].summary["call_counts"]
+    np.testing.assert_array_equal(runs[0].frames, runs[1].frames)
+    trial, = runs[1].summary["trials"]
+    assert trial["risk"]["temporal_risk"] == 0
+    assert trial["risk"]["valid_pairs"] == 3
+    assert trial["retained_action"] == "accepted"
+
+
+def test_risk_distinguishes_gain_flicker_blur_and_unknown():
+    from baseline.orchestrator.reflection.risk import measure
+
+    image = np.full((64, 96, 3), 30, np.uint8)
+    image[:, 30:65] = 100
+    source = [image] * 5
+    assert measure(source, [image * 2] * 5)["temporal_risk"] == 0
+    assert measure(source, [image, image * 2, image, image, image])["temporal_p95"] > 0
+    assert measure(source, [np.full_like(image, 50)] * 5)["content_risk"] > 0.9
+    assert measure(source, source[:1])["status"] == "geometry_changed"
+    assert measure(source[:1], source[:1])["temporal_risk"] is None
+    cut = [image, image + 120]
+    assert measure(cut, cut)["status"] == "no_valid_pairs"
+
+
+def test_feedback_restored_after_failed_replan(monkeypatch):
+    cfg = _cfg(with_reschedule=True, rollback_recovers_best=False)
+    cfg["orchestrator"] = {"reflection_policy": {"failure_feedback": True}}
+    loop = _loop(cfg, identifier=Identify([[("noise", "high")]]))
+    previous = getattr(loop.router, "failure_feedback", False)
+
+    def fail(**kwargs):
+        assert loop.router.failure_feedback is True
+        raise RuntimeError("router unavailable")
+
+    monkeypatch.setattr(loop.router, "reschedule", fail)
+    with pytest.raises(RuntimeError, match="router unavailable"):
+        loop.restore_frames([np.full((16, 24, 3), 20, np.uint8)] * 4, 24)
+    assert loop.router.failure_feedback == previous
+
+
+def _decision_run(tools, policy, *, initial="high", cap=3):
+    from baseline.orchestrator.factory import build_loop
+    from baseline.orchestrator.budget import ToolBudget
+
+    cfg = _cfg(with_reschedule=True, rollback_recovers_best=True)
+    cfg["agents"]["assessor"]["type"] = "internlm_local"
+    cfg["orchestrator"] = {"reflection_policy": {"max_task_commits": cap, **policy}}
+
+    class Probe:
+        def evaluate(self, frames, **kwargs):
+            value = int(frames[0][0, 0, 0])
+            severity = {20: initial, 30: "medium", 40: "low", 50: "none"}[value]
+            return [[("dark", severity)]]
+
+    loop = build_loop(cfg, identifier=Probe(), assessor=Stub(["low"]),
+                      toolbox={"brightening": tools})
+    return loop.restore_frames([np.full((32, 48, 3), 20, np.uint8)] * 4, 24,
+                               budget=ToolBudget(8))
+
+
+class _Candidate:
+    def __init__(self, name, value, flash=False):
+        self.tool_name = name
+        self.value = value
+        self.flash = flash
+
+    def run(self, frames):
+        result = [np.full_like(frame, self.value) for frame in frames]
+        if self.flash:
+            result[1] += 30
+        return result
+
+
+def test_risk_rejects_flicker_then_walks_ranking():
+    policy = {"risk_gate": True, "risk_limits": {"temporal_p95": 0.1}}
+    result = _decision_run([_Candidate("flash", 50, True), _Candidate("safe", 50)], policy)
+    bad, good = result.summary["trials"]
+    assert bad["risk_rejections"] == ["temporal_p95"]
+    assert bad["status"] == "rejected" and not bad["retained"]
+    assert good["retained_action"] == "accepted"
+    assert np.all(np.stack(result.frames) == 50)
+
+
+@pytest.mark.parametrize("partial", [False, True])
+def test_recovery_cannot_reintroduce_risky_candidate(partial):
+    result = _decision_run([_Candidate("flash", 40, True)], {
+        "risk_gate": True, "partial_recovery": partial, "risk_limits": {"temporal_risk": 0.1}})
+    assert result.summary["state_transitions"][0]["action"] == "rollback"
+    assert np.all(np.stack(result.frames) == 20)
+
+
+def test_partial_selects_largest_verified_gain_and_preserves_unresolved_task():
+    policy = {"risk_gate": True, "partial_recovery": True,
+              "risk_limits": {"temporal_risk": 0.1}}
+    result = _decision_run([_Candidate("slight", 30), _Candidate("better", 40)], policy, cap=1)
+    first, second = result.summary["trials"]
+    assert not first["retained"]
+    assert second["retained_action"] == "recover_best"
+    assert result.summary["pending_tasks"] == ["brightening"]
+    assert result.summary["status"] == "incomplete"
+    assert np.all(np.stack(result.frames) == 40)
+
+
+def test_low_gain_stops_before_next_tool_without_claiming_completion():
+    policy = {"early_stop": True, "min_gain_levels": 2, "patience": 1, "post_commit": True}
+    result = _decision_run([_Candidate("slight", 30)], policy)
+    assert result.summary["budget"]["used"] == 1
+    assert result.summary["state_transitions"][-1]["reason"] == "low_marginal_gain"
+    assert result.summary["pending_tasks"] == ["brightening"]
+    assert result.summary["status"] == "incomplete"
+    assert np.all(np.stack(result.frames) == 30)
+
+
+def _lookahead_run(tmp_path, repair, *, limit=2, safe_alternative=False, gate=True):
+    from baseline.orchestrator.factory import build_loop
+    from baseline.orchestrator.budget import ToolBudget
+
+    cfg = _cfg(with_reschedule=False, rollback_recovers_best=True)
+    cfg["agents"]["assessor"]["type"] = "internlm_local"
+    cfg["inference"]["save_intermediates"] = True
+    cfg["orchestrator"] = {"reflection_policy": {
+        "risk_gate": gate, "lookahead": True, "partial_recovery": True,
+        "early_stop": True, "risk_limits": {"temporal_p95": 0.1}}}
+
+    class Diagnostic:
+        def evaluate(self, frames, **kwargs):
+            value = int(frames[0][0, 0, 0])
+            dark, noise = {20: ("high", "none"), 50: ("none", "high"),
+                           60: ("none", "none"), 70: ("medium", "none"),
+                           80: ("none", "low")}[value]
+            return [[("dark", dark), ("noise", noise)]]
+
+    tools = {"brightening": [_Candidate("gain", 50)]}
+    if safe_alternative:
+        tools["brightening"].append(_Candidate("safe", 60))
+    if repair:
+        tools["denoising"] = [repair]
+    loop = build_loop(cfg, identifier=Diagnostic(), assessor=Stub(["low"]), toolbox=tools)
+    return loop.restore_frames([np.full((32, 48, 3), 20, np.uint8)] * 4, 24,
+                               work=tmp_path, budget=ToolBudget(limit))
+
+
+def test_lookahead_commits_only_final_state(tmp_path):
+    result = _lookahead_run(tmp_path, _Candidate("denoise", 60))
+    parent, child = result.summary["trials"]
+    assert result.summary["budget"]["used"] == result.summary["tool_calls"] == 2
+    assert not parent["retained"] and child["retained"]
+    assert child["lookahead"]["repair_task"] == "denoising"
+    assert child["version_before"] == 0 and child["version_after"] == 1
+    assert result.summary["status"] == "complete"
+    assert result.summary["completed_tasks"] == ["brightening"]
+    assert child["round_before"] == parent["round_before"]
+    assert (tmp_path / child["candidate_frames"]["path"]).is_file()
+    assert np.all(np.stack(result.frames) == 60)
+
+
+@pytest.mark.parametrize("value,flash,reason", [
+    (70, False, "lost_target_gain"), (80, False, "side_effect"), (60, True, "temporal_p95")])
+def test_failed_lookahead_keeps_input_even_with_recovery(tmp_path, value, flash, reason):
+    result = _lookahead_run(tmp_path, _Candidate("denoise", value, flash))
+    assert reason in result.summary["trials"][-1]["risk_rejections"]
+    assert result.summary["state_transitions"][0]["action"] == "rollback"
+    assert result.summary["budget"]["used"] == 2
+    assert np.all(np.stack(result.frames) == 20)
+
+
+def test_lookahead_no_budget_or_no_tool(tmp_path):
+    for repair, limit in [(_Candidate("denoise", 60), 1), (None, 2)]:
+        result = _lookahead_run(tmp_path, repair, limit=limit)
+        assert result.summary["budget"]["used"] == 1
+        assert result.summary["pending_tasks"] == ["brightening"]
+        assert not result.summary["trials"][0]["retained"]
+        assert result.summary["budget_exhausted"] == (limit == 1)
+        assert np.all(np.stack(result.frames) == 20)
+
+
+def test_existing_safe_candidate_avoids_speculative_call(tmp_path):
+    result = _lookahead_run(tmp_path, _Candidate("unused", 60), limit=3, safe_alternative=True)
+    assert result.summary["tool_calls"] == 2
+    assert result.summary["trials"][-1]["tool"] == "safe"
+    assert result.summary["trials"][-1]["retained"]
+
+
+def test_speculative_failure_is_isolated_and_charged(tmp_path):
+    class Broken:
+        tool_name = "broken"
+
+        def run(self, frames):
+            frames[0][:] = 255
+            raise RuntimeError("worker failed")
+
+    result = _lookahead_run(tmp_path, Broken())
+    assert result.summary["trials"][-1]["status"] == "error"
+    assert result.summary["budget"]["used"] == 2
+    assert np.all(np.stack(result.frames) == 20)
+
+
+def test_color_and_motion_evidence_require_correspondence():
+    from baseline.orchestrator.reflection.risk import measure
+    rng = np.random.default_rng(42)
+    gray = rng.integers(40, 160, (64, 96), dtype=np.uint8)
+    frame = np.repeat(gray[..., None], 3, axis=2)
+    shifted = frame.copy()
+    shifted[:, :, 0] += 40
+    report = measure([frame, frame], [frame, shifted])
+    assert report["color_risk"] > 0.01
+    assert measure([frame, frame], [frame, frame])["motion_risk"] == 0
+    moved = np.roll(frame, 3, axis=1)
+    assert measure([frame, frame], [frame, moved])["motion_risk"] > 0.005
+
+
+def test_technical_failure_does_not_count_as_stagnation():
+    from collections import Counter
+    from baseline.orchestrator.reflection.stopping import stop_evidence
+
+    attempts = [{"status": "rejected", "task": "brightening"},
+                {"status": "error", "lookahead": {"repair_task": "denoising"}}]
+    assert stop_evidence(Counter(), attempts, ["brightening"], {"patience": 1}) is None
+
+
+def test_joint_window_reuse_lookahead_and_shared_budget():
+    from baseline.orchestrator.factory import build_loop
+
+    class Probe:
+        def evaluate(self, frames, **kwargs):
+            value = int(frames[0][0, 0, 0])
+            dark, noise = {20: ("high", "none"), 50: ("none", "high"),
+                           60: ("none", "none")}[value]
+            return [[("dark", dark), ("noise", noise)]]
+
+    cfg = _cfg(with_reschedule=False, rollback_recovers_best=True)
+    cfg["agents"]["assessor"]["type"] = "internlm_local"
+    cfg["orchestrator"] = {
+        "type": "local_restoration", "window_frames": 4, "halo_frames": 1,
+        "planning_scope": "state_change", "coordination": {"enabled": True},
+        "max_tool_calls": 4, "reflection_policy": {
+            "risk_gate": True, "risk_limits": {"temporal_p95": 0.1},
+            "cumulative_limits": {"color_risk": 0.01}, "lookahead": True,
+            "repair_priors": {"gain": {"bad": 0.1, "good": 1.0}},
+            "post_commit": True, "early_stop": True, "partial_recovery": True}}
+    loop = build_loop(cfg, identifier=Probe(), assessor=Stub(["low"]),
+                      toolbox={"brightening": [_Candidate("gain", 50)],
+                               "denoising": [_Candidate("bad", 50), _Candidate("good", 60)]})
+    result = loop.restore_frames([np.full((32, 48, 3), 20, np.uint8)] * 8, 24)
+    summary = result.summary
+    assert summary["status"] == "complete"
+    assert summary["budget"]["used"] == summary["cost"]["tool_calls"] == 4
+    assert [w["budget_used"] for w in summary["windows"]] == [2, 2]
+    assert summary["windows"][1]["plan_source"] == "state_change"
+    assert [t["tool"] for t in summary["trials"]] == ["gain", "good"] * 2
+    assert [t["version_before"] for t in summary["trials"]] == [0] * 4
+    assert all(w["reflection_decisions"]["lookahead_calls"] == 1 for w in summary["windows"])
+    assert np.all(np.stack(result.frames) == 60)
+
+
+def test_cumulative_color_risk_prevents_small_successive_losses():
+    from baseline.orchestrator.factory import build_loop
+
+    class ColorChange:
+        tool_name = "shift"
+
+        def run(self, frames):
+            output = [f.copy() for f in frames]
+            output[1][..., 0] += 20
+            return output
+
+    class ColorProbe:
+        def evaluate(self, frames, **kwargs):
+            value = int(frames[1][0, 0, 0])
+            level = {50: "high", 70: "medium", 90: "none"}[value]
+            return [[("dark", level)]]
+
+    cfg = _cfg(with_reschedule=False, rollback_recovers_best=True)
+    cfg["agents"]["assessor"]["type"] = "internlm_local"
+    cfg["orchestrator"] = {"reflection_policy": {
+        "risk_gate": True, "partial_recovery": True, "max_task_commits": 3,
+        "risk_limits": {"color_risk": 0.02}, "cumulative_limits": {"color_risk": 0.02}}}
+    loop = build_loop(cfg, identifier=ColorProbe(), assessor=Stub(["low"]),
+                      toolbox={"brightening": [ColorChange()]})
+    result = loop.restore_frames([np.full((64, 96, 3), 50, np.uint8)] * 4, 24)
+    first, second = result.summary["trials"]
+    assert first["retained_action"] == "recover_best"
+    assert second["risk_rejections"] == ["cumulative_color_risk"]
+    assert not second["retained"] and result.frames[1][0, 0, 0] == 70
+
+
+def test_low_gain_requires_evidence_for_each_pending_task():
+    from collections import Counter
+    from baseline.orchestrator.reflection.stopping import stop_evidence
+
+    policy = {"patience": 1, "cost_per_call": 0.5}
+    streaks = Counter()
+    pending = ["denoising", "brightening"]
+    for task in pending:
+        trial = {"task": task, "status": "rejected", "retained": True,
+                 "risk": {"target_gain_levels": 1}, "seconds": {"tool": 0.1}}
+        stop = stop_evidence(streaks, [trial], pending, policy)
+        if task == "denoising":
+            assert stop is None
+    assert stop["net_gain_levels"] == 0.5

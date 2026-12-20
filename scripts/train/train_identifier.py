@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=Path(__file__).resolve().parents[2]/"configs/train_identifier.yaml")
+    parser.add_argument("--config", type=Path, default=Path(__file__).resolve().parents[2]/"configs/train_identifier_reds_v4_train14.yaml")
     parser.add_argument("--output-dir")
     parser.add_argument("--resume", help="Resume from a completed epoch checkpoint directory")
     parser.add_argument("--epochs", type=int)

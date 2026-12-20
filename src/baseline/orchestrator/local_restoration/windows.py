@@ -21,7 +21,6 @@ IMPLEMENTED_SCOPES = ("global", "local", "state_change")
 STATE_CHANGE_KEYS = ("severity_delta", "use_severity_rule", "severity_direction",
                      "router_context", "adaptive_trigger", "post_commit", "failure_feedback",
                      "max_task_commits", "paired_experience_path")
-REFLECTION_POLICY_KEYS = ("post_commit", "failure_feedback", "max_task_commits")
 
 
 @dataclass(frozen=True)
@@ -330,21 +329,9 @@ def validate_settings(settings):
             if (not router_context or not isinstance(block["paired_experience_path"], str)
                     or not block["paired_experience_path"].strip()):
                 raise ValueError("paired_experience_path requires router_context and a string path")
-    reflection_policy = settings.get("reflection_policy", {})
-    if not isinstance(reflection_policy, dict):
-        raise ValueError("reflection_policy must be a mapping")
-    extra = sorted(set(reflection_policy) - set(REFLECTION_POLICY_KEYS))
-    if extra:
-        raise ValueError(f"Unknown reflection_policy settings: {extra}")
-    for key in ("post_commit", "failure_feedback"):
-        if type(reflection_policy.get(key, False)) is not bool:
-            raise ValueError(f"reflection_policy.{key} must be a boolean")
-    # Legacy state_change keys are still readable. New keys win individually.
-    reflection_policy = {**{k: v for k, v in (block or {}).items()
-                            if k in REFLECTION_POLICY_KEYS}, **reflection_policy}
+    from ..reflection import resolve_policy
+    reflection_policy = resolve_policy(settings)
     max_task_commits = reflection_policy.get("max_task_commits", 1)
-    if type(max_task_commits) is not int or max_task_commits < 1:
-        raise ValueError("reflection_policy.max_task_commits must be a positive integer")
     max_tool_calls = settings.get("max_tool_calls")
     if max_tool_calls is not None and (
             isinstance(max_tool_calls, bool) or not isinstance(max_tool_calls, int)

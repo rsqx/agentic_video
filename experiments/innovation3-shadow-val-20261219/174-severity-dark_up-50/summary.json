@@ -1,0 +1,823 @@
+{
+  "execution_mode": "reflection",
+  "quality_validated": false,
+  "mode": "stub_agents",
+  "status": "incomplete",
+  "initial_plan": [
+    "brightening",
+    "denoising"
+  ],
+  "plan_source": "local",
+  "task_severities": {
+    "brightening": "medium",
+    "denoising": "medium"
+  },
+  "core_range": null,
+  "completed_tasks": [
+    "denoising"
+  ],
+  "infeasible_tasks": [],
+  "task_order": {
+    "policy": "router",
+    "seed": null,
+    "changes_order_only": true,
+    "agenda": [
+      "brightening",
+      "denoising"
+    ],
+    "planned_order": [
+      "brightening",
+      "denoising"
+    ],
+    "policy_record": {
+      "policy": "router",
+      "changes_order_only": true,
+      "affects": [
+        "task_order"
+      ],
+      "fixed": [
+        "diagnosis",
+        "task_set",
+        "candidate_tools",
+        "budget",
+        "reflection",
+        "rollback",
+        "reschedule"
+      ],
+      "effective_order": [
+        "brightening",
+        "denoising"
+      ]
+    },
+    "executed_order": [
+      "denoising"
+    ]
+  },
+  "experience": {
+    "domain": null,
+    "kind": "disabled"
+  },
+  "pending_tasks": [
+    "brightening"
+  ],
+  "trials": [
+    {
+      "round": 1,
+      "task": "brightening",
+      "tool": "proxy_clip_gain",
+      "seconds": {
+        "tool": 0.17666183300025295,
+        "risk_audit": 0.08972240900038742,
+        "assessor": 0.1276253490068484,
+        "identifier_verification": 0.12936144199920818
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "candidate_frames": {
+        "path": "candidates/round_1_brightening_proxy_clip_gain.npz",
+        "sha256": "b14ab0fa76662581c53b156850482a5a03eb062e3da963ef26ecc1f8bd6b7bb8",
+        "frame_count": 10,
+        "dtype": "uint8"
+      },
+      "risk": {
+        "temporal_risk": 0.005351891999857293,
+        "temporal_p95": 0.006017028540372849,
+        "content_risk": 0.015583238874872526,
+        "valid_pairs": 9,
+        "alignment_coverage": 0.9729636863425927,
+        "total_pairs": 9,
+        "skipped": {},
+        "status": "measured",
+        "target_gain_levels": 0,
+        "compared_categories": [
+          "dark",
+          "noise"
+        ],
+        "worsened": []
+      },
+      "assessment": {
+        "raw_score": 67.41094384765626,
+        "quality_0_100": 67.41094384765626,
+        "severity": "very low"
+      },
+      "status": "rejected",
+      "rank": 1,
+      "selected": false,
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "medium"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "medium"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "medium"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "medium"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "medium"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "medium"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "medium"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "medium"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "medium"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "medium"
+          ]
+        ]
+      ],
+      "severity": "medium",
+      "decision_source": "identifier",
+      "identifier_severity": "medium",
+      "round_before": {
+        "path": "round_1_before.npz",
+        "role": "round_input",
+        "sha256": "acd4ccbbb9e7a91a5d7765f390acbb2c7af4e9e4655a42d964b9f2fd8e839b03",
+        "frame_count": 10,
+        "shape": [
+          720,
+          1280,
+          3
+        ],
+        "fps": 24.0,
+        "state_version": 0,
+        "dtype": "uint8"
+      },
+      "version_before": 0,
+      "retained": false,
+      "marginal_delta": {
+        "psnr": 3.9745822450907244,
+        "ssim": 0.1312816527719844
+      },
+      "marginal_verdict": "improved",
+      "finding": "rejected_but_marginal_improved"
+    },
+    {
+      "round": 2,
+      "task": "denoising",
+      "tool": "proxy_bilateral",
+      "seconds": {
+        "tool": 0.17991868099488784,
+        "risk_audit": 0.09073528699809685,
+        "assessor": 0.10409326400258578,
+        "identifier_verification": 0.10750358299992513
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "candidate_frames": {
+        "path": "candidates/round_2_denoising_proxy_bilateral.npz",
+        "sha256": "8d3b12837ac0ec1dd2c5365c29bb74c907cd18a4c1fa1d828724775ec2b37999",
+        "frame_count": 10,
+        "dtype": "uint8"
+      },
+      "risk": {
+        "temporal_risk": 0.005149780876106686,
+        "temporal_p95": 0.006360653322190046,
+        "content_risk": 0.010890483338799741,
+        "valid_pairs": 9,
+        "alignment_coverage": 0.9729636863425927,
+        "total_pairs": 9,
+        "skipped": {},
+        "status": "measured",
+        "target_gain_levels": 2,
+        "compared_categories": [
+          "dark",
+          "noise"
+        ],
+        "worsened": []
+      },
+      "assessment": {
+        "raw_score": 57.523989203559026,
+        "quality_0_100": 57.523989203559026,
+        "severity": "very low"
+      },
+      "status": "accepted",
+      "rank": 1,
+      "selected": true,
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ]
+      ],
+      "severity": "very low",
+      "decision_source": "identifier",
+      "identifier_severity": "very low",
+      "round_before": {
+        "path": "round_2_before.npz",
+        "role": "round_input",
+        "sha256": "acd4ccbbb9e7a91a5d7765f390acbb2c7af4e9e4655a42d964b9f2fd8e839b03",
+        "frame_count": 10,
+        "shape": [
+          720,
+          1280,
+          3
+        ],
+        "fps": 24.0,
+        "state_version": 0,
+        "dtype": "uint8"
+      },
+      "version_before": 0,
+      "retained": true,
+      "retained_action": "accepted",
+      "version_after": 1,
+      "marginal_delta": {
+        "psnr": 0.04164342798256726,
+        "ssim": 0.01945378646121465
+      },
+      "marginal_verdict": "improved",
+      "finding": null
+    },
+    {
+      "round": 3,
+      "task": "brightening",
+      "tool": "proxy_clip_gain",
+      "seconds": {
+        "tool": 0.14104138799302746,
+        "risk_audit": 0.09068097399722319,
+        "assessor": 0.12902788899373263,
+        "identifier_verification": 0.12995276899891905
+      },
+      "input_fps": 24.0,
+      "output_fps": 24.0,
+      "candidate_frames": {
+        "path": "candidates/round_3_brightening_proxy_clip_gain.npz",
+        "sha256": "35f863eb9b790a93952bf446fd0291c07f9787689758ed8f28ebf42fab7ce8bf",
+        "frame_count": 10,
+        "dtype": "uint8"
+      },
+      "risk": {
+        "temporal_risk": 0.005357005116012361,
+        "temporal_p95": 0.006005721539258956,
+        "content_risk": 0.015588386915624142,
+        "valid_pairs": 9,
+        "alignment_coverage": 0.9727285879629629,
+        "total_pairs": 9,
+        "skipped": {},
+        "status": "measured",
+        "target_gain_levels": 0,
+        "compared_categories": [
+          "dark",
+          "noise"
+        ],
+        "worsened": []
+      },
+      "assessment": {
+        "raw_score": 76.45680523003473,
+        "quality_0_100": 76.45680523003473,
+        "severity": "very low"
+      },
+      "status": "rejected",
+      "rank": 1,
+      "selected": false,
+      "verification": "identifier",
+      "verification_evaluations": [
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ],
+        [
+          [
+            "dark",
+            "medium"
+          ],
+          [
+            "noise",
+            "very low"
+          ]
+        ]
+      ],
+      "severity": "medium",
+      "decision_source": "identifier",
+      "identifier_severity": "medium",
+      "round_before": {
+        "path": "round_3_before.npz",
+        "role": "round_input",
+        "sha256": "8d3b12837ac0ec1dd2c5365c29bb74c907cd18a4c1fa1d828724775ec2b37999",
+        "frame_count": 10,
+        "shape": [
+          720,
+          1280,
+          3
+        ],
+        "fps": 24.0,
+        "state_version": 1,
+        "dtype": "uint8"
+      },
+      "version_before": 1,
+      "retained": false,
+      "marginal_delta": {
+        "psnr": 4.82272351973956,
+        "ssim": 0.2439603889500933
+      },
+      "marginal_verdict": "improved",
+      "finding": "rejected_but_marginal_improved"
+    }
+  ],
+  "evaluations": [
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ],
+    [
+      [
+        "dark",
+        "medium"
+      ],
+      [
+        "noise",
+        "medium"
+      ]
+    ]
+  ],
+  "frame_count": 10,
+  "fps": 24.0,
+  "input_fps": 24.0,
+  "input_frame_count": 10,
+  "endpoint_span_seconds": 0.375,
+  "identifier_schema": "video8",
+  "closed_loop_protocol": "engineering",
+  "protocol_resolution": {
+    "protocol": "engineering",
+    "acceptance": "identifier",
+    "execution_mode": "reflection",
+    "with_rollback": true,
+    "with_reschedule": true,
+    "rollback_recovers_best": true,
+    "reflection_policy": {
+      "audit_risk": true
+    }
+  },
+  "state_transitions": [
+    {
+      "round": 1,
+      "task": "brightening",
+      "action": "rollback",
+      "frame_count_before": 10,
+      "fps_before": 24.0,
+      "frame_count_after": 10,
+      "fps_after": 24.0,
+      "baseline": {
+        "tool": null,
+        "round": null,
+        "task": "brightening",
+        "severity": "medium",
+        "assessor_band": null,
+        "decision_source": "identifier",
+        "score": 2,
+        "comparison_protocol": {
+          "source": "identifier",
+          "levels": [
+            "very low",
+            "low",
+            "medium",
+            "high",
+            "very high"
+          ]
+        },
+        "frame_count": 10,
+        "fps": 24.0
+      },
+      "recovered": null
+    },
+    {
+      "round": 1,
+      "task": "brightening",
+      "action": "rescheduled",
+      "prior_plan": [
+        "brightening",
+        "denoising"
+      ],
+      "new_plan": [
+        "denoising",
+        "brightening"
+      ],
+      "frame_count_before": 10,
+      "fps_before": 24.0,
+      "frame_count_after": 10,
+      "fps_after": 24.0
+    },
+    {
+      "round": 2,
+      "task": "denoising",
+      "action": "accepted",
+      "frame_count_before": 10,
+      "fps_before": 24.0,
+      "frame_count_after": 10,
+      "fps_after": 24.0
+    },
+    {
+      "round": 3,
+      "task": "brightening",
+      "action": "rollback",
+      "frame_count_before": 10,
+      "fps_before": 24.0,
+      "frame_count_after": 10,
+      "fps_after": 24.0,
+      "baseline": {
+        "tool": null,
+        "round": null,
+        "task": "brightening",
+        "severity": "medium",
+        "assessor_band": null,
+        "decision_source": "identifier",
+        "score": 2,
+        "comparison_protocol": {
+          "source": "identifier",
+          "levels": [
+            "very low",
+            "low",
+            "medium",
+            "high",
+            "very high"
+          ]
+        },
+        "frame_count": 10,
+        "fps": 24.0
+      },
+      "recovered": null
+    }
+  ],
+  "budget": null,
+  "budget_exhausted": false,
+  "call_counts": {
+    "identifier": 6,
+    "router": 3,
+    "router_schedule": 1,
+    "assessor": 3,
+    "router_reschedule": 2
+  },
+  "router_cost": {
+    "schedule_calls": 1,
+    "reschedule_calls": 2,
+    "backend_calls": 0,
+    "http_attempts": 0,
+    "model_turns": 0,
+    "usage_responses": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "timing": {
+    "total_seconds": 8.014178309007548,
+    "stages": {
+      "identifier_initial": 0.13000476600427646,
+      "router": 5.112700455356389e-05,
+      "tool": 0.49762190198816825,
+      "risk_audit": 0.27113866999570746,
+      "assessor": 0.3607465020031668,
+      "identifier_verification": 0.36681779399805237,
+      "recovery_baseline": 0.2260243180062389
+    },
+    "includes_lazy_model_load": true,
+    "clock": "wall_perf_counter"
+  }
+}

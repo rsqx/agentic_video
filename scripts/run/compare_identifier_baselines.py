@@ -26,7 +26,9 @@ from baseline.orchestrator.factory import build_loop
 from baseline.reproduction import fingerprint
 
 
-MANIFEST = Path("/data0/rrj/datasets/agentic-video-identifier-reds-v2/test.jsonl")
+V4 = ROOT / "data/benchmark/identifier-reds-v4"
+MANIFEST = V4 / "test_same_geometry.jsonl"
+TEMPORAL_MANIFEST = V4 / "test_temporal_same_geometry.jsonl"
 PIPELINE = ROOT / "configs/moa_vr.yaml"
 CHECKPOINTS = {
     "four": ROOT / "experiments/identifier-qwen-reds236-run2-fourlevel/epoch-010/identifier.yaml",
@@ -93,9 +95,12 @@ def moavd_pairs(manifest):
         for path in (clip, gt):
             if not path.is_dir():
                 raise FileNotFoundError(path)
-        if len(row["retained_indices"]) != row["gt_frame_count"]:
+        indices = row["retained_indices"]
+        if (not indices or indices[0] != 0 or indices[-1] + 1 != row["gt_frame_count"]
+                or len(indices) != row.get("frame_count", len(indices))
+                or any(a >= b for a, b in zip(indices, indices[1:]))):
             raise ValueError(f"{row['id']}: retained indices do not cover the GT")
-        normalized = dict(row, video=clip, severity=row["severity"],
+        normalized = dict(row, video=clip, severity=row.get("severity", row.get("severities")),
                           timing={"retained_indices": row["retained_indices"]},
                           clean_resize={"output_hw": list(row["gt_shape"][:2])})
         pairs.append((normalized, gt))
@@ -178,7 +183,7 @@ def evaluate(loop, row, input_path, gt, gt_fps):
         aligned_input = align_input("vfi", aligned_input, gt, retained)[0]
     input_mse = score_frames(aligned_input, gt)
     record = dict(id=row["id"], source_id=row["source_id"], operations=row["operations"],
-                  severity=row["severity"], input_mse=input_mse, output_mse=None)
+                  severity=row.get("severity", row.get("severities")), input_mse=input_mse, output_mse=None)
     try:
         result = loop.restore_frames(frames, fps)
     except ValueError as error:
@@ -258,7 +263,7 @@ def report(pairs, records):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", type=Path, default=MANIFEST)
+    parser.add_argument("--manifest", type=Path, help="Defaults to the matching V4 same-geometry split")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--four-only", action="store_true")
     parser.add_argument("--four-checkpoint", type=Path, default=CHECKPOINTS["four"])
@@ -266,12 +271,17 @@ def main():
     parser.add_argument("--temporal", action="store_true", help="Use a temporal MoA-VD REDS test manifest")
     parser.add_argument("--moavd", action="store_true",
                         help="Use a whole-clip same-geometry manifest that carries its own GT "
-                             "(the four-level projection of moavd-inspired-reds-v1)")
+                             "(including the V4 static split)")
     parser.add_argument("--limit", type=int, help="Number of degraded clips to sample")
     parser.add_argument("--seed", type=int, default=20261215)
     args = parser.parse_args()
     cv2.setNumThreads(1)
-    manifest = args.manifest.resolve()
+    manifest = (args.manifest or (TEMPORAL_MANIFEST if args.temporal else MANIFEST)).resolve()
+    v4 = manifest.parent == V4.resolve()
+    if v4 and manifest.name.startswith("test_temporal"):
+        args.temporal = True
+    if v4 and not args.temporal:
+        args.moavd = True
     if args.moavd and args.temporal:
         parser.error("--moavd and --temporal describe different manifests")
     pairs = (moavd_pairs(manifest) if args.moavd
@@ -280,7 +290,7 @@ def main():
     if args.limit is not None:
         if args.limit < 1:
             parser.error("--limit must be positive")
-        pairs = select_cases(pairs, args.limit, args.seed, args.temporal)
+        pairs = select_cases(pairs, args.limit, args.seed, args.temporal or v4)
     checkpoints = {"four": args.four_checkpoint}
     if not args.four_only:
         checkpoints["five"] = CHECKPOINTS["five"]

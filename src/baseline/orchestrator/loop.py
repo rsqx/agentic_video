@@ -14,6 +14,12 @@ import numpy as np
 from baseline.agents import Identifier, Router, Assessor
 from baseline.agents.assessor import VIDEO_MOS_TYPES
 from baseline.agents.identifier import LEVELS, resolve_levels
+from baseline.orchestrator.reflection import FLAGS, resolve_policy
+from baseline.orchestrator.reflection.acceptance import rejection_reasons
+from baseline.orchestrator.reflection.recovery import choose_partial
+from baseline.orchestrator.reflection.experience import ReflectionExperience, state as reflection_state
+from baseline.orchestrator.reflection.lookahead import diagnose_effects, select_repair
+from baseline.orchestrator.reflection.stopping import stop_evidence
 from baseline.orchestrator.budget import ToolBudgetExhausted
 from baseline.orchestrator.experience import ExperienceStore
 from baseline.orchestrator.protocol_policy import PROTOCOLS, resolve_protocol
@@ -273,14 +279,26 @@ class ThreeAgentLoop:
         self.protocol_record = self._resolve_protocol()
         self.protocol = self.protocol_record["protocol"]
         settings = self.cfg.get("orchestrator") or {}
-        legacy = settings.get("state_change") or {}
-        self.reflection_policy = {
-            **{k: legacy[k] for k in ("post_commit", "failure_feedback", "max_task_commits")
-               if k in legacy}, **settings.get("reflection_policy", {})}
-        if any(self.reflection_policy.get(k) for k in ("post_commit", "failure_feedback")):
+        self.reflection_policy = resolve_policy(settings)
+        if any(self.reflection_policy.get(k) for k in FLAGS):
             if self.protocol != "engineering" or agents["router"].get("execution_mode") == "linear":
                 raise ValueError("reflection_policy requires engineering reflection")
             self.protocol_record["reflection_policy"] = dict(self.reflection_policy)
+        self.gate = self.reflection_policy.get("risk_gate", False)
+        self.partial = self.reflection_policy.get("partial_recovery", False)
+        self.lookahead = self.reflection_policy.get("lookahead", False)
+        self.early_stop = self.reflection_policy.get("early_stop", False)
+        self.audit = self.gate or self.early_stop or self.reflection_policy.get("audit_risk", False)
+        if self.gate or self.early_stop:
+            if agents["assessor"].get("type") not in VIDEO_MOS_TYPES or self._acceptance_mode() != "identifier":
+                raise ValueError("reflection decisions require MOS ranking and Identifier verification")
+            if not agents["router"].get("with_rollback", True):
+                raise ValueError("reflection decisions require rollback")
+        if self.partial and not agents["router"].get("rollback_recovers_best", True):
+            raise ValueError("partial_recovery requires rollback_recovers_best")
+        self.reflection_experience = ReflectionExperience(self.reflection_policy)
+        if self.reflection_experience.digest:
+            self.protocol_record["reflection_experience_sha256"] = self.reflection_experience.digest
         self.last_summary = None
         # Tasks the Identifier detected above the trigger but that this input
         # cannot have (see `_infeasible_reason`). Recorded rather than silently
@@ -563,11 +581,37 @@ class ThreeAgentLoop:
             failed_cache = set()
             version = 0
             committed_per_task = Counter()
+            blocked = []
             reflection_cfg = self.reflection_policy
+            audit = self.audit
+            streaks = Counter()
+            round_trials = []
+            retained_checks = evals
+            history = []
+            levels = resolve_levels(self.cfg["agents"]["identifier"])
             post_commit = reflection_cfg.get("post_commit", False)
             for round_idx in range(1, max_rounds + 1):
                 if not plan:
                     break
+                if round_trials and audit:
+                    for prior in round_trials:
+                        if prior.get("retained"):
+                            if "lookahead" in prior:
+                                history.append(prior["lookahead"]["parent_tool"])
+                            history.append(prior["tool"])
+                context = reflection_state(retained_checks, levels, history) if audit else None
+                if self.early_stop and (budget is None or budget.available()):
+                    stop = self.reflection_experience.stop(context, plan, self._candidates)
+                    if not stop and round_trials:
+                        stop = stop_evidence(streaks, round_trials, plan, reflection_cfg)
+                    if stop:
+                        transitions.append({"round": round_idx - 1, "action": "early_stop",
+                                            "frame_version": version, "pending": plan + blocked,
+                                            "budget": budget.report() if budget is not None else None,
+                                            **stop})
+                        break
+                first_trial = len(trials)
+                previous_version = version
                 task = plan[0]
                 snapshot = [frame.copy() for frame in current]
                 snapshot_record = self._save_round_snapshot(
@@ -580,11 +624,18 @@ class ThreeAgentLoop:
                 last_candidate_info = None
                 if not candidates:
                     trials.append({"round": round_idx, "task": task, "status": "no_candidates"})
+                if self.gate and not retained_checks and candidates and (budget is None or budget.available()):
+                    with self._timed("identifier_lookahead_baseline"):
+                        self._count("identifier")
+                        retained_checks = self.identifier.evaluate(
+                            self._core(snapshot), sample_stride=stride,
+                            fps=self._output_fps(fps, len(frames), len(snapshot)))
+                    context = reflection_state(retained_checks, levels, history)
                 if self.cfg["agents"]["assessor"].get("type") in VIDEO_MOS_TYPES:
                     last_candidate, accepted, quality_trials = self._execute_quality_candidates(
                         snapshot, candidates, task, stride, round_idx, failed_cache, version,
                         fps=self._output_fps(fps, len(frames), len(snapshot)), work=work,
-                        budget=budget)
+                        budget=budget, before_checks=retained_checks, original=frames, context=context)
                     trials.extend(quality_trials)
                     if accepted:
                         current = last_candidate
@@ -592,23 +643,14 @@ class ThreeAgentLoop:
                         plan = plan[1:]
                         version += 1
                     elif last_candidate is not None:
-                        # `last_candidate` is the top-ranked output and no
-                        # candidate was accepted. It is *not* recorded as a
-                        # recovery candidate here: ranking above the others on a
-                        # no-reference score says nothing about whether it is
-                        # better than the input. The fallback below decides,
-                        # against the snapshot, with the evidence it has.
+                        fallback = next(t for t in quality_trials
+                                        if t.get("recovery_candidate") or
+                                        (not self.partial and t.get("rank") == 1))
                         last_candidate_info = {
                             "frames": last_candidate, "round": round_idx, "task": task,
-                            "tool": next((t.get("tool") for t in quality_trials
-                                          if t.get("rank") == 1), None),
-                            "severity": next((t.get("severity") for t in quality_trials
-                                              if t.get("rank") == 1), None),
-                            "assessor_band": next(((t.get("assessment") or {}).get("severity")
-                                                   for t in quality_trials
-                                                   if t.get("rank") == 1), None),
-                            "decision_source": next((t.get("decision_source") for t in quality_trials
-                                                     if t.get("rank") == 1), None),
+                            "tool": fallback["tool"], "severity": fallback.get("severity"),
+                            "assessor_band": (fallback.get("assessment") or {}).get("severity"),
+                            "decision_source": fallback.get("decision_source"),
                         }
                 else:
                     # Legacy IQA/linear gate: the Assessor's own band decides.
@@ -636,6 +678,9 @@ class ThreeAgentLoop:
                             self._record_worker_cleanup(trial, tool)
                             self._validate_tool_output(tool, output, len(snapshot), fps=self._output_fps(fps, len(frames), len(snapshot)))
                             trial["output_fps"] = self._output_fps(fps, len(frames), len(output))
+                            if audit:
+                                self._save_candidate_frames(work, round_idx, task, name, output, trial)
+                                self._audit_candidate(snapshot, output, trial)
                             with self._timed("assessor", trial):
                                 self._count("assessor")
                                 severity = self.assessor.evaluate(self._core(output),
@@ -686,10 +731,15 @@ class ThreeAgentLoop:
                 # this round started from, which is the pipeline's own input only
                 # in round 1. The record lets the offline oracle attribute a
                 # marginal effect to this round instead of to the whole run.
-                for trial in trials:
-                    if isinstance(trial, dict) and trial.get("round") == round_idx:
-                        trial.setdefault("round_before", snapshot_record)
-                if self._budget_exhausted:
+                round_trials = trials[first_trial:]
+                for trial in round_trials:
+                    trial.setdefault("round_before", snapshot_record)
+                    if audit:
+                        trial["version_before"] = previous_version
+                        trial["retained"] = False
+                        if "risk" in trial:
+                            self._audit_severity(trial, retained_checks, levels, task)
+                if self._budget_exhausted and not accepted and not (self.partial and last_candidate_info):
                     # No tool ran because the allowance was spent. Recording a
                     # rollback/recovery here would claim a comparison the run
                     # never made; the task simply stays pending.
@@ -697,43 +747,19 @@ class ThreeAgentLoop:
                                         "action": "budget_exhausted"})
                     break
                 if accepted:
+                    if audit:
+                        retained_checks = self._mark_retained(
+                            round_trials, "accepted", version)
                     transitions.append({"round": round_idx, "task": task, "action": "accepted",
                                         "frame_count_before": len(snapshot),
                                         "fps_before": self._output_fps(fps, len(frames), len(snapshot)),
                                         "frame_count_after": len(current),
                                         "fps_after": self._output_fps(fps, len(frames), len(current))})
-                    committed_per_task[task] += 1
-                    if post_commit:
-                        # Refresh only the state that actually committed.
-                        with self._timed("identifier_post_commit"):
-                            self._count("identifier")
-                            refreshed = self.identifier.evaluate(
-                                self._core(current), sample_stride=stride,
-                                fps=self._output_fps(fps, len(frames), len(current)))
-                        refreshed_eval = self._aggregate_eval(refreshed)
-                        residual = self._eval_to_agenda(refreshed_eval, fps)
-                        cap = reflection_cfg.get("max_task_commits", 1)
-                        residual = [name for name in residual
-                                    if committed_per_task[name] < cap]
-                        old_plan = list(plan)
-                        if residual and isinstance(self.router, Router):
-                            with self._timed("router"):
-                                self._count("router")
-                                self._count("router_schedule")
-                                plan = Router.validate_plan(
-                                    self.router.schedule(residual, experience=self.experience),
-                                    residual)
-                        else:
-                            plan = [name for name in old_plan if name in residual]
-                            plan.extend(name for name in residual if name not in plan)
-                        transitions.append({"round": round_idx, "action": "post_commit_replan",
-                                            "frame_version": version,
-                                            "previous_pending": old_plan,
-                                            "pending": list(plan),
-                                            "removed": [x for x in old_plan if x not in plan],
-                                            "added": [x for x in plan if x not in old_plan],
-                                            "completed": list(completed),
-                                            "identifier_evidence": refreshed_eval})
+                    if post_commit or any(t.get("retained") and "lookahead" in t
+                                          for t in round_trials):
+                        plan, blocked, retained_checks = self._refresh_committed(
+                            current, fps, len(frames), stride, task, plan, committed_per_task,
+                            transitions, round_idx, version, completed, partial=False)
                     continue
                 frames_before, fps_before = (len(snapshot),
                                              self._output_fps(fps, len(frames), len(snapshot)))
@@ -788,6 +814,14 @@ class ThreeAgentLoop:
                                         frames=len(current) if recover else None,
                                         fps=(self._output_fps(fps, len(frames), len(current))
                                              if recover else None))})
+                if audit and version != previous_version:
+                    retained_checks = self._mark_retained(
+                        round_trials, action, version, candidate["tool"])
+                if recovered is not None and (post_commit or self.partial):
+                    plan, blocked, retained_checks = self._refresh_committed(
+                        current, fps, len(frames), stride, task, plan, committed_per_task,
+                        transitions, round_idx, version, completed, partial=True)
+                    continue
                 if not router_cfg.get("with_reschedule", True):
                     break
                 if isinstance(self.router, Router):
@@ -819,6 +853,8 @@ class ThreeAgentLoop:
                                     "frame_count_after": len(current),
                                     "fps_after": self._output_fps(fps, len(frames), len(current))})
                 plan = replanned
+            # Capped tasks are still unresolved, even when the runnable plan is empty.
+            plan.extend(blocked)
         input_fps = fps
         fps = self._output_fps(fps, len(frames), len(current))
         summary = {
@@ -863,7 +899,13 @@ class ThreeAgentLoop:
             "timing": {"total_seconds": time.perf_counter()-started, "stages": dict(self.timings),
                        "includes_lazy_model_load": True, "clock": "wall_perf_counter"},
         }
-        if self._core_bounds is not None:
+        if self.gate or self.early_stop:
+            summary["reflection_decisions"] = {
+                "risk_rejections": sum(bool(t.get("risk_rejections")) for t in trials),
+                "lookahead_calls": sum("lookahead" in t for t in trials),
+                "early_stops": sum(t["action"] == "early_stop" for t in transitions),
+                "recoveries": sum(t["action"] == "recover_best" for t in transitions)}
+        if self._core_bounds is not None or self.lookahead:
             summary["tool_calls"] = self._tool_calls
         return RestorationResult(frames=current, fps=fps, summary=summary)
 
@@ -908,6 +950,88 @@ class ThreeAgentLoop:
         router_cfg["rollback_recovers_best"] = resolved["rollback_recovers_best"]
         return resolved
 
+    def _audit_candidate(self, snapshot, output, trial, *, original=None):
+        from .reflection.risk import measure
+
+        with self._timed("risk_audit", trial):
+            try:
+                trial["risk"] = measure(self._core(snapshot), self._core(output))
+            except Exception as exc:
+                trial["risk"] = {"status": "measurement_error", "reason": str(exc)}
+            if self.gate:
+                limits = self.reflection_policy["risk_limits"]
+                if self.reflection_policy.get("adaptive_limits"):
+                    limits = self.reflection_experience.limits(trial.get("reflection_state"), trial, limits)
+                    trial["effective_limits"] = limits
+                trial["risk_rejections"] = rejection_reasons(trial["risk"], limits)
+            limits = self.reflection_policy.get("cumulative_limits")
+            if limits:
+                try:
+                    trial["cumulative_risk"] = measure(self._core(original), self._core(output))
+                except Exception as exc:
+                    trial["cumulative_risk"] = {"status": "measurement_error", "reason": str(exc)}
+                trial["risk_rejections"].extend(
+                    "cumulative_" + key for key in rejection_reasons(trial["cumulative_risk"], limits))
+
+    def _audit_severity(self, trial, before, levels, task):
+        from .reflection.risk import severity_changes
+
+        try:
+            trial["risk"].update(severity_changes(
+                before, trial.get("verification_evaluations", []), levels,
+                task, self._deg_to_subtask))
+        except (ValueError, KeyError, TypeError) as exc:
+            trial["risk"]["diagnosis_error"] = str(exc)
+
+    @staticmethod
+    def _mark_retained(trials, action, version, tool=None):
+        has_selection = any(t.get("recovery_candidate") for t in trials)
+        for trial in trials:
+            accepted = action == "accepted" and trial.get("status") == "accepted"
+            recovered = (tool is not None and trial.get("tool") == tool
+                         and "risk" in trial and not trial.get("risk_rejections")
+                         and (not has_selection or trial.get("recovery_candidate")))
+            if accepted or recovered:
+                trial.update(retained=True, retained_action=action, version_after=version)
+                return trial.get("verification_evaluations", [])
+        return []
+
+    def _refresh_committed(self, frames, fps, input_count, stride, task, plan, counts,
+                           transitions, round_idx, version, completed, *, partial):
+        """Only replan from a committed version. A partial gain leaves its task open."""
+        counts[task] += 1
+        core = self._core(frames)
+        current_fps = self._output_fps(fps, input_count, len(frames))
+        with self._timed("identifier_post_commit"):
+            self._count("identifier")
+            checks = self.identifier.evaluate(core, sample_stride=stride, fps=current_fps)
+        diagnosis = self._aggregate_eval(checks)
+        residual = self._eval_to_agenda(diagnosis, current_fps)
+        if partial and task not in residual:
+            residual.append(task)
+        cap = self.reflection_policy.get("max_task_commits", 1)
+        blocked = [name for name in residual if counts[name] >= cap]
+        runnable = [name for name in residual if name not in blocked]
+        if runnable and isinstance(self.router, Router):
+            self.router.video_context.update(current_fps=current_fps, frame_count=len(core),
+                                             endpoint_span_seconds=(len(core) - 1) / current_fps)
+            with self._timed("router"):
+                self._count("router")
+                self._count("router_schedule")
+                updated = Router.validate_plan(
+                    self.router.schedule(runnable, experience=self.experience), runnable)
+        else:
+            updated = [name for name in plan if name in runnable]
+            updated.extend(name for name in runnable if name not in updated)
+        transitions.append({"round": round_idx, "action": "post_commit_replan",
+                            "frame_version": version, "partial": partial, "completed": list(completed),
+                            "previous_pending": list(plan), "pending": updated + blocked,
+                            "blocked_by_commit_cap": blocked,
+                            "removed": [x for x in plan if x not in residual],
+                            "added": [x for x in residual if x not in plan],
+                            "identifier_evidence": diagnosis})
+        return updated, blocked, checks
+
     def _save_round_snapshot(self, work, round_idx, snapshot, *, fps, version):
         """Persist the round's input so a marginal GT effect has a base.
 
@@ -946,6 +1070,9 @@ class ThreeAgentLoop:
             work = Path(work)
             directory = work / "candidates"
             directory.mkdir(parents=True, exist_ok=True)
+            if "lookahead" in trial:
+                directory = directory / "lookahead"
+                directory.mkdir(exist_ok=True)
             path = directory / f"round_{round_idx}_{_slug(task)}_{_slug(tool_name)}.npz"
             np.savez_compressed(path, frames=np.stack(output).astype(np.uint8))
             record = {"path": str(path.relative_to(work)),
@@ -960,7 +1087,8 @@ class ThreeAgentLoop:
             return None
 
     def _execute_quality_candidates(self, snapshot, candidates, task, stride, round_idx,
-                                    failed_cache, version, fps=None, work=None, budget=None):
+                                    failed_cache, version, fps=None, work=None, budget=None,
+                                    before_checks=None, original=None, context=None):
         """Paper Algorithm 1: rank with Assessor, then verify with Identifier.
 
         Every scored candidate is verified in rank order until one is accepted.
@@ -1011,6 +1139,9 @@ class ThreeAgentLoop:
                 # did produce output.
                 self._save_candidate_frames(work, round_idx, task, tool.tool_name,
                                             output, trial)
+                if self.audit:
+                    trial["reflection_state"] = context
+                    self._audit_candidate(snapshot, output, trial, original=original)
                 with self._timed("assessor", trial):
                     self._count("assessor")
                     assessment = self.assessor.assess(self._core(output), focus=task)
@@ -1039,6 +1170,7 @@ class ThreeAgentLoop:
             # the trial list as scored evidence, without a rank.
             ranked = ranked[:1]
         best, accepted = None, False
+        deferred = []
         for rank, (_, output, trial) in enumerate(ranked, 1):
             trial["rank"] = rank
             if mode == "assessor":
@@ -1066,7 +1198,18 @@ class ThreeAgentLoop:
                     checks = self.identifier.evaluate(self._core(output),
                                                       sample_stride=stride, **timing)
                 severity = self._verification_severity(checks, task)
-                accepted = severity == accepted_level
+                if self.gate and not trial["risk_rejections"]:
+                    changes = diagnose_effects(before_checks, checks, levels, task,
+                                               self._deg_to_subtask)
+                    trial["effects"] = changes
+                    if changes["reason"]:
+                        trial["risk_rejections"].append(changes["reason"])
+                    elif changes["worsened"]:
+                        # Never commit this intermediate via either acceptance or recovery.
+                        trial["risk_rejections"].append("side_effect")
+                        if self.lookahead:
+                            deferred.append((output, trial))
+                accepted = severity == accepted_level and not trial.get("risk_rejections")
                 trial.update(verification="identifier",
                              verification_evaluations=checks,
                              **_decision_fields(severity, verified=True),
@@ -1094,8 +1237,83 @@ class ThreeAgentLoop:
                          if row[2].get("status") in ("rejected", "verification_error",
                                                      "assessment_error")]
             cache.update((version, task, row[2]["tool"]) for row in attempted)
-            best = ranked[0][1] if ranked else None
+            if deferred:
+                branch = select_repair(deferred, self._candidates, self._deg_to_subtask,
+                                       self.reflection_policy, self.reflection_experience)
+                if branch is not None:
+                    intermediate, parent, repair_task, repair_tool = branch
+                    if budget is not None and not budget.available():
+                        parent["lookahead_skip"] = "budget_exhausted"
+                        self._budget_exhausted = True
+                    else:
+                        output, attempt = self._try_lookahead(
+                            snapshot, before_checks, intermediate, parent, repair_task,
+                            repair_tool, stride, levels, fps, work, budget, original)
+                        trials.append(attempt)
+                        if attempt["status"] == "accepted":
+                            return output, True, trials
+                        if attempt["status"] == "rejected" and not attempt.get("risk_rejections"):
+                            ranked.append((attempt["assessment"]["raw_score"], output, attempt))
+            if self.partial:
+                fallback = choose_partial(ranked, levels)
+            else:
+                _, frames, trial = ranked[0]
+                fallback = None if trial.get("risk_rejections") else (frames, trial)
+            if fallback is not None:
+                best, fallback_trial = fallback
+                if self.partial:
+                    fallback_trial["recovery_candidate"] = True
         return best, accepted, trials
+
+    def _try_lookahead(self, snapshot, before_checks, intermediate, parent, repair_task,
+                       tool, stride, levels, fps, work, budget, original):
+        """A single speculative call. All evidence is relative to the uncommitted round."""
+        task = parent["task"]
+        trial = {"round": parent["round"], "task": task, "tool": tool.tool_name,
+                 "reflection_state": parent.get("reflection_state"),
+                 "lookahead": {"parent_tool": parent["tool"], "parent_rank": parent["rank"],
+                               "repair_task": repair_task},
+                 "input_fps": fps, "output_fps": fps, "selected": False}
+        if budget is not None:
+            budget.spend()
+        try:
+            with self._timed("tool", trial):
+                output = self._run_tool(tool, intermediate, fps)
+            self._record_worker_cleanup(trial, tool)
+            self._validate_tool_output(tool, output, len(intermediate), fps=fps)
+            if len(output) != len(snapshot) or output[0].shape != snapshot[0].shape:
+                raise ValueError("lookahead requires unchanged frame count and resolution")
+            self._save_candidate_frames(work, parent["round"], task, tool.tool_name, output, trial)
+            self._audit_candidate(snapshot, output, trial, original=original)
+            reasons = trial["risk_rejections"]
+            with self._timed("assessor", trial):
+                self._count("assessor")
+                assessment = self.assessor.assess(self._core(output), focus=task)
+            score = assessment["raw_score"]
+            if isinstance(score, bool) or not isinstance(score, (int, float)) or not math.isfinite(score):
+                raise ValueError("Invalid assessor MOS")
+            trial["assessment"] = assessment
+            with self._timed("identifier_verification", trial):
+                self._count("identifier")
+                checks = self.identifier.evaluate(self._core(output), sample_stride=stride, fps=fps)
+            severity = self._verification_severity(checks, task)
+            changes = diagnose_effects(before_checks, checks, levels, task, self._deg_to_subtask)
+            if changes["reason"]:
+                reasons.append(changes["reason"])
+            if changes["worsened"]:
+                reasons.append("side_effect")
+            if levels.index(severity) > levels.index(parent["severity"]):
+                reasons.append("lost_target_gain")
+            accepted = severity == levels[0] and not reasons
+            trial.update(verification="identifier", verification_evaluations=checks,
+                         effects=changes, risk_rejections=reasons, selected=accepted,
+                         status="accepted" if accepted else "rejected",
+                         **_decision_fields(severity, verified=True))
+            return output, trial
+        except Exception as exc:
+            self._record_worker_cleanup(trial, tool)
+            trial.update(status="error", error_type=type(exc).__name__, error=str(exc))
+            return None, trial
 
     def _execute_linear(self, frames, plan, stride, fps=None, budget=None):
         current, completed, failed, trials = frames, [], [], []
@@ -1249,6 +1467,10 @@ class ThreeAgentLoop:
         feasible, infeasible = [], []
         for task in dict.fromkeys(detected):
             reason = self._infeasible_reason(task, fps)
+            if self.cfg.get("inference", {}).get("preserve_geometry") and task in (
+                    "super-resolution", "frame interpolation", "frame_interpolation",
+                    "video_frame_interpolation", "video_super_resolution", "super_resolution"):
+                reason = "same_geometry_protocol"
             (infeasible.append({"task": task, "reason": reason}) if reason
              else feasible.append(task))
         self.last_infeasible = infeasible
@@ -1294,9 +1516,19 @@ class ThreeAgentLoop:
         # Legacy/injected image tools only accept frames; local video tools accept FPS.
         kwargs = {"fps": fps} if fps is not None and "fps" in inspect.signature(tool.run).parameters else {}
         inputs = [frame.copy() for frame in frames]
-        if self._core_bounds is not None:
+        if self._core_bounds is not None or self.lookahead:
             self._tool_calls += 1
-        return tool.run(inputs, **kwargs)
+        output = tool.run(inputs, **kwargs)
+        if self.cfg.get("inference", {}).get("preserve_geometry") or (
+                self._core_bounds is not None and self.cfg.get("orchestrator", {}).get("type") == "local_restoration"):
+            try:
+                validate_frames(output, expected_count=len(frames))
+                if output[0].shape != frames[0].shape:
+                    raise ValueError("resolution changed")
+            except (ValueError, TypeError) as exc:
+                raise ValueError(f"{tool.tool_name}: expected {len(frames)} frames "
+                                 f"{frames[0].shape} uint8, invalid tool geometry: {exc}") from exc
+        return output
 
     @staticmethod
     def _record_worker_cleanup(trial, tool):

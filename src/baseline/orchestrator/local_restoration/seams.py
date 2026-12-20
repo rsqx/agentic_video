@@ -43,6 +43,17 @@ def _flow(left, right):
     return cv2.calcOpticalFlowFarneback(left, right, None, 0.5, 3, 15, 3, 5, 1.2, 0)
 
 
+def input_alignment(left, right, grid):
+    """Return the input-derived warp and forward/backward consistency mask."""
+    forward, backward = _flow(left, right), _flow(right, left)
+    mapping = grid + forward
+    consistent = np.linalg.norm(
+        forward + cv2.remap(backward, mapping, None, cv2.INTER_LINEAR), axis=-1) <= 1.5
+    valid = (consistent & (mapping[..., 0] >= 0) & (mapping[..., 0] <= left.shape[1] - 1)
+             & (mapping[..., 1] >= 0) & (mapping[..., 1] <= left.shape[0] - 1))
+    return mapping, valid, forward
+
+
 def _visual_band(frames, boundary):
     features, grays = [], []
     for index in range(boundary - 2, boundary + 2):
@@ -91,12 +102,7 @@ class SeamProbe:
         grid = np.stack((x, y), axis=-1)
         mappings, pairs, fractions = [], [], []
         for index, (left, right) in enumerate(zip(grays, grays[1:])):
-            forward, backward = _flow(left, right), _flow(right, left)
-            mapping = grid + forward
-            consistent = np.linalg.norm(
-                forward + cv2.remap(backward, mapping, None, cv2.INTER_LINEAR), axis=-1) <= 1.5
-            valid = (consistent & (mapping[..., 0] >= 0) & (mapping[..., 0] <= x.max())
-                     & (mapping[..., 1] >= 0) & (mapping[..., 1] <= y.max()))
+            mapping, valid, forward = input_alignment(left, right, grid)
             fraction = float(valid.mean())
             if fraction < self.min_alignment_fraction:
                 return None, None, fraction

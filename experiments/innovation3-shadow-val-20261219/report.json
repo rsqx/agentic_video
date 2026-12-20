@@ -1,0 +1,39 @@
+{
+  "protocol": "CPU proxy, offline reflection, val midpoint +/-10 frames",
+  "sources": [
+    "174"
+  ],
+  "windows": [
+    "174-severity-flat-40",
+    "174-severity-flat-50",
+    "174-severity-dark_up-40",
+    "174-severity-dark_up-50",
+    "174-severity-noise_up-40",
+    "174-severity-noise_up-50",
+    "174-severity-opposite-40",
+    "174-severity-opposite-50"
+  ],
+  "thresholds": {
+    "psnr": 0.0,
+    "ssim": 0.0,
+    "lpips": 0.0
+  },
+  "candidates": 14,
+  "statuses": {
+    "accepted": 7,
+    "rejected": 7
+  },
+  "risk": {
+    "measured": 14
+  },
+  "retained": {
+    "accepted": 7
+  },
+  "marginal": {
+    "improved": 13,
+    "mixed": 1
+  },
+  "findings": {
+    "rejected_but_marginal_improved": 7
+  }
+}

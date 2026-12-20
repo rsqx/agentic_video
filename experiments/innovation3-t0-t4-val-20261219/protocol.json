@@ -1,0 +1,57 @@
+{
+  "split": "val",
+  "dataset": "/data1/rrj/code/agentic_video/data/benchmark/moavd-inspired-reds-severity-v1",
+  "budget_per_window": 5,
+  "sources": [
+    "174"
+  ],
+  "groups": {
+    "T0": {
+      "post_commit": true,
+      "max_task_commits": 3,
+      "audit_risk": true
+    },
+    "T1": {
+      "post_commit": true,
+      "max_task_commits": 3,
+      "audit_risk": true,
+      "risk_gate": true,
+      "risk_limits": {
+        "temporal_risk": 0.004
+      }
+    },
+    "T2": {
+      "post_commit": true,
+      "max_task_commits": 3,
+      "audit_risk": true,
+      "risk_gate": true,
+      "risk_limits": {
+        "temporal_risk": 0.004
+      },
+      "partial_recovery": true
+    },
+    "T3": {
+      "post_commit": true,
+      "max_task_commits": 3,
+      "audit_risk": true,
+      "early_stop": true,
+      "patience": 1,
+      "min_gain_levels": 1
+    },
+    "T4": {
+      "post_commit": true,
+      "max_task_commits": 3,
+      "audit_risk": true,
+      "risk_gate": true,
+      "risk_limits": {
+        "temporal_risk": 0.004
+      },
+      "partial_recovery": true,
+      "early_stop": true,
+      "patience": 1,
+      "min_gain_levels": 1
+    }
+  },
+  "mode": "offline engineering reflection, CPU proxy, five-level vocabulary",
+  "metrics": "window mean of RGB pooled-MSE PSNR and grayscale frame-mean SSIM"
+}

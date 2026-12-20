@@ -1,0 +1,15 @@
+{
+  "stage": "passed",
+  "time": "Sun Dec 20 12:24:26 2026",
+  "pid": 3145406,
+  "peak_gib": {
+    "loaded": 15.611,
+    "forward": 25.559,
+    "backward": 26.964,
+    "optimizer": 26.964
+  },
+  "loss": 0.3111683130264282,
+  "grad": 2.8485352993011475,
+  "gc": true,
+  "reserved_gib": 29.723
+}

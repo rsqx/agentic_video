@@ -13,9 +13,9 @@ cd "$(dirname "$0")/../.."
 ROOT=$PWD
 PY=/data1/rrj/conda_envs/agentic_video/bin/python
 
-DATASET=data/benchmark/moavd-inspired-reds-v1-identifier-fourlevel
-MANIFEST="$DATASET/manifest.jsonl"
-OUT=${OUT:-experiments/identifier-moavd-fourlevel-20261216}
+DATASET=data/benchmark/identifier-reds-v4
+MANIFEST="$DATASET/test_same_geometry.jsonl"
+OUT=${OUT:-experiments/identifier-moavd-fourlevel-v4}
 CKPTS=${CHECKPOINTS:-"epoch-015 epoch-010 epoch-008"}
 LIMIT=${LIMIT:-}
 MIN_FREE=30000

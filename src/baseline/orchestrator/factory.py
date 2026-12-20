@@ -17,7 +17,7 @@ _ORCHESTRATORS = {
     "local_restoration": ("baseline.orchestrator.local_restoration",
                           "LocalRestorationOrchestrator"),
 }
-_BASELINE_KEYS = {"type"}
+_BASELINE_KEYS = {"type", "reflection_policy"}
 
 
 def build_loop(config, **components):

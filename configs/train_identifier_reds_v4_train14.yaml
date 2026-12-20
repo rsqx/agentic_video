@@ -1,0 +1,37 @@
+identifier:
+  type: qwen_vl_local
+  schema: video8
+  model_path: /data0/rrj/models/Qwen2.5-VL-7B-Instruct
+  lora_path: null
+  device: cuda
+  dtype: bfloat16
+  sample_stride: 8
+  max_video_frames: 8
+  reference_fps: 24
+  min_pixels: 3136
+  max_pixels: 1003520
+  max_new_tokens: 512
+  max_parse_attempts: 1
+training:
+  train_manifest: /data0/rrj/datasets/agentic-video-identifier-reds-v4/train14/train.jsonl
+  val_manifest: /data0/rrj/datasets/agentic-video-identifier-reds-v4/val14/val.jsonl
+  test_manifest: /data0/rrj/datasets/agentic-video-identifier-reds-v4/test.jsonl
+  output_dir: experiments/identifier-reds-v4-train14
+  epochs: 3
+  gradient_accumulation: 4
+  learning_rate: 2.0e-05
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  max_length: 8192
+  seed: 0
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  language_target_modules:
+  - q_proj
+  - v_proj
+  vision_lora: true
+  vision_target_modules:
+  - qkv
+  - proj
+  gradient_checkpointing: true

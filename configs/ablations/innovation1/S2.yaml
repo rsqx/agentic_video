@@ -136,7 +136,8 @@ toolbox:
     - gimmvfi_f_arb
   models:
     hat:
-      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages
       repo: external/HAT
       architecture: hat/archs/hat_arch.py
       class_name: HAT
@@ -239,7 +240,8 @@ toolbox:
       pad_multiple: 8
       model_kwargs: *id001
     drbnet:
-      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages
       repo: external/DRBNet
       script: run.py
       architecture: models/DRBNet.py
@@ -260,7 +262,8 @@ toolbox:
     constant_shift:
       shift: 40
     realbasicvsr:
-      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages
       repo: external/RealBasicVSR
       script: inference_realbasicvsr.py
       architecture_module: mmedit.models.backbones.sr_backbones.real_basicvsr_net
@@ -284,6 +287,7 @@ toolbox:
       spynet_checkpoint: /data0/rrj/checkpoints/vrt/spynet_sintel_final.pth
       probe_size: 72
       device: cuda
+      timeout: 1800
     vrt_deblur:
       python: /data1/rrj/conda_envs/agentic_video/bin/python
       repo: external/VRT-main
@@ -293,6 +297,7 @@ toolbox:
       spynet_checkpoint: /data0/rrj/checkpoints/vrt/spynet_sintel_final.pth
       probe_size: 72
       device: cuda
+      timeout: 1800
     vrt_sr:
       python: /data1/rrj/conda_envs/agentic_video/bin/python
       repo: external/VRT-main
@@ -303,8 +308,10 @@ toolbox:
       scale: 4
       probe_size: 72
       device: cuda
+      timeout: 1800
     avernet:
-      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages
       repo: external/AverNet
       architecture: basicsr/archs/avernet_arch.py
       architecture_module: basicsr.archs.avernet_arch
@@ -325,7 +332,8 @@ toolbox:
         num_blocks: 7
         spynet_pretrained: null
     basicvsrpp:
-      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages
       repo: external/BasicVSR_PlusPlus
       architecture: mmedit/models/backbones/sr_backbones/basicvsr_pp.py
       architecture_module: mmedit.models.backbones.sr_backbones.basicvsr_pp
@@ -344,7 +352,8 @@ toolbox:
         is_low_res_input: true
         spynet_pretrained: null
     fastllve:
-      python: /data1/rrj/conda_envs/rainmamba/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages
       cuda_home: /data1/rrj/conda_envs/cuda121-build
       repo: external/FastLLVE
       architecture: models/IALUT/IALUT_model.py
@@ -375,7 +384,8 @@ toolbox:
         num_block: 23
         num_grow_ch: 32
         scale: 4
-      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages
       repo: external/RealESRGAN
       script: inference_realesrgan.py
       model_name: RealESRGAN_x4plus
@@ -603,13 +613,15 @@ toolbox:
       - 96
       device: cuda
     mapnet:
-      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages
       repo: external/MAP-Net-main
       script: tools/test.py
       checkpoint: /data0/rrj/checkpoints/mapnet/mapnet_hazeworld_40k_state.pth
       device: cuda
     dstnet_gopro:
-      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages
       cuda_home: /data1/rrj/conda_envs/cuda118-build
       repo: external/DSTNet-main
       script: basicsr/test.py
@@ -617,7 +629,8 @@ toolbox:
       num_frame: 5
       device: cuda
     dstnet_gopro_large:
-      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages
       cuda_home: /data1/rrj/conda_envs/cuda118-build
       network_options:
         num_feat: 64
@@ -627,7 +640,8 @@ toolbox:
       num_frame: 5
       device: cuda
     dstnet_dvd:
-      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages
       cuda_home: /data1/rrj/conda_envs/cuda118-build
       repo: external/DSTNet-main
       script: basicsr/test.py
@@ -635,7 +649,8 @@ toolbox:
       num_frame: 5
       device: cuda
     dstnet_bsd:
-      python: /data1/rrj/conda_envs/video-legacy/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/video-legacy/lib/python3.10/site-packages
       cuda_home: /data1/rrj/conda_envs/cuda118-build
       repo: external/DSTNet-main
       script: basicsr/test.py
@@ -643,28 +658,32 @@ toolbox:
       num_frame: 5
       device: cuda
     rainmamba_lwdds:
-      python: /data1/rrj/conda_envs/rainmamba/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages
       cuda_home: /data1/rrj/conda_envs/cuda121-build
       repo: external/RainMamba-main
       script: code/LWDDS/tools/test.py
       checkpoint: /data0/rrj/checkpoints/rainmamba/LWDDS.pth
       device: cuda
     rainmamba_vidss:
-      python: /data1/rrj/conda_envs/rainmamba/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages
       cuda_home: /data1/rrj/conda_envs/cuda121-build
       repo: external/RainMamba-main
       script: code/RainVIDSS/tools/test.py
       checkpoint: /data0/rrj/checkpoints/rainmamba/RainVIDSS.pth
       device: cuda
     rainmamba_vrds:
-      python: /data1/rrj/conda_envs/rainmamba/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages
       cuda_home: /data1/rrj/conda_envs/cuda121-build
       repo: external/RainMamba-main
       script: code/VRDS/tools/test.py
       checkpoint: /data0/rrj/checkpoints/rainmamba/VRDS.pth
       device: cuda
     vimpnet:
-      python: /data1/rrj/conda_envs/rainmamba/bin/python
+      python: /data1/rrj/conda_envs/video-demo/bin/python
+      worker_pythonpath: /data1/rrj/conda_envs/rainmamba/lib/python3.10/site-packages
       cuda_home: /data1/rrj/conda_envs/cuda121-build
       repo: external/ViMP-Net-main
       script: tools/test.py

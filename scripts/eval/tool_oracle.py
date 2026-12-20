@@ -349,6 +349,12 @@ def oracle(run_dir, dataset, *, device="cpu", seed=0, thresholds=None, rescore=F
                 "marginal_status": None,
                 "gt_verdict": frames_reason,
             }
+            for key in ("reflection_state", "seconds", "verification_evaluations", "effective_limits",
+                        "risk", "cumulative_risk", "risk_rejections", "repair_selection",
+                        "lookahead", "effects", "retained",
+                        "retained_action", "version_before", "version_after"):
+                if key in trial:
+                    entry[key] = trial[key]
             trials.append(entry)
             if "window" in trial:
                 entry.update(window=trial["window"], core_range=trial.get("core_range"))
@@ -421,7 +427,7 @@ def oracle(run_dir, dataset, *, device="cpu", seed=0, thresholds=None, rescore=F
             if marginal is not None:
                 entry["marginal_verdict"] = _verdict(marginal, thresholds)
         rows.append({
-            "id": case_id,
+            "id": case_id, "source_id": meta.get("source_id"), "split": meta.get("split"),
             "operations": case.get("operations"),
             "cell": case.get("cell"),
             "combo_seen": case.get("combo_seen"),
@@ -502,8 +508,13 @@ def _trial_finding(trial):
     this table is for, so the classification uses ``marginal_verdict``.
     """
     verdict, status = trial.get("marginal_verdict"), trial.get("status")
-    if (verdict == "regressed" and status == "accepted"
-            and trial.get("coordination_committed", True)):
+    if not trial.get("coordination_committed", True):
+        return None
+    if trial.get("retained_action") in ("recover_best", "keep_rejected"):
+        if verdict == "regressed":
+            return trial["retained_action"] + "_but_marginal_regressed"
+        return None
+    if verdict == "regressed" and status == "accepted":
         return "accepted_but_marginal_regressed"
     if verdict == "improved" and status == "rejected":
         return "rejected_but_marginal_improved"
@@ -577,6 +588,11 @@ def _summarise(rows):
         "trial_marginal_scored": marginal_scored,
         "marginal_unavailable": dict(marginal_unavailable),
         "trial_findings": dict(trial_findings),
+        "risk_coverage": dict(Counter(
+            trial["risk"]["status"] for _, trial in trial_rows if trial.get("risk"))),
+        "retained_actions": dict(Counter(
+            trial["retained_action"] for _, trial in trial_rows
+            if trial.get("retained_action") and trial.get("coordination_committed", True))),
         "scope_note": "case-level GT effects, plus per-tool effects when the run "
                       "persisted candidate frames; a single-step tool oracle is not "
                       "an upper bound on multi-step composite restoration",

@@ -529,6 +529,13 @@ class LocalRestorationOrchestrator:
                 raise ValueError(
                     f"window {window.index}: output FPS {result.fps} != input {fps}; "
                     "retiming tools are not supported in windowed mode")
+            for offset, frame in enumerate(result.frames):
+                if (getattr(frame, "shape", None) != frames[0].shape
+                        or getattr(frame, "dtype", None) != frames[0].dtype):
+                    raise ValueError(
+                        f"window {window.index}, frame {window.input_start + offset}: "
+                        f"expected {frames[0].shape} uint8, got {getattr(frame, 'shape', None)} "
+                        f"{getattr(frame, 'dtype', None)}, tasks={result.summary.get('completed_tasks')}")
             core = result.frames[window.core_offset:window.core_offset + window.core_length]
             if len(core) != window.core_length:
                 raise ValueError(f"window {window.index}: core slice has {len(core)} frames")
@@ -586,6 +593,8 @@ class LocalRestorationOrchestrator:
                 "completed_tasks": summary.get("completed_tasks", []),
                 "pending_tasks": summary.get("pending_tasks", []),
                 "tool_calls": summary["tool_calls"],
+                **({"reflection_decisions": summary["reflection_decisions"]}
+                   if "reflection_decisions" in summary else {}),
                 "budget_used": budget.used - used_before,
                 "budget_exhausted": bool(summary.get("budget_exhausted")),
                 # This window's own Router cost (a delta), so a reader can

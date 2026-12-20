@@ -13,7 +13,7 @@ if [[ -n "$gpu_index" && -n "$training_pid" ]]; then
     max_utilization=100
 fi
 
-out=experiments/identifier-four-level-baseline-100x2-20261215
+out=experiments/identifier-four-level-baseline-v4-100x2
 mkdir -p "$out"
 exec 9>"$out/launcher.lock"
 flock -n 9
@@ -57,5 +57,5 @@ export CUDA_VISIBLE_DEVICES="$gpu" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_
 export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 runner=(/data1/rrj/conda_envs/agentic_video/bin/python -B -u scripts/run/compare_identifier_baselines.py
         --four-only --four-checkpoint "$checkpoint" --limit 100 --seed 20261215)
-"${runner[@]}" --manifest /data0/rrj/datasets/agentic-video-identifier-reds-v2/test.jsonl --output "$out/non-temporal"
-"${runner[@]}" --temporal --manifest data/benchmark/moavd-inspired-reds-temporal-v1/test.jsonl --output "$out/temporal"
+"${runner[@]}" --moavd --manifest data/benchmark/identifier-reds-v4/test.jsonl --output "$out/non-temporal"
+"${runner[@]}" --temporal --manifest data/benchmark/identifier-reds-v4/test_temporal.jsonl --output "$out/temporal"

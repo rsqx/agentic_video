@@ -453,7 +453,7 @@ def main():
     build.add_argument("--output", type=Path, required=True)
     build.add_argument("--seed", type=int, default=20261128)
     evaluate = commands.add_parser("run")
-    evaluate.add_argument("--manifest", type=Path, required=True)
+    evaluate.add_argument("--manifest", type=Path, default=ROOT / "data/benchmark/identifier-reds-v4/test_temporal_same_geometry.jsonl")
     evaluate.add_argument("--output", type=Path, required=True)
     evaluate.add_argument("--config-dir", type=Path, default=ROOT / "configs/ablations")
     evaluate.add_argument("--adaptive-settings", type=Path,

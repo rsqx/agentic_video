@@ -1331,3 +1331,20 @@ def test_paired_order_from_region_to_prompt(tmp_path, monkeypatch):
     assert evidence["regions"] == 1 and len(client.prompts[0]) < 4096
     router.schedule(["brightening", "denoising"])
     assert "paired_order_evidence" not in json.loads(client.prompts[-1])
+
+
+def test_same_geometry_rejects_upscaled_candidate_before_scoring():
+    cfg = _cfg()
+    cfg["inference"]["preserve_geometry"] = True
+    cfg["agents"]["router"].update(execution_mode="linear", with_rollback=False)
+    loop = build_loop(cfg, assessor=CountingAssessor())
+    class Upscale(Identity):
+        tool_name = "upscale"
+        def run(self, frames):
+            return [frame.repeat(4, axis=0) for frame in frames]
+    fallback = Identity()
+    loop._tools_for = lambda *args: [Upscale(), fallback]
+    with pytest.raises(ValueError, match="resolution changed"):
+        loop._run_tool(Upscale(), _frames(), 24)
+    assert loop._run_tool(fallback, _frames(), 24)[0].shape == (16, 24, 3)
+    assert loop._eval_to_agenda([("low resolution", "high")], fps=24) == []
