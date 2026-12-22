@@ -1,0 +1,10 @@
+{
+  "status": "running",
+  "pid": 2189117,
+  "gpu": "GPU-910e1310-cc8d-7eac-d983-4b67a0ad9df7",
+  "case": "179-v4-test-00-temporal",
+  "tool": "vrt_deblur",
+  "tile": 64,
+  "finished": 0,
+  "total": 20
+}

@@ -24,6 +24,7 @@ from baseline.orchestrator.budget import ToolBudgetExhausted
 from baseline.orchestrator.experience import ExperienceStore
 from baseline.orchestrator.protocol_policy import PROTOCOLS, resolve_protocol
 from baseline.tools import load_toolbox
+from baseline.tools.gpu_memory import guarded_agent_call
 from baseline.video_io import write_video, validate_frames
 from baseline.media import read_media, write_frames
 
@@ -414,7 +415,8 @@ class ThreeAgentLoop:
         stride = self.cfg["agents"]["identifier"].get("sample_stride", 8)
         with self._timed("identifier_initial"):
             self._count("identifier")
-            evals = self.identifier.evaluate(frames, sample_stride=stride, fps=fps)
+            evals = guarded_agent_call(self, self.identifier.evaluate,
+                                       frames, sample_stride=stride, fps=fps)
         agenda = self._eval_to_agenda(self._aggregate_eval(evals), fps)
         if isinstance(self.router, Router):
             self.router.video_context = {"source_fps": fps, "current_fps": fps,
@@ -513,7 +515,8 @@ class ThreeAgentLoop:
         if initial_plan is None:
             with self._timed("identifier_initial"):
                 self._count("identifier")
-                evals = self.identifier.evaluate(core, sample_stride=stride, fps=fps)
+                evals = guarded_agent_call(self, self.identifier.evaluate,
+                                           core, sample_stride=stride, fps=fps)
             video_eval = self._aggregate_eval(evals)
             agenda = self._eval_to_agenda(video_eval, fps)
             levels = resolve_levels(self.cfg["agents"]["identifier"])
@@ -601,8 +604,17 @@ class ThreeAgentLoop:
                             history.append(prior["tool"])
                 context = reflection_state(retained_checks, levels, history) if audit else None
                 if self.early_stop and (budget is None or budget.available()):
-                    stop = self.reflection_experience.stop(context, plan, self._candidates)
-                    if not stop and round_trials:
+                    forecast = self.reflection_experience.forecast(
+                        context, plan, self._candidates,
+                        failed_cache=failed_cache, version=version,
+                        remaining=budget.report()["remaining"] if budget is not None else None,
+                        task_for=self._deg_to_subtask if self.lookahead else None)
+                    stop = None
+                    if forecast["decision"] == "stop":
+                        stop = {"reason": "predicted_low_gain", **forecast}
+                    elif forecast["decision"] == "continue":
+                        streaks.clear()
+                    elif round_trials:
                         stop = stop_evidence(streaks, round_trials, plan, reflection_cfg)
                     if stop:
                         transitions.append({"round": round_idx - 1, "action": "early_stop",
@@ -627,8 +639,9 @@ class ThreeAgentLoop:
                 if self.gate and not retained_checks and candidates and (budget is None or budget.available()):
                     with self._timed("identifier_lookahead_baseline"):
                         self._count("identifier")
-                        retained_checks = self.identifier.evaluate(
-                            self._core(snapshot), sample_stride=stride,
+                        retained_checks = guarded_agent_call(
+                            self, self.identifier.evaluate, self._core(snapshot),
+                            sample_stride=stride,
                             fps=self._output_fps(fps, len(frames), len(snapshot)))
                     context = reflection_state(retained_checks, levels, history)
                 if self.cfg["agents"]["assessor"].get("type") in VIDEO_MOS_TYPES:
@@ -683,14 +696,15 @@ class ThreeAgentLoop:
                                 self._audit_candidate(snapshot, output, trial)
                             with self._timed("assessor", trial):
                                 self._count("assessor")
-                                severity = self.assessor.evaluate(self._core(output),
-                                                                  sample_stride=stride, focus=task)
+                                severity = guarded_agent_call(
+                                    self, self.assessor.evaluate, self._core(output),
+                                    sample_stride=stride, focus=task)
                             if task == "video_frame_interpolation":
                                 with self._timed("identifier_verification", trial):
                                     self._count("identifier")
-                                    checks = self.identifier.evaluate(
-                                        self._core(output), sample_stride=stride,
-                                        fps=trial["output_fps"])
+                                    checks = guarded_agent_call(
+                                        self, self.identifier.evaluate, self._core(output),
+                                        sample_stride=stride, fps=trial["output_fps"])
                                 severity = self._verification_severity(checks, task)
                                 trial["verification"] = "identifier"
                             if severity not in levels:
@@ -1004,7 +1018,8 @@ class ThreeAgentLoop:
         current_fps = self._output_fps(fps, input_count, len(frames))
         with self._timed("identifier_post_commit"):
             self._count("identifier")
-            checks = self.identifier.evaluate(core, sample_stride=stride, fps=current_fps)
+            checks = guarded_agent_call(self, self.identifier.evaluate, core,
+                                        sample_stride=stride, fps=current_fps)
         diagnosis = self._aggregate_eval(checks)
         residual = self._eval_to_agenda(diagnosis, current_fps)
         if partial and task not in residual:
@@ -1144,7 +1159,8 @@ class ThreeAgentLoop:
                     self._audit_candidate(snapshot, output, trial, original=original)
                 with self._timed("assessor", trial):
                     self._count("assessor")
-                    assessment = self.assessor.assess(self._core(output), focus=task)
+                    assessment = guarded_agent_call(self, self.assessor.assess,
+                                                    self._core(output), focus=task)
                 score = assessment["raw_score"]
                 if isinstance(score, bool) or not isinstance(score, (int, float)) or not np.isfinite(score):
                     raise ValueError("Invalid assessor MOS")
@@ -1195,8 +1211,9 @@ class ThreeAgentLoop:
                 timing = {"fps": trial["output_fps"]} if fps is not None else {}
                 with self._timed("identifier_verification", trial):
                     self._count("identifier")
-                    checks = self.identifier.evaluate(self._core(output),
-                                                      sample_stride=stride, **timing)
+                    checks = guarded_agent_call(
+                        self, self.identifier.evaluate, self._core(output),
+                        sample_stride=stride, **timing)
                 severity = self._verification_severity(checks, task)
                 if self.gate and not trial["risk_rejections"]:
                     changes = diagnose_effects(before_checks, checks, levels, task,
@@ -1288,14 +1305,16 @@ class ThreeAgentLoop:
             reasons = trial["risk_rejections"]
             with self._timed("assessor", trial):
                 self._count("assessor")
-                assessment = self.assessor.assess(self._core(output), focus=task)
+                assessment = guarded_agent_call(self, self.assessor.assess,
+                                                self._core(output), focus=task)
             score = assessment["raw_score"]
             if isinstance(score, bool) or not isinstance(score, (int, float)) or not math.isfinite(score):
                 raise ValueError("Invalid assessor MOS")
             trial["assessment"] = assessment
             with self._timed("identifier_verification", trial):
                 self._count("identifier")
-                checks = self.identifier.evaluate(self._core(output), sample_stride=stride, fps=fps)
+                checks = guarded_agent_call(self, self.identifier.evaluate,
+                                            self._core(output), sample_stride=stride, fps=fps)
             severity = self._verification_severity(checks, task)
             changes = diagnose_effects(before_checks, checks, levels, task, self._deg_to_subtask)
             if changes["reason"]:
@@ -1356,8 +1375,9 @@ class ThreeAgentLoop:
                 try:
                     with self._timed("assessor", trial):
                         self._count("assessor")
-                        severity = self.assessor.evaluate(self._core(current), sample_stride=stride,
-                                                          focus=task)
+                        severity = guarded_agent_call(
+                            self, self.assessor.evaluate, self._core(current),
+                            sample_stride=stride, focus=task)
                     if severity not in self.cfg["agents"]["identifier"].get("severity_levels", LEVELS):
                         raise ValueError("Invalid assessor severity")
                     # Linear P0 runs without an Identifier, so the Assessor is the
@@ -1396,7 +1416,8 @@ class ThreeAgentLoop:
                 if source == "assessor_quality_band":
                     if self.cfg["agents"]["assessor"].get("type") in VIDEO_MOS_TYPES:
                         self._count("assessor")
-                        assessment = self.assessor.assess(self._core(snapshot), focus=task)
+                        assessment = guarded_agent_call(
+                            self, self.assessor.assess, self._core(snapshot), focus=task)
                         return {"severity": assessment.get("severity"),
                                 "assessor_band": assessment.get("severity"),
                                 "assessor_raw": assessment.get("raw_score"),
@@ -1406,14 +1427,16 @@ class ThreeAgentLoop:
                     # ``evaluate``, so the baseline must come from the same call
                     # and not from whatever ``last_assessment`` happens to hold.
                     self._count("assessor")
-                    severity = self.assessor.evaluate(self._core(snapshot),
-                                                      sample_stride=stride, focus=task)
+                    severity = guarded_agent_call(
+                        self, self.assessor.evaluate, self._core(snapshot),
+                        sample_stride=stride, focus=task)
                     return {"severity": severity, "assessor_band": severity,
                             "decision_source": "assessor_quality_band",
                             "round": None, "task": task, "tool": None}
                 self._count("identifier")
-                checks = self.identifier.evaluate(self._core(snapshot),
-                                                  sample_stride=stride, fps=fps)
+                checks = guarded_agent_call(
+                    self, self.identifier.evaluate, self._core(snapshot),
+                    sample_stride=stride, fps=fps)
                 return {"severity": self._verification_severity(checks, task),
                         "decision_source": "identifier",
                         "round": None, "task": task, "tool": None}

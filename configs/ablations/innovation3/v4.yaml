@@ -1,0 +1,114 @@
+base: configs/ablations/innovation1/A.yaml
+support: configs/ablations/innovation3/support.yaml
+manifests:
+  main: data/benchmark/identifier-reds-v4/test_temporal_same_geometry.jsonl
+  experience: data/benchmark/identifier-reds-v4/test_temporal_same_geometry.jsonl
+  feedback: data/benchmark/identifier-reds-v4/test_temporal_same_geometry.jsonl
+validation_manifest: data/benchmark/identifier-reds-v4/val.jsonl
+window_frames: 10
+seed: 0
+budget_per_window: 5
+shared:
+  audit_risk: true
+  max_task_commits: 3
+suites:
+  main:
+    router: offline
+    # Task-specific tool sets stay fixed across all R and L groups.
+    tools:
+      video_denoising: [vrt_denoise]
+      video_deblurring: [vrt_deblur]
+      video_decompression: [avernet]
+      low_light_enhancement: [mirnet]
+      video_dehazing: [mapnet]
+      video_deraining: [s2vd_nturain]
+    modules:
+      refresh: {post_commit: true}
+      gate:
+        risk_gate: true
+        risk_limits: {temporal_risk: 0.004, content_risk: 0.20, color_risk: 0.01, motion_risk: 0.02}
+      recovery: {partial_recovery: true}
+      stop: {early_stop: true, min_gain_levels: 1, patience: 1}
+      repair: {lookahead: true}
+      cumulative:
+        cumulative_limits: {temporal_risk: 0.008, content_risk: 0.30, color_risk: 0.02, motion_risk: 0.04}
+      cost: {cost_per_call: 0.1, risk_penalty: 0.1}
+    groups:
+      R0: []
+      R1: [refresh]
+      R2: [refresh, gate]
+      R3: [refresh, gate, recovery]
+      R4: [refresh, gate, recovery, stop]
+      R5: [refresh, gate, recovery, stop, repair]
+      R6: [refresh, gate, recovery, stop, repair, cumulative]
+      R7: [refresh, gate, recovery, stop, repair, cumulative, cost]
+      L1: [refresh, gate, stop, repair, cumulative, cost]
+      L2: [refresh, gate, recovery, repair, cumulative]
+      L3: [refresh, gate, recovery, stop, cumulative, cost]
+    contrasts:
+      - [R0, R1, [refresh]]
+      - [R1, R2, [gate]]
+      - [R2, R3, [recovery]]
+      - [R3, R4, [stop]]
+      - [R4, R5, [repair]]
+      - [R5, R6, [cumulative]]
+      - [R6, R7, [cost]]
+      - [L1, R7, [recovery]]
+      - [L2, R7, [stop, cost]]
+      - [L3, R7, [repair]]
+  experience:
+    router: offline
+    tools:
+      video_denoising: [vrt_denoise]
+      video_deblurring: [vrt_deblur]
+    window_operations: [blur, noise]
+    modules:
+      refresh: {post_commit: true}
+      gate:
+        risk_gate: true
+        risk_limits: {temporal_risk: 0.004, content_risk: 0.20, color_risk: 0.01, motion_risk: 0.02}
+      recovery: {partial_recovery: true}
+      stop: {early_stop: true, min_gain_levels: 1, patience: 1}
+      repair: {lookahead: true}
+      cumulative:
+        cumulative_limits: {temporal_risk: 0.008, content_risk: 0.30, color_risk: 0.02, motion_risk: 0.04}
+      cost: {cost_per_call: 0.1, risk_penalty: 0.1}
+      prior:
+        experience_path: experiments/innovation3-v4/experience/library.json
+        min_sources: 3
+        call_cost_db: 0.02
+        risk_cost_db: 0.05
+      adaptive: {adaptive_limits: true}
+    groups:
+      E0: [refresh, gate, recovery, stop, repair, cumulative, cost]
+      E1: [refresh, gate, recovery, stop, repair, cumulative, cost, prior]
+      E2: [refresh, gate, recovery, stop, repair, cumulative, cost, prior, adaptive]
+    contrasts:
+      - [E0, E1, [prior]]
+      - [E1, E2, [adaptive]]
+  feedback:
+    router: custom
+    tools:
+      video_denoising: [vrt_denoise]
+      video_deblurring: [vrt_deblur]
+      video_decompression: [avernet]
+      low_light_enhancement: [mirnet]
+      video_dehazing: [mapnet]
+      video_deraining: [s2vd_nturain]
+    modules:
+      refresh: {post_commit: true}
+      gate:
+        risk_gate: true
+        risk_limits: {temporal_risk: 0.004, content_risk: 0.20, color_risk: 0.01, motion_risk: 0.02}
+      recovery: {partial_recovery: true}
+      stop: {early_stop: true, min_gain_levels: 1, patience: 1}
+      repair: {lookahead: true}
+      cumulative:
+        cumulative_limits: {temporal_risk: 0.008, content_risk: 0.30, color_risk: 0.02, motion_risk: 0.04}
+      cost: {cost_per_call: 0.1, risk_penalty: 0.1}
+      feedback: {failure_feedback: true}
+    groups:
+      F0: [refresh, gate, recovery, stop, repair, cumulative, cost]
+      F1: [refresh, gate, recovery, stop, repair, cumulative, cost, feedback]
+    contrasts:
+      - [F0, F1, [feedback]]

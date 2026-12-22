@@ -1,0 +1,26 @@
+base: configs/ablations/innovation1/A.yaml
+window_protocol:
+  split: test
+  manifest: data/benchmark/identifier-reds-v4/test_temporal_same_geometry.jsonl
+  window_frames: 10
+  selection: stratified-by-source-severity-composition-transition
+  seed: 0
+  maximum_windows_per_source: 4
+  budget_per_window: 5
+  execution: one independent ten-frame ThreeAgentLoop restore per window
+  reference_use: offline PSNR and SSIM only, never passed to Identifier or Router
+  router: unchanged within each suite
+  tools: unchanged within each suite
+  notes:
+    - GPU is not currently available. Generation and plan validation do not construct models.
+    - Model inference and ablation measurements have not been started.
+    - Experience groups use a validation-only library frozen from the REDS V4 val manifest.
+    - The failure-feedback suite requires the configured online Router backend and credentials.
+    - Cost values are policy penalties and remain separate from measured wall time and tool calls.
+    - The main suite uses the full test manifest. Experience suite uses windows with both blur and noise.
+    - Threshold values must be fixed from validation before held-out test execution.
+metrics:
+  primary: [psnr_db, ssim]
+  budget: [tool_calls, tool_seconds, budget_exhausted]
+  decisions: [risk_rejections, partial_recoveries, lookahead_calls, early_stops, retained_candidates]
+  router: [schedule_calls, reschedule_calls, backend_calls, http_attempts, prompt_tokens, completion_tokens]

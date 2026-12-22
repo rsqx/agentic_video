@@ -1,0 +1,310 @@
+{
+  "samples": 400,
+  "parse_failures": 0,
+  "exact_match": 0.345,
+  "severity_accuracy": 0.8928125,
+  "confusion_columns": [
+    "none",
+    "low",
+    "medium",
+    "high",
+    "invalid"
+  ],
+  "per_category": {
+    "noise": {
+      "accuracy": 0.9025,
+      "balanced_accuracy": 0.7521649786912242,
+      "active_severity_accuracy": 0.6636363636363637,
+      "ordinal_mae_valid_only": 0.11,
+      "confusion": [
+        [
+          288,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          10,
+          21,
+          10,
+          0,
+          0
+        ],
+        [
+          2,
+          6,
+          21,
+          5,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          31,
+          0
+        ]
+      ]
+    },
+    "compression": {
+      "accuracy": 0.845,
+      "balanced_accuracy": 0.6867732558139534,
+      "active_severity_accuracy": 0.6,
+      "ordinal_mae_valid_only": 0.16,
+      "confusion": [
+        [
+          245,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          23,
+          16,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          39,
+          10,
+          0
+        ],
+        [
+          1,
+          0,
+          17,
+          38,
+          0
+        ]
+      ]
+    },
+    "blur": {
+      "accuracy": 0.9225,
+      "balanced_accuracy": 0.8405490580797395,
+      "active_severity_accuracy": 0.7950819672131147,
+      "ordinal_mae_valid_only": 0.0825,
+      "confusion": [
+        [
+          272,
+          5,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          28,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          8,
+          44,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          25,
+          0
+        ]
+      ]
+    },
+    "dark": {
+      "accuracy": 0.8875,
+      "balanced_accuracy": 0.7847730868393298,
+      "active_severity_accuracy": 0.7096774193548387,
+      "ordinal_mae_valid_only": 0.1125,
+      "confusion": [
+        [
+          245,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          38,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          45,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          26,
+          27,
+          0
+        ]
+      ]
+    },
+    "low resolution": {
+      "accuracy": 0.9975,
+      "balanced_accuracy": 0.9916666666666667,
+      "active_severity_accuracy": 0.99,
+      "ordinal_mae_valid_only": 0.0025,
+      "confusion": [
+        [
+          300,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          41,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          29,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          29,
+          0
+        ]
+      ]
+    },
+    "low frame rate": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "active_severity_accuracy": 1.0,
+      "ordinal_mae_valid_only": 0.0,
+      "confusion": [
+        [
+          310,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          31,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          27,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32,
+          0
+        ]
+      ]
+    },
+    "rain": {
+      "accuracy": 0.7175,
+      "balanced_accuracy": 0.46252788591124144,
+      "active_severity_accuracy": 0.28205128205128205,
+      "ordinal_mae_valid_only": 0.365,
+      "confusion": [
+        [
+          243,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          11,
+          20,
+          13,
+          0
+        ],
+        [
+          8,
+          9,
+          14,
+          28,
+          0
+        ],
+        [
+          4,
+          4,
+          22,
+          19,
+          0
+        ]
+      ]
+    },
+    "haze": {
+      "accuracy": 0.87,
+      "balanced_accuracy": 0.701915050440466,
+      "active_severity_accuracy": 0.6071428571428571,
+      "ordinal_mae_valid_only": 0.1375,
+      "confusion": [
+        [
+          280,
+          6,
+          2,
+          0,
+          0
+        ],
+        [
+          5,
+          23,
+          6,
+          0,
+          0
+        ],
+        [
+          1,
+          15,
+          26,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          19,
+          0
+        ]
+      ]
+    }
+  },
+  "manifest": "/data0/rrj/datasets/agentic-video-identifier-reds-v4/test.jsonl",
+  "config": "/data1/rrj/code/agentic_video/experiments/identifier-reds-v4-train14/epoch-006/identifier.yaml",
+  "smoke_run": false,
+  "training_smoke_run": false,
+  "evaluation_subset": false,
+  "source_isolation_checked": true,
+  "source_overlap": null
+}

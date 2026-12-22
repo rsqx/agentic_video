@@ -1,16 +1,22 @@
-"""Freeze validation trajectories from tool_oracle.json for window-local reflection."""
+"""Freeze validation trajectories from trajectories.json or tool_oracle.json."""
 import argparse
 import json
-from pathlib import Path
 import sys
 import tempfile
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from baseline.orchestrator.reflection.experience import extract
 
 
 def build(report, output):
-    payload = extract(json.loads(report.read_text())["cases"])
+    if report.resolve() == output.resolve():
+        raise ValueError("choose an output distinct from the trajectory report")
+    source = json.loads(report.read_text())
+    protocol = source.get("protocol")
+    if protocol is None and report.name == "tool_oracle.json":
+        protocol = {"mode": "tool_oracle", "metrics": "evaluate_frames, frame-mean PSNR and SSIM"}
+    payload = extract(source["cases"], protocol=protocol)
     data = json.dumps(payload, ensure_ascii=False, allow_nan=False, indent=2)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=output.parent, delete=False, mode="w") as stream:

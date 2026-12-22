@@ -29,13 +29,18 @@ backends:
     base_url: https://api.minimaxi.com/v1
     api_key_env: MINIMAX_API_KEY
 
+  gpt:
+    model: gpt-4o
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+
   myds:
     model: deepseek-v4.1-flash
     base_url: https://api.daapsaak.top/v1
     api_key_env: MY_DEEPSEEK_KEY
 
   gpt_relay:
-    model: gpt-6-sol
+    model: gpt-6.1-sol
     base_url: https://ai98pro.xyz/v1
     api_key_env: OPENAI_API_KEY
 

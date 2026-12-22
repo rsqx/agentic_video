@@ -1,0 +1,60 @@
+{
+  "dataset": "full_8_degradation_temporal_v4_lite_paper_strict",
+  "samples": 40,
+  "execution_protocol": "paper_strict",
+  "router_type": "gpt_relay",
+  "router_backend": "gpt_relay / gpt-6.1-sol",
+  "input_psnr_alignment": "bicubic spatial + linear temporal to GT",
+  "output_psnr_alignment": "same deterministic alignment to GT",
+  "preserve_tool_input_geometry": true,
+  "degradations": [
+    "noise",
+    "compression",
+    "blur",
+    "dark",
+    "low resolution",
+    "low frame rate",
+    "rain",
+    "haze"
+  ],
+  "degradation_sample_counts": {
+    "noise": 13,
+    "compression": 17,
+    "blur": 13,
+    "dark": 16,
+    "low resolution": 12,
+    "low frame rate": 10,
+    "rain": 17,
+    "haze": 13
+  },
+  "psnr_note": "For LR/VFI inputs, apply logged bicubic spatial and linear temporal alignment to both input and pipeline output. These categories are diagnosed, while geometry-changing restoration tools are infeasible in the current fixed-window protocol.",
+  "groups": {
+    "A": "A",
+    "F": "F"
+  },
+  "manifest": {
+    "path": "/data1/rrj/code/agentic_video/experiments/innovation1-v4-e003-dense-lite40-paper-strict-gptrelay-gpu7/selected_40.jsonl",
+    "bytes": 173525,
+    "sha256": "4ca78032ed1db18981673820b1b2a9cc0b37ad1b36f8cd0a1e2ee1ebbe68fdd2"
+  },
+  "configs": {
+    "A": {
+      "path": "/data1/rrj/code/agentic_video/configs/ablations/innovation1/A_paper_strict.yaml",
+      "bytes": 23174,
+      "sha256": "c55e24f9ceeaaab9b43816a855d3ded416d377ab2fc01d5d8d82f00e51380aed"
+    },
+    "F": {
+      "path": "/data1/rrj/code/agentic_video/configs/ablations/innovation1/F_paper_strict.yaml",
+      "bytes": 23779,
+      "sha256": "99c7c8537fa581c68436eac6da4243ff7d6549e2dbf3c04d2c49fd0b458f4408"
+    }
+  },
+  "gpu": "GPU-7a84ce10-4661-8099-cb32-e88020b4b11e",
+  "operational_fixes": [
+    "FastLLVE excluded after observed >22 GiB transient allocation OOM",
+    "RainVIDSS timeout increased to 1800 seconds",
+    "retry incomplete and error records",
+    "require GPU memory.used below 5000 MiB",
+    "allow 8 attempts with bounded backoff"
+  ]
+}

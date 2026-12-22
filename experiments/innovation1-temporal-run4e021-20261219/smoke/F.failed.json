@@ -1,5 +1,0 @@
-{
-  "group": "F",
-  "case": "172-test-04-temporal",
-  "error": "Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/experiments/innovation1-temporal-run4e021-20261219/smoke.py\", line 106, in <module>\n    run(group, plan[group])\n  File \"/data1/rrj/code/agentic_video/experiments/innovation1-temporal-run4e021-20261219/smoke.py\", line 59, in run\n    result = loop.restore_frames(frames, fps)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/orchestrator/local_restoration/orchestrator.py\", line 616, in restore_frames\n    validate_frames(stitched, expected_count=len(frames))\n  File \"/data1/rrj/code/agentic_video/src/baseline/video_io.py\", line 19, in validate_frames\n    raise ValueError(\"Frames must have consistent HWC uint8 BGR shapes\")\nValueError: Frames must have consistent HWC uint8 BGR shapes\n"
-}

@@ -1,7 +1,8 @@
 identifier:
   device: cuda
   dtype: bfloat16
-  lora_path: null
+  lora_path: /data1/rrj/code/agentic_video/experiments/identifier-reds-v4-train14/epoch-006/adapter
+  lora_trainable: true
   max_new_tokens: 512
   max_parse_attempts: 1
   max_pixels: 1003520
@@ -14,7 +15,7 @@ identifier:
   type: qwen_vl_local
 project_root: /data1/rrj/code/agentic_video
 training:
-  epochs: 3
+  epochs: 9
   gradient_accumulation: 4
   gradient_checkpointing: true
   language_target_modules:

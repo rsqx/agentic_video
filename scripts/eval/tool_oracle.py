@@ -55,8 +55,10 @@ def _load_manifest(dataset):
     path = dataset / "manifest.jsonl"
     rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
     for row in rows:
-        for key in ("degraded_path", "gt_path"):
-            value = Path(row[key])
+        if "case_id" not in row:
+            row["case_id"] = row["id"]
+        for key, alias in (("degraded_path", "input"), ("gt_path", "gt")):
+            value = Path(row[key] if key in row else row[alias])
             row[key] = str(value if value.is_absolute() else dataset / value)
     return {row["case_id"]: row for row in rows}
 

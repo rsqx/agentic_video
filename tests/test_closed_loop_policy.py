@@ -668,7 +668,19 @@ def test_low_gain_stops_before_next_tool_without_claiming_completion():
     assert np.all(np.stack(result.frames) == 30)
 
 
-def _lookahead_run(tmp_path, repair, *, limit=2, safe_alternative=False, gate=True):
+def test_confident_continue_vetoes_rule_stop(monkeypatch):
+    from baseline.orchestrator.reflection.experience import ReflectionExperience
+
+    def forecast(self, context, *args, **kwargs):
+        return {"decision": "continue" if context["history"] else "abstain"}
+
+    monkeypatch.setattr(ReflectionExperience, "forecast", forecast)
+    policy = {"early_stop": True, "min_gain_levels": 2, "patience": 1, "post_commit": True}
+    result = _decision_run([_Candidate("slight", 30)], policy)
+    assert result.summary["budget"]["used"] >= 2
+
+
+def _lookahead_run(tmp_path, repair, *, limit=2, safe_alternative=False, gate=True, experience=None):
     from baseline.orchestrator.factory import build_loop
     from baseline.orchestrator.budget import ToolBudget
 
@@ -678,6 +690,8 @@ def _lookahead_run(tmp_path, repair, *, limit=2, safe_alternative=False, gate=Tr
     cfg["orchestrator"] = {"reflection_policy": {
         "risk_gate": gate, "lookahead": True, "partial_recovery": True,
         "early_stop": True, "risk_limits": {"temporal_p95": 0.1}}}
+    if experience:
+        cfg["orchestrator"]["reflection_policy"]["experience_path"] = str(experience)
 
     class Diagnostic:
         def evaluate(self, frames, **kwargs):
@@ -695,6 +709,30 @@ def _lookahead_run(tmp_path, repair, *, limit=2, safe_alternative=False, gate=Tr
     loop = build_loop(cfg, identifier=Diagnostic(), assessor=Stub(["low"]), toolbox=tools)
     return loop.restore_frames([np.full((32, 48, 3), 20, np.uint8)] * 4, 24,
                                work=tmp_path, budget=ToolBudget(limit))
+
+
+@pytest.mark.parametrize("budget", [1, 2])
+def test_joint_prediction_vetoes_stop_only_when_affordable(tmp_path, budget):
+    from baseline.orchestrator.reflection.experience import extract, state
+
+    levels = resolve_levels(_cfg()["agents"]["identifier"])
+    context = state([[("dark", "high"), ("noise", "none")]], levels, [])
+    trial = {"task": "brightening", "tool": "gain", "round": 1, "status": "rejected",
+             "retained": False, "risk": {"status": "measured", "temporal_p95": 0.01},
+             "reflection_state": context, "marginal_delta": {"psnr": -1}}
+    pair = dict(trial, tool="denoise", marginal_delta={"psnr": 1},
+                lookahead={"parent_tool": "gain", "repair_task": "denoising"})
+    path = tmp_path / "experience.json"
+    path.write_text(json.dumps(extract([
+        {"source_id": i, "id": str(i), "split": "val", "trials": [trial, pair]}
+        for i in range(3)])))
+    result = _lookahead_run(tmp_path, _Candidate("denoise", 60), limit=budget, experience=path)
+    if budget == 2:
+        assert result.summary["budget"]["used"] == 2
+        assert result.summary["trials"][-1]["retained"]
+    else:
+        assert result.summary["budget"]["used"] == 0
+        assert result.summary["state_transitions"][0]["reason"] == "predicted_low_gain"
 
 
 def test_lookahead_commits_only_final_state(tmp_path):

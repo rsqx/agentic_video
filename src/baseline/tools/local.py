@@ -27,6 +27,18 @@ GPU_RELEASE_TIMEOUT = 60.0
 GPU_RELEASE_POLL = 0.5
 
 
+def _worker_env(cfg):
+    """Keep the parent allocator settings out of incompatible legacy torch workers."""
+    env = os.environ.copy()
+    if cfg.get("worker_pythonpath"):
+        env["PYTHONPATH"] = str(resolve_path(cfg["worker_pythonpath"]))
+    paths = [cfg.get("python", ""), cfg.get("worker_pythonpath", "")]
+    if any("video-legacy" in Path(str(p)).parts for p in paths):
+        for name in ("PYTORCH_CUDA_ALLOC_CONF", "PYTORCH_ALLOC_CONF"):
+            env.pop(name, None)
+    return env
+
+
 def resolve_path(value):
     path = Path(os.path.expandvars(str(value))).expanduser()
     return path if path.is_absolute() else ROOT / path
@@ -211,9 +223,7 @@ class LocalTool:
             cmd.append("--probe")
         else:
             cmd += ["--input", str(input_dir), "--output", str(output_dir)]
-        env = os.environ.copy()
-        if self.cfg.get("worker_pythonpath"):
-            env["PYTHONPATH"] = str(resolve_path(self.cfg["worker_pythonpath"]))
+        env = _worker_env(self.cfg)
         if self.cfg.get("cuda_home"):
             cuda_home = resolve_path(self.cfg["cuda_home"])
             env["CUDA_HOME"] = env["CUDA_PATH"] = str(cuda_home)

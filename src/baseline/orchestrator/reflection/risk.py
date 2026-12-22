@@ -35,7 +35,7 @@ def measure(before, after):
         return dict(result, status="insufficient_context")
     gray, source, edges, colors = _features(before)
     restored_gray, output, candidate_edges, restored_colors = _features(after)
-    color_changes, motion_changes = [], []
+    color_changes, motion_changes, source_motion = [], [], []
     y, x = np.indices(gray[0].shape, dtype=np.float32)
     grid = np.stack((x, y), axis=-1)
     changes, losses, fractions = [], [], []
@@ -56,6 +56,7 @@ def measure(before, after):
         if fractions[-1] < 0.6:
             skipped["low_coverage"] += 1
             continue
+        source_motion.append(float(np.linalg.norm(flow[valid], axis=-1).mean() / np.hypot(*left.shape)))
         original = np.abs(source[i] - _warp(source[i+1], mapping))
         restored = np.abs(output[i] - _warp(output[i+1], mapping))
         changes.append(float(np.maximum(restored - original, 0)[valid].mean()))
@@ -85,7 +86,7 @@ def measure(before, after):
     return dict(result, status="partial" if skipped else "measured",
                 temporal_risk=float(np.mean(changes)),
                 color_risk=float(np.mean(color_changes)),
-                motion_pairs=len(motion_changes),
+                motion_pairs=len(motion_changes), source_motion=float(np.mean(source_motion)),
                 motion_risk=float(np.mean(motion_changes)) if motion_changes else None,
                 temporal_p95=float(np.percentile(changes, 95)),
                 content_risk=float(np.mean(losses)) if losses else None)

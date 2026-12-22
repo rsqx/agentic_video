@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "tool": "vrt_deblur",
+      "id": "179-v4-test-00-temporal",
+      "start": 48,
+      "end": 60,
+      "active_severity": "high"
+    },
+    {
+      "tool": "vrt_denoise",
+      "id": "066-v4-test-14-temporal",
+      "start": 12,
+      "end": 24,
+      "active_severity": "medium"
+    },
+    {
+      "tool": "vrt_deblur",
+      "id": "043-v4-test-08-temporal",
+      "start": 8,
+      "end": 20,
+      "active_severity": "high"
+    },
+    {
+      "tool": "vrt_denoise",
+      "id": "115-v4-test-12-temporal",
+      "start": 56,
+      "end": 68,
+      "active_severity": "medium"
+    }
+  ],
+  "frame_count": 12,
+  "spatial_resolution": [
+    720,
+    1280
+  ],
+  "fps": 24,
+  "spatial_tiles": [
+    64,
+    96,
+    128,
+    160,
+    192
+  ],
+  "temporal_tile": 40,
+  "overlap": [
+    2,
+    8,
+    8
+  ],
+  "manifest_sha256": "f625f0dfffe004b709e29f4090b517f6f8f25ed3b653c591794d70e9dbc1f5cf",
+  "config_sha256": "1424cb2c0681be6aa8d5bdf731052f6521786c169955119a3554b4e330ebb234",
+  "denoise_note": "Production VRT CLI adds fixed-seed sigma=10 noise to the supplied degraded clip.",
+  "metrics": [
+    "psnr",
+    "ssim",
+    "lpips",
+    "maniqa",
+    "clipiqa",
+    "musiq"
+  ],
+  "metric_directions": {
+    "psnr": "higher",
+    "ssim": "higher",
+    "lpips": "lower",
+    "maniqa": "higher",
+    "clipiqa": "higher",
+    "musiq": "higher"
+  },
+  "metric_aggregation": "arithmetic mean over every output frame, using the shared baseline evaluator",
+  "metric_device": "cpu",
+  "allow_shared_gpu": false,
+  "max_used_mib": 10000,
+  "psnr": "mean per-frame PSNR, full 720p frames, aligned against original REDS GT",
+  "gpu": "GPU-910e1310-cc8d-7eac-d983-4b67a0ad9df7"
+}

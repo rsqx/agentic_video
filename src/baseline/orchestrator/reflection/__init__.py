@@ -18,7 +18,7 @@ def resolve_policy(settings):
     unknown = sorted(set(policy) - set(FLAGS) - {
         "max_task_commits", "risk_limits", "patience", "min_gain_levels",
         "cumulative_limits", "cost_per_call", "repair_priors", "risk_penalty",
-        "experience_path", "min_sources", "call_cost_db", "adaptive_limits"})
+        "experience_path", "min_sources", "call_cost_db", "risk_cost_db", "adaptive_limits"})
     if unknown:
         raise ValueError(f"Unknown reflection_policy settings: {unknown}")
     for key in FLAGS:
@@ -48,10 +48,12 @@ def resolve_policy(settings):
         raise ValueError("adaptive_limits must be a boolean")
     if policy.get("adaptive_limits") and not (policy.get("experience_path") and policy.get("risk_gate")):
         raise ValueError("adaptive_limits requires experience_path and risk_gate")
-    for key in ("cost_per_call", "risk_penalty", "call_cost_db"):
+    for key in ("cost_per_call", "risk_penalty", "call_cost_db", "risk_cost_db"):
         value = policy.get(key, 0.)
         if type(value) not in (int, float) or not isfinite(value) or value < 0:
             raise ValueError(f"{key} must be finite and non-negative")
+    if policy.get("risk_cost_db") and not policy.get("risk_limits"):
+        raise ValueError("risk_cost_db requires risk_limits")
     if policy.get("cumulative_limits") and not policy.get("risk_gate"):
         raise ValueError("cumulative_limits requires risk_gate")
     priors = policy.get("repair_priors", {})

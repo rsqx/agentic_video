@@ -17,7 +17,7 @@ training:
   val_manifest: /data0/rrj/datasets/agentic-video-identifier-reds-v4/val14/val.jsonl
   test_manifest: /data0/rrj/datasets/agentic-video-identifier-reds-v4/test.jsonl
   output_dir: experiments/identifier-reds-v4-train14
-  epochs: 3
+  epochs: 9
   gradient_accumulation: 4
   learning_rate: 2.0e-05
   weight_decay: 0.01

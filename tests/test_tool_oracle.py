@@ -370,3 +370,13 @@ def test_manifest_paths_are_resolved_against_the_dataset_root(tmp_path):
     rows = ORACLE._load_manifest(dataset)
     assert Path(rows["a"]["degraded_path"]) == dataset / "cases/a/input"
     assert Path(rows["a"]["gt_path"]).is_dir()
+
+
+def test_reflection_manifest_aliases_keep_validation_provenance(tmp_path):
+    sample = {"id": "source-val", "input": "clips/in", "gt": "clips/gt",
+              "split": "val", "source_id": "001"}
+    (tmp_path / "manifest.jsonl").write_text(json.dumps(sample))
+    row = ORACLE._load_manifest(tmp_path)["source-val"]
+    assert row["degraded_path"] == str(tmp_path / "clips/in")
+    assert row["gt_path"] == str(tmp_path / "clips/gt")
+    assert (row["split"], row["source_id"]) == ("val", "001")

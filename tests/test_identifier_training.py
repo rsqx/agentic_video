@@ -179,7 +179,8 @@ def test_metrics_parse_failures_and_active_classes():
     assert metrics["exact_match"] == pytest.approx(1/3)
     assert metrics["per_category"]["noise"]["active_severity_accuracy"] == pytest.approx(1/3)
     assert metrics["per_category"]["noise"]["ordinal_mae_valid_only"] == .5
-    assert metrics["per_category"]["noise"]["confusion"][3][5] == 1
+    invalid = metrics["confusion_columns"].index("invalid")
+    assert metrics["per_category"]["noise"]["confusion"][LEVELS.index("high")][invalid] == 1
 
 
 def test_generation_evaluation_uses_real_predictions(prepared):

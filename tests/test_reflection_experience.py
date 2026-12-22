@@ -8,7 +8,11 @@ import pytest
 from baseline.config import load_config
 from baseline.orchestrator.budget import ToolBudget
 from baseline.orchestrator.factory import build_loop
-from baseline.orchestrator.reflection.experience import ReflectionExperience, extract, state
+from baseline.orchestrator.reflection.experience import (
+    ReflectionExperience,
+    extract,
+    state,
+)
 from baseline.orchestrator.reflection.lookahead import select_repair
 
 LEVELS = ["none", "low", "medium", "high"]
@@ -19,7 +23,8 @@ def cases(gains):
     return [{"id": f"clip-{i}", "source_id": str(i), "split": "val",
              "trials": [{"tool": "gain", "task": "brightening", "round": 1,
                          "reflection_state": CONTEXT, "status": "rejected", "retained": False,
-                         "risk": {"status": "measured", "temporal_risk": 0.01},
+                         "risk": {"status": "measured", "temporal_risk": 0.01,
+                                  "source_motion": 0., "alignment_coverage": 1.},
                          "marginal_delta": {"psnr": gain}}]}
             for i, gain in enumerate(gains)]
 
@@ -128,3 +133,115 @@ def test_branch_uses_paired_gain(tmp_path):
                            lambda category: "denoising", {}, db)
     assert choice[-1] is repair
     assert parent["repair_selection"]["prediction"]["gain_db"] == 1
+
+
+def test_forecast_only_charges_affordable_pairs_and_unknowns_abstain(tmp_path):
+    rows = cases([-1] * 3)
+    for row in rows:
+        row["trials"].append(dict(row["trials"][0], tool="repair",
+                                  marginal_delta={"psnr": 0.3},
+                                  lookahead={"parent_tool": "gain", "repair_task": "denoising"}))
+    policy = library(tmp_path, rows)
+    repair = Tool()
+    repair.tool_name = "repair"
+    tools = {"brightening": [Tool()], "denoising": [repair]}
+
+    def decision(cost, budget):
+        db = ReflectionExperience(dict(policy, call_cost_db=cost))
+        return db.forecast(CONTEXT, ["brightening"], tools.get, remaining=budget,
+                           task_for={"noise": "denoising", "dark": "brightening"}.get)["decision"]
+
+    assert decision(0.1, 2) == "continue"
+    assert decision(0.1, 1) == "stop"
+    assert decision(0.2, 2) == "stop"
+    assert decision(0.1, 0) == "abstain"
+    repair.tool_name = "unseen"
+    assert decision(0.1, 2) == "abstain"
+
+
+def test_risk_penalty_and_different_motion_regime(tmp_path):
+    policy = library(tmp_path, cases([1, 1, 1]))
+    db = ReflectionExperience(dict(policy, risk_limits={"temporal_risk": 0.005}, risk_cost_db=2))
+    prediction = db.predict(CONTEXT, "brightening", "gain")
+    assert prediction["net_db"] == -1 and prediction["risk_rate"] == 1
+    trial = {"task": "brightening", "tool": "gain", "risk": {"source_motion": 0.2}}
+    assert db.limits(CONTEXT, trial, {"temporal_risk": 0.5}) == {"temporal_risk": 0.5}
+
+
+def test_cli_round_trip_and_invalid_state(tmp_path):
+    import subprocess
+    import sys
+
+    root = Path(__file__).resolve().parents[1]
+    report, output = tmp_path / "oracle.json", tmp_path / "library.json"
+    rows = cases([-1, -1, -1])
+    report.write_text(json.dumps({"cases": rows}))
+    subprocess.run([sys.executable, "-B", str(root / "scripts/eval/build_reflection_experience.py"),
+                    str(report), "--output", str(output)], check=True)
+    result = run({"experience_path": str(output), "early_stop": True})
+    assert result["state_transitions"][0]["reason"] == "predicted_low_gain"
+    rows[0]["trials"][0]["reflection_state"] = dict(CONTEXT, severity={"noise": -1})
+    with pytest.raises(ValueError, match="invalid reflection state"):
+        extract(rows)
+
+
+def evaluate_rows(rows, **kwargs):
+    import importlib.util
+
+    path = Path(__file__).resolve().parents[1] / "scripts/eval/eval_reflection_experience.py"
+    spec = importlib.util.spec_from_file_location("eval_reflection_experience", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.evaluate(extract(rows), **kwargs)
+
+
+def test_source_holdout_excludes_every_view_and_reports_empty_metrics():
+    rows = cases([1, 1, 1, 1])
+    rows[-1]["source_group"] = "0"
+    result = evaluate_rows(rows)
+    assert result["source_count"] == 3
+    assert result["overall"]["coverage"] == 0
+    assert result["overall"]["gain_mae_db"] is None
+    assert result["overall"]["fallback_rate"] == 1
+    assert result["overall"]["false_stop_rate"] is None
+    with pytest.raises(ValueError, match="two independent"):
+        evaluate_rows(rows[:1])
+
+
+def test_source_holdout_false_stop_missed_gain_and_risk_gate(tmp_path):
+    import subprocess
+    import sys
+
+    rows = cases([-1, -1, -1, 2])
+    rows[-1]["trials"][0]["risk"]["temporal_risk"] = 0.2
+    data = library(tmp_path, rows)
+    out = tmp_path / "report.json"
+    script = Path(__file__).resolve().parents[1] / "scripts/eval/eval_reflection_experience.py"
+    subprocess.run([sys.executable, "-B", str(script), data["experience_path"], "--output",
+                    str(out), "--risk-limits", '{"temporal_risk": 0.1}', "--adaptive",
+                    "--call-cost-db", "0.25"], check=True)
+    report = json.loads(out.read_text())
+    result = report["overall"]
+    assert result["coverage"] == 1 and result["gain_mae_db"] == 1.5
+    assert result["sign_accuracy"] == 0.75 and result["fallback_rate"] == 0.75
+    assert result["false_stop_rate"] == 1 and result["missed_gain_db"] == 1.75
+    assert result["risk_miss_rate"] == result["false_reject_rate"] == 1
+    assert report["by_source"]["3"]["counts"]["false_stops"] == 1
+
+
+def test_joint_and_marginal_decisions_are_separate_and_incomplete_windows_excluded():
+    rows = cases([-1] * 4)
+    rows[0]["complete"] = False
+    for row in rows:
+        root = row["trials"][0]
+        row["trials"].append(dict(
+            root, status="explored", round=2, tool="repair", task="denoising",
+            reflection_state=dict(CONTEXT, history=["gain"]), marginal_delta={"psnr": 2},
+            branch={"task": "brightening", "reflection_state": CONTEXT, "parent_tool": "gain",
+                        "risk": root["risk"], "marginal_delta": {"psnr": 1}}))
+    result = evaluate_rows(rows)["overall"]
+    assert result["counts"]["actions"] == 12
+    assert result["counts"]["incomplete_decisions"] == 2
+    assert result["counts"]["decisions"] == result["counts"]["continue"] == 6
+    assert result["false_stop_rate"] is None
+    assert result["missed_gain_db"] == 0

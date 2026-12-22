@@ -211,9 +211,12 @@ class Identifier:
         text = self.processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
         inputs = process_visual(self.processor, image, text)
         inputs = inputs.to(self.model.device)
+        options = {"max_new_tokens": self.cfg.get("max_new_tokens", 512)}
+        if self.cfg.get("constrain_severity", False):
+            from .video_decoding import generation_options
+            options = generation_options(self, inputs["input_ids"].shape[1])
         with torch.inference_mode():
-            output = self.model.generate(**inputs, do_sample=False,
-                                         max_new_tokens=self.cfg.get("max_new_tokens", 512))
+            output = self.model.generate(**inputs, do_sample=False, **options)
         generated = output[:, inputs["input_ids"].shape[1]:]
         return self.processor.batch_decode(generated, skip_special_tokens=True)[0]
 
@@ -243,16 +246,22 @@ class Identifier:
             raise ValueError("Expected a positive integer sample stride")
         evidence = None
         if self.schema == "video8":
-            evidence = sample_video(frames, fps, sample_stride, self.cfg.get("max_video_frames", 16))
+            limit = self.cfg.get("max_video_frames", 16)
+            if self.cfg.get("dense_short_clips", False) and len(frames) <= limit:
+                sample_stride = 1
+            evidence = sample_video(frames, fps, sample_stride, limit)
         if self.kind == "stub":
             if evidence is not None:
                 return [list(map(tuple, self.stub))]
             return [list(map(tuple, self.stub)) for _ in frames[::sample_stride]]
-        prompt = identification_prompt(self.degradations, self.levels, evidence,
-                                       self.cfg.get("reference_fps", 24.0))
         attempts = self.cfg.get("max_parse_attempts", 2)
         if not isinstance(attempts, int) or attempts < 1:
             raise ValueError("max_parse_attempts must be positive")
+        if evidence is not None and self.cfg.get("resample_on_failure", False):
+            from .video_decoding import evaluate_video
+            return evaluate_video(self, frames, evidence, attempts)
+        prompt = identification_prompt(self.degradations, self.levels, evidence,
+                                       self.cfg.get("reference_fps", 24.0))
         results = []
         predict = self.predictor or self._predict
         images = ([evidence] if evidence is not None else

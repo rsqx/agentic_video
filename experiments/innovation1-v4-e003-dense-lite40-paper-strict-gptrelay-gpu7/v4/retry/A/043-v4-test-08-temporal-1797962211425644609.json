@@ -1,0 +1,696 @@
+{
+  "id": "043-v4-test-08-temporal",
+  "source_id": "043",
+  "operations": [
+    "blur",
+    "noise",
+    "compression"
+  ],
+  "severities": {
+    "blur": "high",
+    "compression": "medium",
+    "noise": "low"
+  },
+  "scenario": "two_boundaries",
+  "input_psnr": 24.293144808878882,
+  "input_alignment": {
+    "spatial": {
+      "mode": "strict",
+      "shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    "temporal": {
+      "mode": "strict",
+      "frame_count": 100,
+      "retained_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ]
+    }
+  },
+  "status": "incomplete",
+  "summary": {
+    "execution_mode": "reflection",
+    "quality_validated": false,
+    "mode": "model_agents",
+    "status": "incomplete",
+    "initial_plan": [
+      "video_decompression",
+      "motion deblurring"
+    ],
+    "plan_source": "local",
+    "task_severities": {
+      "video_decompression": "low",
+      "motion deblurring": "high"
+    },
+    "core_range": null,
+    "completed_tasks": [],
+    "infeasible_tasks": [],
+    "task_order": {
+      "policy": "router",
+      "seed": null,
+      "changes_order_only": true,
+      "agenda": [
+        "video_decompression",
+        "motion deblurring"
+      ],
+      "planned_order": [
+        "video_decompression",
+        "motion deblurring"
+      ],
+      "policy_record": {
+        "policy": "router",
+        "changes_order_only": true,
+        "affects": [
+          "task_order"
+        ],
+        "fixed": [
+          "diagnosis",
+          "task_set",
+          "candidate_tools",
+          "budget",
+          "reflection",
+          "rollback",
+          "reschedule"
+        ],
+        "effective_order": [
+          "video_decompression",
+          "motion deblurring"
+        ]
+      },
+      "executed_order": []
+    },
+    "experience": {
+      "domain": null,
+      "kind": "disabled"
+    },
+    "pending_tasks": [
+      "motion deblurring",
+      "video_decompression"
+    ],
+    "trials": [
+      {
+        "round": 1,
+        "task": "video_decompression",
+        "tool": "avernet",
+        "seconds": {
+          "tool": 38.48853977204999,
+          "assessor": 44.32423482998274,
+          "identifier_verification": 3.5232561249868013
+        },
+        "worker_cleanup": {
+          "tool": "avernet",
+          "pgid": 1513001,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "input_fps": 24.0,
+        "output_fps": 24.0,
+        "assessment": {
+          "proxy": false,
+          "backend": "internlm",
+          "focus": "video_decompression",
+          "raw_score": 40.25,
+          "quality_0_100": 40.25,
+          "severity": "medium",
+          "severity_is_quality_proxy": true,
+          "spatial_frame_indices": [
+            0,
+            14,
+            28,
+            42,
+            56,
+            70,
+            84,
+            99
+          ],
+          "motion_frame_count": 100
+        },
+        "status": "rejected",
+        "rank": 1,
+        "selected": false,
+        "verification": "identifier",
+        "verification_evaluations": [
+          [
+            [
+              "noise",
+              "none"
+            ],
+            [
+              "compression",
+              "low"
+            ],
+            [
+              "blur",
+              "high"
+            ],
+            [
+              "dark",
+              "none"
+            ],
+            [
+              "low resolution",
+              "none"
+            ],
+            [
+              "low frame rate",
+              "none"
+            ],
+            [
+              "rain",
+              "none"
+            ],
+            [
+              "haze",
+              "none"
+            ]
+          ]
+        ],
+        "severity": "low",
+        "decision_source": "identifier",
+        "identifier_severity": "low",
+        "round_before": null
+      },
+      {
+        "round": 2,
+        "task": "motion deblurring",
+        "tool": "vrt_deblur",
+        "seconds": {
+          "tool": 1054.638637799013,
+          "assessor": 3.9319093999802135
+        },
+        "worker_cleanup": {
+          "tool": "vrt_deblur",
+          "pgid": 1624617,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "input_fps": 24.0,
+        "output_fps": 24.0,
+        "assessment": {
+          "proxy": false,
+          "backend": "internlm",
+          "focus": "motion deblurring",
+          "raw_score": 40.5,
+          "quality_0_100": 40.5,
+          "severity": "medium",
+          "severity_is_quality_proxy": true,
+          "spatial_frame_indices": [
+            0,
+            14,
+            28,
+            42,
+            56,
+            70,
+            84,
+            99
+          ],
+          "motion_frame_count": 100
+        },
+        "status": "scored",
+        "round_before": null
+      },
+      {
+        "round": 2,
+        "task": "motion deblurring",
+        "tool": "rvrt_deblur_dvd",
+        "seconds": {
+          "tool": 77.04634477297077,
+          "assessor": 3.1559116049902514,
+          "identifier_verification": 3.628830340981949
+        },
+        "worker_cleanup": {
+          "tool": "rvrt_deblur_dvd",
+          "pgid": 2311790,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "input_fps": 24.0,
+        "output_fps": 24.0,
+        "assessment": {
+          "proxy": false,
+          "backend": "internlm",
+          "focus": "motion deblurring",
+          "raw_score": 42.5,
+          "quality_0_100": 42.5,
+          "severity": "medium",
+          "severity_is_quality_proxy": true,
+          "spatial_frame_indices": [
+            0,
+            14,
+            28,
+            42,
+            56,
+            70,
+            84,
+            99
+          ],
+          "motion_frame_count": 100
+        },
+        "status": "rejected",
+        "rank": 1,
+        "selected": false,
+        "verification": "identifier",
+        "verification_evaluations": [
+          [
+            [
+              "noise",
+              "none"
+            ],
+            [
+              "compression",
+              "low"
+            ],
+            [
+              "blur",
+              "medium"
+            ],
+            [
+              "dark",
+              "none"
+            ],
+            [
+              "low resolution",
+              "none"
+            ],
+            [
+              "low frame rate",
+              "none"
+            ],
+            [
+              "rain",
+              "none"
+            ],
+            [
+              "haze",
+              "none"
+            ]
+          ]
+        ],
+        "severity": "medium",
+        "decision_source": "identifier",
+        "identifier_severity": "medium",
+        "round_before": null
+      },
+      {
+        "round": 2,
+        "task": "motion deblurring",
+        "tool": "rvrt_deblur_gopro",
+        "seconds": {
+          "tool": 76.27773575199535,
+          "assessor": 2.6158926519565284
+        },
+        "worker_cleanup": {
+          "tool": "rvrt_deblur_gopro",
+          "pgid": 2363606,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "input_fps": 24.0,
+        "output_fps": 24.0,
+        "assessment": {
+          "proxy": false,
+          "backend": "internlm",
+          "focus": "motion deblurring",
+          "raw_score": 41.5,
+          "quality_0_100": 41.5,
+          "severity": "medium",
+          "severity_is_quality_proxy": true,
+          "spatial_frame_indices": [
+            0,
+            14,
+            28,
+            42,
+            56,
+            70,
+            84,
+            99
+          ],
+          "motion_frame_count": 100
+        },
+        "status": "scored",
+        "round_before": null
+      }
+    ],
+    "evaluations": [
+      [
+        [
+          "noise",
+          "none"
+        ],
+        [
+          "compression",
+          "low"
+        ],
+        [
+          "blur",
+          "high"
+        ],
+        [
+          "dark",
+          "none"
+        ],
+        [
+          "low resolution",
+          "none"
+        ],
+        [
+          "low frame rate",
+          "none"
+        ],
+        [
+          "rain",
+          "none"
+        ],
+        [
+          "haze",
+          "none"
+        ]
+      ]
+    ],
+    "frame_count": 100,
+    "fps": 24.0,
+    "input_fps": 24.0,
+    "input_frame_count": 100,
+    "endpoint_span_seconds": 4.125,
+    "identifier_schema": "video8",
+    "closed_loop_protocol": "paper_strict",
+    "protocol_resolution": {
+      "protocol": "paper_strict",
+      "acceptance": "identifier",
+      "execution_mode": "reflection",
+      "with_rollback": true,
+      "with_reschedule": true,
+      "rollback_recovers_best": false,
+      "paper_algorithm_1": {
+        "select": "the Assessor scores candidates; SelectBest returns exactly one",
+        "verify": "the Identifier checks the single selected candidate",
+        "on_failure": "the snapshot is kept and Ar reroutes the failed task (with_reschedule); one candidate is verified per round",
+        "local_extensions_disabled": [
+          "rank_order_verification",
+          "rollback_recovers_best",
+          "failure_cache"
+        ]
+      }
+    },
+    "state_transitions": [
+      {
+        "round": 1,
+        "task": "video_decompression",
+        "action": "rollback",
+        "frame_count_before": 100,
+        "fps_before": 24.0,
+        "frame_count_after": 100,
+        "fps_after": 24.0,
+        "baseline": null,
+        "recovered": null
+      },
+      {
+        "round": 1,
+        "task": "video_decompression",
+        "action": "rescheduled",
+        "prior_plan": [
+          "video_decompression",
+          "motion deblurring"
+        ],
+        "new_plan": [
+          "motion deblurring",
+          "video_decompression"
+        ],
+        "frame_count_before": 100,
+        "fps_before": 24.0,
+        "frame_count_after": 100,
+        "fps_after": 24.0
+      },
+      {
+        "round": 2,
+        "task": "motion deblurring",
+        "action": "rollback",
+        "frame_count_before": 100,
+        "fps_before": 24.0,
+        "frame_count_after": 100,
+        "fps_after": 24.0,
+        "baseline": null,
+        "recovered": null
+      }
+    ],
+    "budget": null,
+    "budget_exhausted": false,
+    "call_counts": {
+      "identifier": 3,
+      "router": 3,
+      "router_schedule": 1,
+      "assessor": 4,
+      "router_reschedule": 2
+    },
+    "router_cost": {
+      "schedule_calls": 1,
+      "reschedule_calls": 2,
+      "backend_calls": 3,
+      "http_attempts": 3,
+      "model_turns": 3,
+      "usage_responses": 3,
+      "prompt_tokens": 1917,
+      "completion_tokens": 73
+    },
+    "timing": {
+      "total_seconds": 1435.2300704949885,
+      "stages": {
+        "identifier_initial": 23.76073964999523,
+        "router": 103.15483397693606,
+        "tool": 1246.451258096029,
+        "assessor": 54.027948486909736,
+        "identifier_verification": 7.15208646596875
+      },
+      "includes_lazy_model_load": true,
+      "clock": "wall_perf_counter"
+    }
+  },
+  "psnr": 24.293144808878882,
+  "output_alignment": {
+    "spatial": {
+      "mode": "strict",
+      "shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    "temporal": {
+      "mode": "strict",
+      "frame_count": 100,
+      "retained_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ]
+    }
+  },
+  "seconds": 1435.90266169596
+}

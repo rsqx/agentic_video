@@ -8,11 +8,12 @@ from baseline.config import load_config
 from baseline.orchestrator.local_restoration.windows import validate_settings
 
 out = root / "configs/ablations/innovation1"
-checkpoint = root / "experiments/identifier-qwen-reds236-run2-fourlevel/epoch-015/identifier.yaml"
+checkpoint = root / "experiments/identifier-reds-v4-train14/epoch-003/identifier.yaml"
 base = yaml.safe_load((out / "base.template").read_text())
 identifier = base["agents"]["identifier"]
 identifier.update(yaml.safe_load(checkpoint.read_text())["identifier"])
 identifier.update(lora_trainable=False, severity_schema="four_level",
+                  constrain_severity=True, resample_on_failure=True, max_parse_attempts=2,
                   severity_levels=["none", "low", "medium", "high"])
 base["agents"]["router"].update(type="offline", trigger_level="low", execution_mode="linear")
 template = yaml.safe_load((root / "configs/local_restoration_adaptive.yaml").read_text())["orchestrator"]
@@ -48,10 +49,13 @@ groups.update({f"T{i}": variant(4, i) for i in range(5)})
 out.mkdir(exist_ok=True)
 for name, settings in groups.items():
     path = out / f"{name}.yaml"
+    expected = dict(base, orchestrator=settings)
+    local_identifier = dict(identifier, dense_short_clips=name != "A")
+    expected["agents"] = dict(base["agents"], identifier=local_identifier)
     if "--check" not in sys.argv:
-        path.write_text(yaml.safe_dump(dict(base, orchestrator=settings), sort_keys=False))
+        path.write_text(yaml.safe_dump(expected, sort_keys=False))
     raw = yaml.safe_load(path.read_text())
-    assert raw == dict(base, orchestrator=settings), name
+    assert raw == expected, name
     cfg = load_config(path)
     assert cfg["agents"]["router"]["type"] == "offline"
     assert cfg["agents"]["identifier"]["lora_path"] == identifier["lora_path"]
