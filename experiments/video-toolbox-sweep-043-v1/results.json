@@ -1,0 +1,236 @@
+{
+  "results": [
+    {
+      "case": "low_frame_rate",
+      "operation": "low frame rate",
+      "model": "gimmvfi_r_arb",
+      "input_psnr": null,
+      "input_ssim": 0.49050556826081815,
+      "input_fps": 6.0,
+      "input_frames": 7,
+      "gt_frames": 25,
+      "gt_shape": [
+        720,
+        1280,
+        3
+      ],
+      "model_config_sha256": "144472d62c80bbd99f976fea06950bf13f27b08c504a23dc6fda59b910c6bc32",
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "gimmvfi_r_arb inference failed: t([res_feat, side_feat], 1))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1553, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1562, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/container.py\", line 219, in forward\n    input = module(input)\n            ^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1553, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1562, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/activation.py\", line 1400, in forward\n    return F.prelu(input, self.weight)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 920.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 401.31 MiB is free. Process 739483 has 12.11 GiB memory in use. Process 744850 has 12.06 GiB memory in use. Process 745752 has 12.06 GiB memory in use. Including non-PyTorch memory, this process has 10.69 GiB memory in use. Of the allocated memory 9.07 GiB is allocated by PyTorch, and 1.17 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/run_sweep.py\", line 329, in run\n    outputs, output_fps = tool.run(raw_input, fps=input_fps, return_fps=True)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 285, in run\n    self._subprocess(input_dir, output_dir)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 255, in _subprocess\n    raise RuntimeError(f\"{self.tool_name} inference failed: {stderr[-2000:]}\")\nRuntimeError: gimmvfi_r_arb inference failed: t([res_feat, side_feat], 1))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1553, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1562, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/container.py\", line 219, in forward\n    input = module(input)\n            ^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1553, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1562, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/activation.py\", line 1400, in forward\n    return F.prelu(input, self.weight)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 920.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 401.31 MiB is free. Process 739483 has 12.11 GiB memory in use. Process 744850 has 12.06 GiB memory in use. Process 745752 has 12.06 GiB memory in use. Including non-PyTorch memory, this process has 10.69 GiB memory in use. Of the allocated memory 9.07 GiB is allocated by PyTorch, and 1.17 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n\n",
+      "seconds": 8.495385373011231
+    },
+    {
+      "case": "low_frame_rate",
+      "operation": "low frame rate",
+      "model": "gimmvfi_f_arb",
+      "input_psnr": null,
+      "input_ssim": 0.49050556826081815,
+      "input_fps": 6.0,
+      "input_frames": 7,
+      "gt_frames": 25,
+      "gt_shape": [
+        720,
+        1280,
+        3
+      ],
+      "model_config_sha256": "46dc97f7efa0d76cb76cd11e32ffd6252a343c7e910d8912485ae18b9094ed27",
+      "status": "error",
+      "error_type": "RuntimeError",
+      "error": "gimmvfi_f_arb inference failed: odules/module.py\", line 1562, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/external/GIMMVFI-main/src/models/generalizable_INR/flowformer/core/FlowFormer/LatentCostFormer/encoder.py\", line 94, in forward\n    x = self.norm(x.flatten(2).transpose(1, 2))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1553, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1562, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/normalization.py\", line 202, in forward\n    return F.layer_norm(\n           ^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/functional.py\", line 2576, in layer_norm\n    return torch.layer_norm(input, normalized_shape, weight, bias, eps, torch.backends.cudnn.enabled)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.69 GiB. GPU 0 has a total capacity of 47.37 GiB of which 1.03 GiB is free. Process 739483 has 12.11 GiB memory in use. Process 744850 has 12.06 GiB memory in use. Process 745752 has 12.06 GiB memory in use. Including non-PyTorch memory, this process has 10.05 GiB memory in use. Of the allocated memory 7.13 GiB is allocated by PyTorch, and 2.48 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/run_sweep.py\", line 329, in run\n    outputs, output_fps = tool.run(raw_input, fps=input_fps, return_fps=True)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 285, in run\n    self._subprocess(input_dir, output_dir)\n  File \"/data1/rrj/code/agentic_video/src/baseline/tools/local.py\", line 255, in _subprocess\n    raise RuntimeError(f\"{self.tool_name} inference failed: {stderr[-2000:]}\")\nRuntimeError: gimmvfi_f_arb inference failed: odules/module.py\", line 1562, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/code/agentic_video/external/GIMMVFI-main/src/models/generalizable_INR/flowformer/core/FlowFormer/LatentCostFormer/encoder.py\", line 94, in forward\n    x = self.norm(x.flatten(2).transpose(1, 2))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1553, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1562, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/normalization.py\", line 202, in forward\n    return F.layer_norm(\n           ^^^^^^^^^^^^^\n  File \"/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/functional.py\", line 2576, in layer_norm\n    return torch.layer_norm(input, normalized_shape, weight, bias, eps, torch.backends.cudnn.enabled)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.69 GiB. GPU 0 has a total capacity of 47.37 GiB of which 1.03 GiB is free. Process 739483 has 12.11 GiB memory in use. Process 744850 has 12.06 GiB memory in use. Process 745752 has 12.06 GiB memory in use. Including non-PyTorch memory, this process has 10.05 GiB memory in use. Of the allocated memory 7.13 GiB is allocated by PyTorch, and 2.48 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n\n",
+      "seconds": 17.551109358028043
+    },
+    {
+      "case": "rain",
+      "operation": "rain",
+      "model": "s2vd_nturain",
+      "input_psnr": 23.238911549956846,
+      "input_ssim": 0.7984263629243569,
+      "input_fps": 24.0,
+      "input_frames": 25,
+      "gt_frames": 25,
+      "gt_shape": [
+        720,
+        1280,
+        3
+      ],
+      "model_config_sha256": "5632d8ce733de6a79fdc7a8b19373cbd8e0c029e8678c37c5fda9e20a9b45249",
+      "status": "complete",
+      "output_video": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/rain/s2vd_nturain.mp4",
+      "output_frames": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/rain/s2vd_nturain_frames",
+      "output_fps": 24.0,
+      "output_count": 25,
+      "output_alignment": "strict",
+      "metrics": {
+        "psnr": 26.970283013624584,
+        "psnr_perfect": false,
+        "ssim": 0.8661580704137021,
+        "frame_count": 25,
+        "psnr_frame_std": 0.5717597871685607,
+        "ssim_frame_std": 0.004532976714574208
+      },
+      "optional_metrics": {
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "optional_metric_error": "skipped: optional pyiqa weights are not verified locally; no downloads",
+      "seconds": 14.16991669201525
+    },
+    {
+      "case": "rain",
+      "operation": "rain",
+      "model": "rainmamba_lwdds",
+      "input_psnr": 23.238911549956846,
+      "input_ssim": 0.7984263629243569,
+      "input_fps": 24.0,
+      "input_frames": 25,
+      "gt_frames": 25,
+      "gt_shape": [
+        720,
+        1280,
+        3
+      ],
+      "model_config_sha256": "ec1715c81916137b4f00eb54bdd5dcf4b09d962642239e8e616bcf12268f8710",
+      "status": "complete",
+      "output_video": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/rain/rainmamba_lwdds.mp4",
+      "output_frames": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/rain/rainmamba_lwdds_frames",
+      "output_fps": 24.0,
+      "output_count": 25,
+      "output_alignment": "strict",
+      "metrics": {
+        "psnr": 23.35590591062977,
+        "psnr_perfect": false,
+        "ssim": 0.7985933416103473,
+        "frame_count": 25,
+        "psnr_frame_std": 0.1460853741354916,
+        "ssim_frame_std": 0.0039000789828561844
+      },
+      "optional_metrics": {
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "optional_metric_error": "skipped: optional pyiqa weights are not verified locally; no downloads",
+      "seconds": 78.86854504403891
+    },
+    {
+      "case": "rain",
+      "operation": "rain",
+      "model": "rainmamba_vidss",
+      "input_psnr": 23.238911549956846,
+      "input_ssim": 0.7984263629243569,
+      "input_fps": 24.0,
+      "input_frames": 25,
+      "gt_frames": 25,
+      "gt_shape": [
+        720,
+        1280,
+        3
+      ],
+      "model_config_sha256": "7b6a6248806180586755a0deeeb6dc6f66c3a9577edf4b2bc5572a0e0d62ab79",
+      "status": "complete",
+      "output_video": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/rain/rainmamba_vidss.mp4",
+      "output_frames": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/rain/rainmamba_vidss_frames",
+      "output_fps": 24.0,
+      "output_count": 25,
+      "output_alignment": "strict",
+      "metrics": {
+        "psnr": 28.605699017727083,
+        "psnr_perfect": false,
+        "ssim": 0.91047214510855,
+        "frame_count": 25,
+        "psnr_frame_std": 0.12601785082479416,
+        "ssim_frame_std": 0.003489724572670593
+      },
+      "optional_metrics": {
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "optional_metric_error": "skipped: optional pyiqa weights are not verified locally; no downloads",
+      "seconds": 130.79054673196515
+    },
+    {
+      "case": "rain",
+      "operation": "rain",
+      "model": "rainmamba_vrds",
+      "input_psnr": 23.238911549956846,
+      "input_ssim": 0.7984263629243569,
+      "input_fps": 24.0,
+      "input_frames": 25,
+      "gt_frames": 25,
+      "gt_shape": [
+        720,
+        1280,
+        3
+      ],
+      "model_config_sha256": "70eb5549cbfaa1085487fd98f8940e8fd6704fd7bc56a6fc4f19a924b056a35d",
+      "status": "complete",
+      "output_video": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/rain/rainmamba_vrds.mp4",
+      "output_frames": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/rain/rainmamba_vrds_frames",
+      "output_fps": 24.0,
+      "output_count": 25,
+      "output_alignment": "strict",
+      "metrics": {
+        "psnr": 23.218797403122217,
+        "psnr_perfect": false,
+        "ssim": 0.7802673915355578,
+        "frame_count": 25,
+        "psnr_frame_std": 0.16073815571899217,
+        "ssim_frame_std": 0.004277450070436406
+      },
+      "optional_metrics": {
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "optional_metric_error": "skipped: optional pyiqa weights are not verified locally; no downloads",
+      "seconds": 70.16412819799734
+    },
+    {
+      "case": "haze",
+      "operation": "haze",
+      "model": "mapnet",
+      "input_psnr": 17.036096050932425,
+      "input_ssim": 0.8791546009917502,
+      "input_fps": 24.0,
+      "input_frames": 25,
+      "gt_frames": 25,
+      "gt_shape": [
+        720,
+        1280,
+        3
+      ],
+      "model_config_sha256": "28534fc56f13972086ce300afffb9fb3e17efa9616c6e4477b8d82f477305bbe",
+      "status": "complete",
+      "output_video": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/haze/mapnet.mp4",
+      "output_frames": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/haze/mapnet_frames",
+      "output_fps": 24.0,
+      "output_count": 25,
+      "output_alignment": "strict",
+      "metrics": {
+        "psnr": 32.65977261074071,
+        "psnr_perfect": false,
+        "ssim": 0.9823504404792647,
+        "frame_count": 25,
+        "psnr_frame_std": 0.38285573249546845,
+        "ssim_frame_std": 0.0010163386140693217
+      },
+      "optional_metrics": {
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "optional_metric_error": "skipped: optional pyiqa weights are not verified locally; no downloads",
+      "seconds": 29.969654451997485
+    }
+  ]
+}

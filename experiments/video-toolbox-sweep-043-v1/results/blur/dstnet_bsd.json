@@ -1,0 +1,37 @@
+{
+  "case": "blur",
+  "operation": "blur",
+  "model": "dstnet_bsd",
+  "input_psnr": 25.334659389628065,
+  "input_ssim": 0.7647454744848602,
+  "input_fps": 24.0,
+  "input_frames": 25,
+  "gt_frames": 25,
+  "gt_shape": [
+    720,
+    1280,
+    3
+  ],
+  "model_config_sha256": "8fb879aca2dea6252f48ca58751f7d9130373756a8b6e3aa3215090281710fff",
+  "status": "complete",
+  "output_video": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/blur/dstnet_bsd.mp4",
+  "output_frames": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/blur/dstnet_bsd_frames",
+  "output_fps": 24.0,
+  "output_count": 25,
+  "output_alignment": "strict",
+  "metrics": {
+    "psnr": 26.146024559142006,
+    "ssim": 0.7950941694497011,
+    "frame_count": 25,
+    "psnr_frame_std": 0.17022856768743608,
+    "ssim_frame_std": 0.004889004720692784
+  },
+  "optional_metrics": {
+    "lpips": null,
+    "maniqa": null,
+    "clipiqa": null,
+    "musiq": null
+  },
+  "optional_metric_error": "skipped: optional pyiqa weights are not verified locally; no downloads",
+  "seconds": 31.435925183002837
+}

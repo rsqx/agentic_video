@@ -1,0 +1,276 @@
+{
+  "vrt_deblur": [
+    {
+      "tile": 64,
+      "succeeded": 2,
+      "failed": 0,
+      "common_cases": 0,
+      "common_mean_metrics": {
+        "psnr": null,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "paired_vs_64": 2,
+      "paired_delta_vs_64": {
+        "psnr": 0.0,
+        "ssim": 0.0,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "uncontended_speed_pairs": 0,
+      "paired_mean_inference_seconds": null,
+      "speedup_vs_64": null,
+      "peak_worker_mib": 2064
+    },
+    {
+      "tile": 96,
+      "succeeded": 2,
+      "failed": 0,
+      "common_cases": 0,
+      "common_mean_metrics": {
+        "psnr": null,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "paired_vs_64": 2,
+      "paired_delta_vs_64": {
+        "psnr": 0.04366143544515033,
+        "ssim": 0.00044927816178907953,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "uncontended_speed_pairs": 0,
+      "paired_mean_inference_seconds": null,
+      "speedup_vs_64": null,
+      "peak_worker_mib": 3836
+    },
+    {
+      "tile": 128,
+      "succeeded": 2,
+      "failed": 0,
+      "common_cases": 0,
+      "common_mean_metrics": {
+        "psnr": null,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "paired_vs_64": 2,
+      "paired_delta_vs_64": {
+        "psnr": 0.010781208674112364,
+        "ssim": -0.0006237748916566588,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "uncontended_speed_pairs": 0,
+      "paired_mean_inference_seconds": null,
+      "speedup_vs_64": null,
+      "peak_worker_mib": 6150
+    },
+    {
+      "tile": 160,
+      "succeeded": 2,
+      "failed": 0,
+      "common_cases": 0,
+      "common_mean_metrics": {
+        "psnr": null,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "paired_vs_64": 2,
+      "paired_delta_vs_64": {
+        "psnr": 0.04462877909342389,
+        "ssim": 4.282911278619128e-05,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "uncontended_speed_pairs": 0,
+      "paired_mean_inference_seconds": null,
+      "speedup_vs_64": null,
+      "peak_worker_mib": 9228
+    },
+    {
+      "tile": 192,
+      "succeeded": 0,
+      "failed": 2,
+      "common_cases": 0,
+      "common_mean_metrics": {
+        "psnr": null,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "paired_vs_64": 0,
+      "paired_delta_vs_64": {
+        "psnr": null,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "uncontended_speed_pairs": 0,
+      "paired_mean_inference_seconds": null,
+      "speedup_vs_64": null,
+      "peak_worker_mib": null
+    }
+  ],
+  "vrt_denoise": [
+    {
+      "tile": 64,
+      "succeeded": 2,
+      "failed": 0,
+      "common_cases": 0,
+      "common_mean_metrics": {
+        "psnr": null,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "paired_vs_64": 2,
+      "paired_delta_vs_64": {
+        "psnr": 0.0,
+        "ssim": 0.0,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "uncontended_speed_pairs": 0,
+      "paired_mean_inference_seconds": null,
+      "speedup_vs_64": null,
+      "peak_worker_mib": 2144
+    },
+    {
+      "tile": 96,
+      "succeeded": 2,
+      "failed": 0,
+      "common_cases": 0,
+      "common_mean_metrics": {
+        "psnr": null,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "paired_vs_64": 2,
+      "paired_delta_vs_64": {
+        "psnr": 0.015466769536335967,
+        "ssim": 0.0033338086322720617,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "uncontended_speed_pairs": 0,
+      "paired_mean_inference_seconds": null,
+      "speedup_vs_64": null,
+      "peak_worker_mib": 3836
+    },
+    {
+      "tile": 128,
+      "succeeded": 2,
+      "failed": 0,
+      "common_cases": 0,
+      "common_mean_metrics": {
+        "psnr": null,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "paired_vs_64": 2,
+      "paired_delta_vs_64": {
+        "psnr": 0.024526516596476533,
+        "ssim": 0.005348809037990454,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "uncontended_speed_pairs": 0,
+      "paired_mean_inference_seconds": null,
+      "speedup_vs_64": null,
+      "peak_worker_mib": 6130
+    },
+    {
+      "tile": 160,
+      "succeeded": 2,
+      "failed": 0,
+      "common_cases": 0,
+      "common_mean_metrics": {
+        "psnr": null,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "paired_vs_64": 2,
+      "paired_delta_vs_64": {
+        "psnr": 0.028891563415526456,
+        "ssim": 0.0065646060421197805,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "uncontended_speed_pairs": 0,
+      "paired_mean_inference_seconds": null,
+      "speedup_vs_64": null,
+      "peak_worker_mib": 9168
+    },
+    {
+      "tile": 192,
+      "succeeded": 0,
+      "failed": 2,
+      "common_cases": 0,
+      "common_mean_metrics": {
+        "psnr": null,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "paired_vs_64": 0,
+      "paired_delta_vs_64": {
+        "psnr": null,
+        "ssim": null,
+        "lpips": null,
+        "maniqa": null,
+        "clipiqa": null,
+        "musiq": null
+      },
+      "uncontended_speed_pairs": 0,
+      "paired_mean_inference_seconds": null,
+      "speedup_vs_64": null,
+      "peak_worker_mib": null
+    }
+  ]
+}

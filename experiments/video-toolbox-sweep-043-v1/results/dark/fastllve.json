@@ -1,0 +1,37 @@
+{
+  "case": "dark",
+  "operation": "dark",
+  "model": "fastllve",
+  "input_psnr": 10.274067097258317,
+  "input_ssim": 0.5563490707159331,
+  "input_fps": 24.0,
+  "input_frames": 25,
+  "gt_frames": 25,
+  "gt_shape": [
+    720,
+    1280,
+    3
+  ],
+  "model_config_sha256": "8a25d7dee1726e80ec774e61f4d946ba9ab3eae72f91ce2b925889ec62ee73d5",
+  "status": "complete",
+  "output_video": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/dark/fastllve.mp4",
+  "output_frames": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/dark/fastllve_frames",
+  "output_fps": 24.0,
+  "output_count": 25,
+  "output_alignment": "strict",
+  "metrics": {
+    "psnr": 15.277393756021995,
+    "ssim": 0.5346547248668598,
+    "frame_count": 25,
+    "psnr_frame_std": 0.17157000127845876,
+    "ssim_frame_std": 0.013550465357243056
+  },
+  "optional_metrics": {
+    "lpips": null,
+    "maniqa": null,
+    "clipiqa": null,
+    "musiq": null
+  },
+  "optional_metric_error": "skipped: optional pyiqa weights are not verified locally; no downloads",
+  "seconds": 32.68253989901859
+}

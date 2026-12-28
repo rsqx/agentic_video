@@ -1,0 +1,227 @@
+{
+  "id": "065-v4-test-04-temporal",
+  "source_id": "065",
+  "operations": [
+    "low frame rate",
+    "compression"
+  ],
+  "severities": {
+    "compression": "low",
+    "low frame rate": "high"
+  },
+  "scenario": "two_boundaries",
+  "input_psnr": 25.439733046678512,
+  "input_alignment": {
+    "spatial": {
+      "mode": "strict",
+      "shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    "temporal": {
+      "mode": "linear_interpolation",
+      "retained_frames": 17,
+      "frames_total": 97,
+      "interpolated_frames": 80,
+      "coverage": 1.0,
+      "retained_indices": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48,
+        54,
+        60,
+        66,
+        72,
+        78,
+        84,
+        90,
+        96
+      ],
+      "note": "deterministic densification; the input has no motion model"
+    }
+  },
+  "status": "complete",
+  "summary": {
+    "execution_mode": "reflection",
+    "quality_validated": false,
+    "mode": "model_agents",
+    "status": "complete",
+    "initial_plan": [],
+    "plan_source": "local",
+    "task_severities": {},
+    "core_range": null,
+    "completed_tasks": [],
+    "infeasible_tasks": [
+      {
+        "task": "video_frame_interpolation",
+        "reason": "same_geometry_protocol"
+      }
+    ],
+    "task_order": {
+      "policy": "router",
+      "seed": null,
+      "changes_order_only": true,
+      "agenda": [],
+      "planned_order": [],
+      "policy_record": {
+        "policy": "router",
+        "changes_order_only": true,
+        "affects": [
+          "task_order"
+        ],
+        "fixed": [
+          "diagnosis",
+          "task_set",
+          "candidate_tools",
+          "budget",
+          "reflection",
+          "rollback",
+          "reschedule"
+        ],
+        "effective_order": []
+      },
+      "executed_order": []
+    },
+    "experience": {
+      "domain": null,
+      "kind": "disabled"
+    },
+    "pending_tasks": [],
+    "trials": [],
+    "evaluations": [
+      [
+        [
+          "noise",
+          "none"
+        ],
+        [
+          "compression",
+          "none"
+        ],
+        [
+          "blur",
+          "none"
+        ],
+        [
+          "dark",
+          "none"
+        ],
+        [
+          "low resolution",
+          "none"
+        ],
+        [
+          "low frame rate",
+          "high"
+        ],
+        [
+          "rain",
+          "none"
+        ],
+        [
+          "haze",
+          "none"
+        ]
+      ]
+    ],
+    "frame_count": 17,
+    "fps": 4.0,
+    "input_fps": 4.0,
+    "input_frame_count": 17,
+    "endpoint_span_seconds": 4.0,
+    "identifier_schema": "video8",
+    "closed_loop_protocol": "paper_strict",
+    "protocol_resolution": {
+      "protocol": "paper_strict",
+      "acceptance": "identifier",
+      "execution_mode": "reflection",
+      "with_rollback": true,
+      "with_reschedule": true,
+      "rollback_recovers_best": false,
+      "paper_algorithm_1": {
+        "select": "the Assessor scores candidates; SelectBest returns exactly one",
+        "verify": "the Identifier checks the single selected candidate",
+        "on_failure": "the snapshot is kept and Ar reroutes the failed task (with_reschedule); one candidate is verified per round",
+        "local_extensions_disabled": [
+          "rank_order_verification",
+          "rollback_recovers_best",
+          "failure_cache"
+        ]
+      }
+    },
+    "state_transitions": [],
+    "budget": null,
+    "budget_exhausted": false,
+    "call_counts": {
+      "identifier": 1,
+      "router": 1,
+      "router_schedule": 1
+    },
+    "router_cost": {
+      "schedule_calls": 1,
+      "reschedule_calls": 0,
+      "backend_calls": 0,
+      "http_attempts": 0,
+      "model_turns": 0,
+      "usage_responses": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "timing": {
+      "total_seconds": 2.729708833969198,
+      "stages": {
+        "identifier_initial": 2.7295599499484524,
+        "router": 1.1953001376241446e-05
+      },
+      "includes_lazy_model_load": true,
+      "clock": "wall_perf_counter"
+    }
+  },
+  "psnr": 25.439733046678512,
+  "output_alignment": {
+    "spatial": {
+      "mode": "strict",
+      "shape": [
+        720,
+        1280,
+        3
+      ]
+    },
+    "temporal": {
+      "mode": "linear_interpolation",
+      "retained_frames": 17,
+      "frames_total": 97,
+      "interpolated_frames": 80,
+      "coverage": 1.0,
+      "retained_indices": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48,
+        54,
+        60,
+        66,
+        72,
+        78,
+        84,
+        90,
+        96
+      ],
+      "note": "deterministic densification; the input has no motion model"
+    }
+  },
+  "seconds": 3.121108566992916
+}

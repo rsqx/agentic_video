@@ -1,0 +1,37 @@
+{
+  "case": "low_resolution",
+  "operation": "low resolution",
+  "model": "rvrt_sr_bi_vimeo",
+  "input_psnr": 24.007259374136616,
+  "input_ssim": 0.6823045851062273,
+  "input_fps": 24.0,
+  "input_frames": 25,
+  "gt_frames": 25,
+  "gt_shape": [
+    720,
+    1280,
+    3
+  ],
+  "model_config_sha256": "038dd3a29eb90a7351b072ab0f04e5fbe4f9e48e04c73a83d3d4b3f12b479623",
+  "status": "complete",
+  "output_video": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/low_resolution/rvrt_sr_bi_vimeo.mp4",
+  "output_frames": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/low_resolution/rvrt_sr_bi_vimeo_frames",
+  "output_fps": 24.0,
+  "output_count": 25,
+  "output_alignment": "bicubic_to_720p",
+  "metrics": {
+    "psnr": 24.007179567385894,
+    "ssim": 0.6821708254158481,
+    "frame_count": 25,
+    "psnr_frame_std": 0.1730327833197389,
+    "ssim_frame_std": 0.006016302969875515
+  },
+  "optional_metrics": {
+    "lpips": null,
+    "maniqa": null,
+    "clipiqa": null,
+    "musiq": null
+  },
+  "optional_metric_error": "skipped: optional pyiqa weights are not verified locally; no downloads",
+  "seconds": 208.37852249800926
+}

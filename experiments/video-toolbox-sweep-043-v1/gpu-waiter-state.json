@@ -1,0 +1,10 @@
+{
+  "stage": "running",
+  "pid": 345886,
+  "child_pid": 367153,
+  "name": "video-toolbox-sweep-043-v1",
+  "gpu_index": "0",
+  "gpu_uuid": "GPU-2808d88e-73b1-7351-a33d-39412546505a",
+  "max_used_mib": 5000,
+  "started": 1798009929.3595278
+}

@@ -1,0 +1,96 @@
+{
+  "config": "/data1/rrj/code/agentic_video/configs/baseline_p0.yaml",
+  "source": "/data0/rrj/datasets/REDS/train_sharp/043",
+  "frames": 25,
+  "fps": 24.0,
+  "severity": "medium",
+  "seed": 20261225,
+  "tier_filter": "light",
+  "tiers": {
+    "light": {
+      "low_light_enhancement": [
+        "mirnet",
+        "rqllie_lolv1",
+        "rqllie_lolv2_real",
+        "rqllie_lolv2_syn"
+      ],
+      "video_decompression": [
+        "avernet"
+      ],
+      "video_deblurring": [
+        "dstnet_gopro",
+        "dstnet_gopro_large",
+        "dstnet_dvd",
+        "dstnet_bsd"
+      ],
+      "video_dehazing": [
+        "mapnet",
+        "dehazeformer"
+      ],
+      "video_deraining": [
+        "s2vd_nturain",
+        "rainmamba_lwdds",
+        "rainmamba_vidss",
+        "rainmamba_vrds"
+      ]
+    }
+  },
+  "tasks": {
+    "low_light_enhancement": [
+      "mirnet",
+      "fastllve",
+      "rqllie_lolv1",
+      "rqllie_lolv2_real",
+      "rqllie_lolv2_syn"
+    ],
+    "video_decompression": [
+      "avernet"
+    ],
+    "video_denoising": [
+      "vrt_denoise",
+      "rvrt_denoise_davis"
+    ],
+    "video_deblurring": [
+      "vrt_deblur",
+      "rvrt_deblur_dvd",
+      "rvrt_deblur_gopro",
+      "dstnet_gopro",
+      "dstnet_gopro_large",
+      "dstnet_dvd",
+      "dstnet_bsd"
+    ],
+    "video_super_resolution": [
+      "vrt_sr",
+      "rvrt_sr_bi_reds",
+      "rvrt_sr_bi_vimeo",
+      "rvrt_sr_bd_vimeo",
+      "basicvsrpp",
+      "realbasicvsr"
+    ],
+    "video_dehazing": [
+      "mapnet",
+      "dehazeformer"
+    ],
+    "video_deraining": [
+      "s2vd_nturain",
+      "rainmamba_lwdds",
+      "rainmamba_vidss",
+      "rainmamba_vrds",
+      "vimpnet"
+    ],
+    "video_frame_interpolation": [
+      "gimmvfi_r_arb",
+      "gimmvfi_f_arb"
+    ]
+  },
+  "operations": {
+    "video_decompression": "compression",
+    "video_denoising": "noise",
+    "video_deblurring": "blur",
+    "video_super_resolution": "low resolution",
+    "video_dehazing": "haze",
+    "video_deraining": "rain",
+    "video_frame_interpolation": "low frame rate",
+    "low_light_enhancement": "dark"
+  }
+}

@@ -84,7 +84,7 @@ def smi(*args):
                                    text=True, timeout=12).splitlines()
 
 
-def available(preferred, allow_shared=False, max_used_mib=None):
+def available(preferred, allow_shared=False, max_used_mib=None, min_free_mib=MIN_FREE_MIB):
     devices = smi("--query-gpu=index,uuid,memory.free,utilization.gpu,memory.used")
     users = smi("--query-compute-apps=gpu_uuid,pid")
     occupied = {line.split(",")[0].strip() for line in users if "," in line}
@@ -97,7 +97,7 @@ def available(preferred, allow_shared=False, max_used_mib=None):
                 return uuid
             continue
         if free.isdigit() and util.isdigit():
-            if int(free) >= MIN_FREE_MIB and (
+            if int(free) >= min_free_mib and (
                     (allow_shared and int(util) <= 50) or
                     (not allow_shared and uuid not in occupied and int(util) <= 10)):
                 return uuid
@@ -105,14 +105,15 @@ def available(preferred, allow_shared=False, max_used_mib=None):
 
 
 @contextmanager
-def reserve_gpu(preferred, wait, allow_shared=False, max_used_mib=None):
+def reserve_gpu(preferred, wait, allow_shared=False, max_used_mib=None,
+                min_free_mib=MIN_FREE_MIB):
     # This lock coordinates concurrent sweeps in this workspace only.
     locks = ROOT / "experiments" / ".gpu-wait-locks"
     locks.mkdir(exist_ok=True)
     while True:
         try:
             gpu = available(preferred, allow_shared=allow_shared,
-                            max_used_mib=max_used_mib)
+                            max_used_mib=max_used_mib, min_free_mib=min_free_mib)
         except (OSError, subprocess.SubprocessError) as exc:
             if not wait:
                 raise
@@ -127,7 +128,8 @@ def reserve_gpu(preferred, wait, allow_shared=False, max_used_mib=None):
                 else:
                     time.sleep(3)
                     if available(gpu, allow_shared=allow_shared,
-                                 max_used_mib=max_used_mib) == gpu:
+                                 max_used_mib=max_used_mib,
+                                 min_free_mib=min_free_mib) == gpu:
                         yield gpu
                         return
         if not wait:
@@ -217,13 +219,29 @@ def run_worker(case, cfg, tile, gpu, log, scorer, metric_device):
             original = [cv2.imread(f) for f in case["input"]]
             if len(frames) != COUNT or fps != 24 or frames[0].shape != (720, 1280, 3):
                 raise ValueError("output geometry changed")
+            # Optional pyiqa metrics must never trigger an implicit checkpoint
+            # download during a long VRT sweep. Compute the locally available
+            # full-reference metrics and record unavailable metrics as null.
+            import baseline.evaluation as evaluation_module
+            from baseline.iqa import OPTIONAL_METRICS, weights_present
+            optional_names = set(METRICS) - {"psnr", "ssim"}
+            available_metrics = tuple(name for name in METRICS
+                                      if name not in optional_names or
+                                      (name in OPTIONAL_METRICS and weights_present(name)))
+            missing_metrics = [name for name in METRICS if name not in available_metrics]
+            original_metric_names = evaluation_module.METRICS
+            evaluation_module.METRICS = available_metrics
             metric_started = time.monotonic()
-            evaluated = evaluate_frames(frames, gt, device=metric_device, scorer=scorer,
-                                        alignment="strict", sample_stride=1)
+            try:
+                evaluated = evaluate_frames(frames, gt, device=metric_device, scorer=scorer,
+                                            alignment="strict", sample_stride=1)
+            finally:
+                evaluation_module.METRICS = original_metric_names
             metric_seconds = time.monotonic() - metric_started
-            if any(evaluated["metrics"].get(name) is None for name in METRICS):
-                raise ValueError(f"One or more requested metrics are missing: {evaluated['metrics']}")
-            result.update(status="ok", metrics=evaluated["metrics"],
+            computed = evaluated["metrics"]
+            complete_metrics = {name: computed.get(name) for name in METRICS}
+            result.update(status="ok", metrics=complete_metrics,
+                          metrics_available=list(available_metrics), metrics_unavailable=missing_metrics,
                           metric_seconds=metric_seconds, metric_device=metric_device,
                           psnr_db=evaluated["metrics"]["psnr"],
                           raw_input_psnr_db=psnr(original, gt),
@@ -247,12 +265,17 @@ def summarize(output, results):
             pairs = [(records[k], by_tile[64][k]) for k in matched_64]
             timed = [(r, base) for r, base in pairs
                      if not r["foreign_compute_seen"] and not base["foreign_compute_seen"]]
-            metric_means = {metric: statistics.fmean(records[k]["metrics"][metric]
-                                                      for k in sorted(common))
-                            if common else None for metric in METRICS}
-            metric_deltas = {metric: statistics.fmean(r["metrics"][metric] - base["metrics"][metric]
-                                                       for r, base in pairs)
-                             if pairs else None for metric in METRICS}
+            metric_means = {}
+            metric_deltas = {}
+            for metric in METRICS:
+                values = [records[k]["metrics"].get(metric) for k in sorted(common)]
+                values = [value for value in values if value is not None]
+                deltas = [(r["metrics"].get(metric), base["metrics"].get(metric))
+                          for r, base in pairs]
+                deltas = [after - before for after, before in deltas
+                          if after is not None and before is not None]
+                metric_means[metric] = statistics.fmean(values) if values else None
+                metric_deltas[metric] = statistics.fmean(deltas) if deltas else None
             groups.append(dict(tile=tile, succeeded=len(records),
                                failed=sum(r["tool"] == tool and r["tile"] == tile and
                                           r["status"] != "ok" for r in results),
@@ -281,6 +304,10 @@ def main():
                         help="Allow other compute processes when the selected card has free memory and <=50%% utilization")
     parser.add_argument("--max-used-mib", type=int,
                         help="Treat any card using less than this many MiB as available")
+    parser.add_argument("--min-free-mib", type=int, default=MIN_FREE_MIB,
+                        help="Minimum free memory for normal/shared GPU leasing")
+    parser.add_argument("--tile", dest="selected_tiles", type=int, choices=TILES, action="append",
+                        help="Run only this spatial tile size. Repeat to select several sizes.")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     cv2.setNumThreads(1)
@@ -296,6 +323,7 @@ def main():
                 metric_device=args.metric_device,
                 allow_shared_gpu=args.allow_shared_gpu,
                 max_used_mib=args.max_used_mib,
+                min_free_mib=args.min_free_mib,
                 psnr="mean per-frame PSNR, full 720p frames, aligned against original REDS GT")
     print(json.dumps(info, indent=2), flush=True)
     for c in cases:
@@ -314,9 +342,9 @@ def main():
         preferred = args.gpu
         if existing.exists():
             old = json.loads(existing.read_text())
-            old_comparable = {k: v for k, v in old.items()
-                              if k not in ("gpu", "max_used_mib")}
-            new_comparable = {k: v for k, v in info.items() if k != "max_used_mib"}
+            resource_fields = {"gpu", "max_used_mib", "min_free_mib", "allow_shared_gpu"}
+            old_comparable = {k: v for k, v in old.items() if k not in resource_fields}
+            new_comparable = {k: v for k, v in info.items() if k not in resource_fields}
             if old_comparable != new_comparable:
                 raise RuntimeError("Existing run uses a different benchmark protocol")
             if args.gpu:
@@ -327,26 +355,39 @@ def main():
                 preferred = old["gpu"]
         save(out / "state.json", {"status": "waiting_gpu", "pid": os.getpid()})
         with reserve_gpu(preferred, args.wait, allow_shared=args.allow_shared_gpu,
-                         max_used_mib=args.max_used_mib) as gpu:
+                         max_used_mib=args.max_used_mib,
+                         min_free_mib=args.min_free_mib) as gpu:
             save(existing, dict(info, gpu=gpu))
             scorer = IQAMetrics(device=args.metric_device)
             results = []
+            run_tiles = tuple(dict.fromkeys(args.selected_tiles or TILES))
             for case in cases:
-                for tile in TILES:
+                for tile in run_tiles:
                     stem = f'{case["tool"]}_{case["id"]}_{tile}'
                     record = out / (stem + ".json")
                     save(out / "state.json", dict(status="running", pid=os.getpid(), gpu=gpu,
                                                   case=case["id"], tool=case["tool"], tile=tile,
-                                                  finished=len(results), total=len(cases) * len(TILES)))
+                                                  finished=len(results), total=len(cases) * len(run_tiles)))
                     result = json.loads(record.read_text()) if record.exists() else run_worker(
                         case, models[case["tool"]], tile, gpu, out / (stem + ".log"),
                         scorer, args.metric_device)
                     save(record, result)
                     print(json.dumps(result), flush=True)
                     results.append(result)
-                    summarize(out, results)
+                    persisted = []
+                    for path in out.glob("*.json"):
+                        if path.name in {"protocol.json", "state.json", "summary.json"}:
+                            continue
+                        try:
+                            row = json.loads(path.read_text())
+                        except (OSError, json.JSONDecodeError):
+                            continue
+                        if {"tool", "id", "tile", "status"}.issubset(row):
+                            persisted.append(row)
+                    summarize(out, persisted)
             save(out / "state.json", dict(status="finished", pid=os.getpid(), gpu=gpu,
-                                          total=len(results), succeeded=sum(r["status"] == "ok" for r in results)))
+                                          total=len(results), succeeded=sum(r["status"] == "ok" for r in results),
+                                          tile_sizes=list(run_tiles)))
 
 
 if __name__ == "__main__":

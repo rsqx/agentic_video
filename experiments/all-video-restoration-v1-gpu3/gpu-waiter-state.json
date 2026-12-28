@@ -1,0 +1,18 @@
+{
+  "stage": "waiting_gpu",
+  "name": "test-all-video-restoration-heavy",
+  "pid": 3861720,
+  "time": "2026-12-26 09:14:09",
+  "criteria": {
+    "min_free_mib": 24576,
+    "require_zero_compute": true,
+    "max_utilization": 0.0,
+    "allow_shared": false,
+    "shared_max_utilization": 50.0,
+    "gpu": "3",
+    "idle_confirmations": 2,
+    "poll_seconds": 30
+  },
+  "attempts": 2000,
+  "checked": 1798247649.6852882
+}

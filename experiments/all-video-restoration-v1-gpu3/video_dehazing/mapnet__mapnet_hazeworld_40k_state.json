@@ -1,0 +1,29 @@
+{
+  "task": "video_dehazing",
+  "operation": "haze",
+  "model": "mapnet",
+  "checkpoint": "/data0/rrj/checkpoints/mapnet/mapnet_hazeworld_40k_state.pth",
+  "tier": "light",
+  "status": "complete",
+  "processing_seconds": 15.999882415984757,
+  "gpu_memory": {
+    "peak_used_mib": 3641,
+    "baseline_used_mib": 977,
+    "peak_delta_mib": 2664,
+    "samples": 59
+  },
+  "peak_gpu_memory_mib": 3641,
+  "peak_gpu_memory_delta_mib": 2664,
+  "output_fps": 24.0,
+  "output_video": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1-gpu3/video_dehazing/mapnet__mapnet_hazeworld_40k_state/restored.mp4",
+  "output_frames": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1-gpu3/video_dehazing/mapnet__mapnet_hazeworld_40k_state/frames",
+  "checkpoint_sha256": "9ca446fb4cd8b3bab13b313ce04ca6a1537c4abe1bdbba37f13ac276762e3d4c",
+  "metrics": {
+    "psnr": 32.65977261074072,
+    "ssim": 0.9823504404792648,
+    "psnr_frame_std": 0.38285573249546845,
+    "ssim_frame_std": 0.0010163386140693217,
+    "frame_count": 25
+  },
+  "seconds": 20.631829743040726
+}

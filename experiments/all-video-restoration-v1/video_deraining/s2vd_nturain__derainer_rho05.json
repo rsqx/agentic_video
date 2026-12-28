@@ -1,0 +1,29 @@
+{
+  "task": "video_deraining",
+  "operation": "rain",
+  "model": "s2vd_nturain",
+  "checkpoint": "/data0/rrj/checkpoints/s2vd_nturain/derainer_rho05.pt",
+  "tier": "light",
+  "status": "complete",
+  "processing_seconds": 17.45619474898558,
+  "gpu_memory": {
+    "peak_used_mib": 22257,
+    "baseline_used_mib": 977,
+    "peak_delta_mib": 21280,
+    "samples": 57
+  },
+  "peak_gpu_memory_mib": 22257,
+  "peak_gpu_memory_delta_mib": 21280,
+  "metrics": {
+    "psnr": 27.06923839322424,
+    "ssim": 0.8670923792297351,
+    "psnr_frame_std": 0.6097308912946597,
+    "ssim_frame_std": 0.0054385225691118665,
+    "frame_count": 25
+  },
+  "output_fps": 24.0,
+  "output_video": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/video_deraining/s2vd_nturain__derainer_rho05/restored.mp4",
+  "output_frames": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/video_deraining/s2vd_nturain__derainer_rho05/frames",
+  "checkpoint_sha256": "e14990a8bb202953e0e33d2fda7814312e49cdd52c9088bba5b298330fa1926d",
+  "seconds": 22.28688075696118
+}

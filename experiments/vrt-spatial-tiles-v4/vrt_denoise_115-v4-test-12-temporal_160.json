@@ -1,0 +1,37 @@
+{
+  "tool": "vrt_denoise",
+  "id": "115-v4-test-12-temporal",
+  "tile": 160,
+  "gpu": "GPU-719f554c-85eb-0c60-6eff-2f9f059a9a71",
+  "model_calls": 45,
+  "seconds": 400.25443589000497,
+  "inference_seconds": 400.25443589000497,
+  "peak_worker_mib": 9168,
+  "foreign_compute_seen": true,
+  "log": "/data1/rrj/code/agentic_video/experiments/vrt-spatial-tiles-v4/vrt_denoise_115-v4-test-12-temporal_160.log",
+  "status": "ok",
+  "metrics": {
+    "psnr": 29.988881587982178,
+    "ssim": 0.8188575783622895,
+    "lpips": null,
+    "maniqa": null,
+    "clipiqa": null,
+    "musiq": null
+  },
+  "metrics_available": [
+    "psnr",
+    "ssim"
+  ],
+  "metrics_unavailable": [
+    "lpips",
+    "maniqa",
+    "clipiqa",
+    "musiq"
+  ],
+  "metric_seconds": 14.271816975960974,
+  "metric_device": "cpu",
+  "psnr_db": 29.988881587982178,
+  "raw_input_psnr_db": 29.01251231213375,
+  "metric_aggregation": "arithmetic_mean_per_frame",
+  "metric_frame_count": 12
+}

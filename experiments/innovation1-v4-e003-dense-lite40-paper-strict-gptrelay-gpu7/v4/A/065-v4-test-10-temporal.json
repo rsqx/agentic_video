@@ -1,0 +1,813 @@
+{
+  "id": "065-v4-test-10-temporal",
+  "source_id": "065",
+  "operations": [
+    "dark",
+    "blur",
+    "low resolution"
+  ],
+  "severities": {
+    "blur": "medium",
+    "dark": "medium",
+    "low resolution": "medium"
+  },
+  "scenario": "one_boundary",
+  "input_psnr": 19.921280199362073,
+  "input_alignment": {
+    "spatial": {
+      "mode": "bicubic_upscale",
+      "target_shape": [
+        720,
+        1280,
+        3
+      ],
+      "scale": {
+        "width": 4.0,
+        "height": 4.0
+      }
+    },
+    "temporal": {
+      "mode": "strict",
+      "frame_count": 100,
+      "retained_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ]
+    }
+  },
+  "status": "complete",
+  "summary": {
+    "execution_mode": "reflection",
+    "quality_validated": false,
+    "mode": "model_agents",
+    "status": "complete",
+    "initial_plan": [
+      "motion deblurring",
+      "brightening"
+    ],
+    "plan_source": "local",
+    "task_severities": {
+      "motion deblurring": "low",
+      "brightening": "medium"
+    },
+    "core_range": null,
+    "completed_tasks": [
+      "motion deblurring",
+      "brightening"
+    ],
+    "infeasible_tasks": [
+      {
+        "task": "super-resolution",
+        "reason": "same_geometry_protocol"
+      }
+    ],
+    "task_order": {
+      "policy": "router",
+      "seed": null,
+      "changes_order_only": true,
+      "agenda": [
+        "motion deblurring",
+        "brightening"
+      ],
+      "planned_order": [
+        "motion deblurring",
+        "brightening"
+      ],
+      "policy_record": {
+        "policy": "router",
+        "changes_order_only": true,
+        "affects": [
+          "task_order"
+        ],
+        "fixed": [
+          "diagnosis",
+          "task_set",
+          "candidate_tools",
+          "budget",
+          "reflection",
+          "rollback",
+          "reschedule"
+        ],
+        "effective_order": [
+          "motion deblurring",
+          "brightening"
+        ]
+      },
+      "executed_order": [
+        "motion deblurring",
+        "brightening"
+      ]
+    },
+    "experience": {
+      "domain": null,
+      "kind": "disabled"
+    },
+    "pending_tasks": [],
+    "trials": [
+      {
+        "round": 1,
+        "task": "motion deblurring",
+        "tool": "vrt_deblur",
+        "seconds": {
+          "tool": 90.83505567902466,
+          "assessor": 0.6054132060380653,
+          "identifier_verification": 2.087385641003493
+        },
+        "worker_cleanup": {
+          "tool": "vrt_deblur",
+          "pgid": 3991526,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "input_fps": 24.0,
+        "output_fps": 24.0,
+        "assessment": {
+          "proxy": false,
+          "backend": "internlm",
+          "focus": "motion deblurring",
+          "raw_score": 59.75,
+          "quality_0_100": 59.75,
+          "severity": "low",
+          "severity_is_quality_proxy": true,
+          "spatial_frame_indices": [
+            0,
+            14,
+            28,
+            42,
+            56,
+            70,
+            84,
+            99
+          ],
+          "motion_frame_count": 100
+        },
+        "status": "accepted",
+        "rank": 1,
+        "selected": true,
+        "verification": "identifier",
+        "verification_evaluations": [
+          [
+            [
+              "noise",
+              "none"
+            ],
+            [
+              "compression",
+              "none"
+            ],
+            [
+              "blur",
+              "none"
+            ],
+            [
+              "dark",
+              "medium"
+            ],
+            [
+              "low resolution",
+              "medium"
+            ],
+            [
+              "low frame rate",
+              "none"
+            ],
+            [
+              "rain",
+              "none"
+            ],
+            [
+              "haze",
+              "none"
+            ]
+          ]
+        ],
+        "severity": "none",
+        "decision_source": "identifier",
+        "identifier_severity": "none",
+        "round_before": null
+      },
+      {
+        "round": 1,
+        "task": "motion deblurring",
+        "tool": "rvrt_deblur_dvd",
+        "seconds": {
+          "tool": 13.775147663021926,
+          "assessor": 0.4258163080085069
+        },
+        "worker_cleanup": {
+          "tool": "rvrt_deblur_dvd",
+          "pgid": 3999175,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "input_fps": 24.0,
+        "output_fps": 24.0,
+        "assessment": {
+          "proxy": false,
+          "backend": "internlm",
+          "focus": "motion deblurring",
+          "raw_score": 57.75,
+          "quality_0_100": 57.75,
+          "severity": "low",
+          "severity_is_quality_proxy": true,
+          "spatial_frame_indices": [
+            0,
+            14,
+            28,
+            42,
+            56,
+            70,
+            84,
+            99
+          ],
+          "motion_frame_count": 100
+        },
+        "status": "scored",
+        "round_before": null
+      },
+      {
+        "round": 1,
+        "task": "motion deblurring",
+        "tool": "rvrt_deblur_gopro",
+        "seconds": {
+          "tool": 13.884570317983162,
+          "assessor": 0.5233106259838678
+        },
+        "worker_cleanup": {
+          "tool": "rvrt_deblur_gopro",
+          "pgid": 4000671,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "input_fps": 24.0,
+        "output_fps": 24.0,
+        "assessment": {
+          "proxy": false,
+          "backend": "internlm",
+          "focus": "motion deblurring",
+          "raw_score": 59.5,
+          "quality_0_100": 59.5,
+          "severity": "low",
+          "severity_is_quality_proxy": true,
+          "spatial_frame_indices": [
+            0,
+            14,
+            28,
+            42,
+            56,
+            70,
+            84,
+            99
+          ],
+          "motion_frame_count": 100
+        },
+        "status": "scored",
+        "round_before": null
+      },
+      {
+        "round": 2,
+        "task": "brightening",
+        "tool": "mirnet",
+        "seconds": {
+          "tool": 11.589251492056064,
+          "assessor": 0.70594318700023
+        },
+        "worker_cleanup": {
+          "tool": "mirnet",
+          "pgid": 4002308,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "input_fps": 24.0,
+        "output_fps": 24.0,
+        "assessment": {
+          "proxy": false,
+          "backend": "internlm",
+          "focus": "brightening",
+          "raw_score": 36.5,
+          "quality_0_100": 36.5,
+          "severity": "medium",
+          "severity_is_quality_proxy": true,
+          "spatial_frame_indices": [
+            0,
+            14,
+            28,
+            42,
+            56,
+            70,
+            84,
+            99
+          ],
+          "motion_frame_count": 100
+        },
+        "status": "scored",
+        "round_before": null
+      },
+      {
+        "round": 2,
+        "task": "brightening",
+        "tool": "rqllie_lolv1",
+        "seconds": {
+          "tool": 14.773997250013053,
+          "assessor": 0.5383428609929979
+        },
+        "worker_cleanup": {
+          "tool": "rqllie_lolv1",
+          "pgid": 4003615,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "input_fps": 24.0,
+        "output_fps": 24.0,
+        "assessment": {
+          "proxy": false,
+          "backend": "internlm",
+          "focus": "brightening",
+          "raw_score": 47.0,
+          "quality_0_100": 47.0,
+          "severity": "medium",
+          "severity_is_quality_proxy": true,
+          "spatial_frame_indices": [
+            0,
+            14,
+            28,
+            42,
+            56,
+            70,
+            84,
+            99
+          ],
+          "motion_frame_count": 100
+        },
+        "status": "scored",
+        "round_before": null
+      },
+      {
+        "round": 2,
+        "task": "brightening",
+        "tool": "rqllie_lolv2_real",
+        "seconds": {
+          "tool": 15.097361705964431,
+          "assessor": 0.48558617901289836
+        },
+        "worker_cleanup": {
+          "tool": "rqllie_lolv2_real",
+          "pgid": 4005099,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "input_fps": 24.0,
+        "output_fps": 24.0,
+        "assessment": {
+          "proxy": false,
+          "backend": "internlm",
+          "focus": "brightening",
+          "raw_score": 45.25,
+          "quality_0_100": 45.25,
+          "severity": "medium",
+          "severity_is_quality_proxy": true,
+          "spatial_frame_indices": [
+            0,
+            14,
+            28,
+            42,
+            56,
+            70,
+            84,
+            99
+          ],
+          "motion_frame_count": 100
+        },
+        "status": "scored",
+        "round_before": null
+      },
+      {
+        "round": 2,
+        "task": "brightening",
+        "tool": "rqllie_lolv2_syn",
+        "seconds": {
+          "tool": 15.306511537986808,
+          "assessor": 0.5763935429858975,
+          "identifier_verification": 2.073189390997868
+        },
+        "worker_cleanup": {
+          "tool": "rqllie_lolv2_syn",
+          "pgid": 4006720,
+          "process_group_leftovers": [],
+          "gpu_release_confirmed": true,
+          "gpu_release_reason": "released",
+          "gpu_release_pids": []
+        },
+        "input_fps": 24.0,
+        "output_fps": 24.0,
+        "assessment": {
+          "proxy": false,
+          "backend": "internlm",
+          "focus": "brightening",
+          "raw_score": 59.0,
+          "quality_0_100": 59.0,
+          "severity": "low",
+          "severity_is_quality_proxy": true,
+          "spatial_frame_indices": [
+            0,
+            14,
+            28,
+            42,
+            56,
+            70,
+            84,
+            99
+          ],
+          "motion_frame_count": 100
+        },
+        "status": "accepted",
+        "rank": 1,
+        "selected": true,
+        "verification": "identifier",
+        "verification_evaluations": [
+          [
+            [
+              "noise",
+              "none"
+            ],
+            [
+              "compression",
+              "none"
+            ],
+            [
+              "blur",
+              "low"
+            ],
+            [
+              "dark",
+              "none"
+            ],
+            [
+              "low resolution",
+              "medium"
+            ],
+            [
+              "low frame rate",
+              "none"
+            ],
+            [
+              "rain",
+              "none"
+            ],
+            [
+              "haze",
+              "none"
+            ]
+          ]
+        ],
+        "severity": "none",
+        "decision_source": "identifier",
+        "identifier_severity": "none",
+        "round_before": null
+      }
+    ],
+    "evaluations": [
+      [
+        [
+          "noise",
+          "none"
+        ],
+        [
+          "compression",
+          "none"
+        ],
+        [
+          "blur",
+          "low"
+        ],
+        [
+          "dark",
+          "medium"
+        ],
+        [
+          "low resolution",
+          "medium"
+        ],
+        [
+          "low frame rate",
+          "none"
+        ],
+        [
+          "rain",
+          "none"
+        ],
+        [
+          "haze",
+          "none"
+        ]
+      ]
+    ],
+    "frame_count": 100,
+    "fps": 24.0,
+    "input_fps": 24.0,
+    "input_frame_count": 100,
+    "endpoint_span_seconds": 4.125,
+    "identifier_schema": "video8",
+    "closed_loop_protocol": "paper_strict",
+    "protocol_resolution": {
+      "protocol": "paper_strict",
+      "acceptance": "identifier",
+      "execution_mode": "reflection",
+      "with_rollback": true,
+      "with_reschedule": true,
+      "rollback_recovers_best": false,
+      "paper_algorithm_1": {
+        "select": "the Assessor scores candidates; SelectBest returns exactly one",
+        "verify": "the Identifier checks the single selected candidate",
+        "on_failure": "the snapshot is kept and Ar reroutes the failed task (with_reschedule); one candidate is verified per round",
+        "local_extensions_disabled": [
+          "rank_order_verification",
+          "rollback_recovers_best",
+          "failure_cache"
+        ]
+      }
+    },
+    "state_transitions": [
+      {
+        "round": 1,
+        "task": "motion deblurring",
+        "action": "accepted",
+        "frame_count_before": 100,
+        "fps_before": 24.0,
+        "frame_count_after": 100,
+        "fps_after": 24.0
+      },
+      {
+        "round": 2,
+        "task": "brightening",
+        "action": "accepted",
+        "frame_count_before": 100,
+        "fps_before": 24.0,
+        "frame_count_after": 100,
+        "fps_after": 24.0
+      }
+    ],
+    "budget": null,
+    "budget_exhausted": false,
+    "call_counts": {
+      "identifier": 3,
+      "router": 1,
+      "router_schedule": 1,
+      "assessor": 7
+    },
+    "router_cost": {
+      "schedule_calls": 1,
+      "reschedule_calls": 0,
+      "backend_calls": 1,
+      "http_attempts": 1,
+      "model_turns": 1,
+      "usage_responses": 1,
+      "prompt_tokens": 11065,
+      "completion_tokens": 45
+    },
+    "timing": {
+      "total_seconds": 190.16584831196815,
+      "stages": {
+        "identifier_initial": 2.1269800110021606,
+        "router": 4.730697628983762,
+        "tool": 175.2618956460501,
+        "assessor": 3.8608059100224636,
+        "identifier_verification": 4.160575032001361
+      },
+      "includes_lazy_model_load": true,
+      "clock": "wall_perf_counter"
+    }
+  },
+  "psnr": 15.937774330443519,
+  "output_alignment": {
+    "spatial": {
+      "mode": "bicubic_upscale",
+      "target_shape": [
+        720,
+        1280,
+        3
+      ],
+      "scale": {
+        "width": 4.0,
+        "height": 4.0
+      }
+    },
+    "temporal": {
+      "mode": "strict",
+      "frame_count": 100,
+      "retained_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ]
+    }
+  },
+  "seconds": 190.66327041998738
+}

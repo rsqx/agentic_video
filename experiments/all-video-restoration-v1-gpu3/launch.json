@@ -1,0 +1,215 @@
+{
+  "command": [
+    "/data1/rrj/conda_envs/agentic_video/bin/python",
+    "-Bu",
+    "scripts/run/test_all_video_restoration_models.py",
+    "--gpu",
+    "3",
+    "--config",
+    "experiments/all-video-restoration-v1-gpu3/toolbox.yaml",
+    "--output",
+    "experiments/all-video-restoration-v1-gpu3",
+    "--models",
+    "fastllve",
+    "avernet",
+    "vrt_denoise",
+    "rvrt_denoise_davis",
+    "vrt_deblur",
+    "rvrt_deblur_dvd",
+    "rvrt_deblur_gopro",
+    "dstnet_gopro",
+    "dstnet_gopro_large",
+    "dstnet_dvd",
+    "dstnet_bsd",
+    "vrt_sr",
+    "rvrt_sr_bi_reds",
+    "rvrt_sr_bi_vimeo",
+    "rvrt_sr_bd_vimeo",
+    "basicvsrpp",
+    "realbasicvsr",
+    "mapnet",
+    "rainmamba_lwdds",
+    "rainmamba_vidss",
+    "rainmamba_vrds",
+    "vimpnet",
+    "gimmvfi_r_arb",
+    "gimmvfi_f_arb"
+  ],
+  "previous": "experiments/all-video-restoration-v1",
+  "previous_successes": [
+    {
+      "task": "low_light_enhancement",
+      "operation": "dark",
+      "model": "mirnet",
+      "checkpoint": "/data0/rrj/checkpoints/mirnet_lowlight/mirnet_finetuned.pth",
+      "tier": "light",
+      "status": "complete",
+      "processing_seconds": 52.01793323201127,
+      "gpu_memory": {
+        "peak_used_mib": 6559,
+        "baseline_used_mib": 977,
+        "peak_delta_mib": 5582,
+        "samples": 204
+      },
+      "peak_gpu_memory_mib": 6559,
+      "peak_gpu_memory_delta_mib": 5582,
+      "metrics": {
+        "psnr": 20.529687294180185,
+        "ssim": 0.9277515433429093,
+        "psnr_frame_std": 0.39537029814048136,
+        "ssim_frame_std": 0.0028309377105693325,
+        "frame_count": 25
+      },
+      "output_fps": 24.0,
+      "output_video": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/low_light_enhancement/mirnet__mirnet_finetuned/restored.mp4",
+      "output_frames": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/low_light_enhancement/mirnet__mirnet_finetuned/frames",
+      "checkpoint_sha256": "5893470a7e40cc0fb0456106968494f9101c2f831ef93fcfa97d8ebaf6d3e8e2",
+      "seconds": 57.39373271400109
+    },
+    {
+      "task": "low_light_enhancement",
+      "operation": "dark",
+      "model": "rqllie_lolv1",
+      "checkpoint": "/data0/rrj/checkpoints/rqllie/LOLv1.pth",
+      "tier": "light",
+      "status": "complete",
+      "processing_seconds": 58.74468083702959,
+      "gpu_memory": {
+        "peak_used_mib": 11263,
+        "baseline_used_mib": 977,
+        "peak_delta_mib": 10286,
+        "samples": 272
+      },
+      "peak_gpu_memory_mib": 11263,
+      "peak_gpu_memory_delta_mib": 10286,
+      "metrics": {
+        "psnr": 20.467695957120906,
+        "ssim": 0.9234296343287263,
+        "psnr_frame_std": 1.3220295631800647,
+        "ssim_frame_std": 0.011108377748158824,
+        "frame_count": 25
+      },
+      "output_fps": 24.0,
+      "output_video": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/low_light_enhancement/rqllie_lolv1__LOLv1/restored.mp4",
+      "output_frames": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/low_light_enhancement/rqllie_lolv1__LOLv1/frames",
+      "checkpoint_sha256": "d7b283a26b0f09a9c9093972777b3fcc2a79e6a937f4b0ebd718010b2769b8ca",
+      "seconds": 63.00757420703303
+    },
+    {
+      "task": "low_light_enhancement",
+      "operation": "dark",
+      "model": "rqllie_lolv2_real",
+      "checkpoint": "/data0/rrj/checkpoints/rqllie/LOLv2Real.pth",
+      "tier": "light",
+      "status": "complete",
+      "processing_seconds": 59.67462782294024,
+      "gpu_memory": {
+        "peak_used_mib": 11715,
+        "baseline_used_mib": 977,
+        "peak_delta_mib": 10738,
+        "samples": 263
+      },
+      "peak_gpu_memory_mib": 11715,
+      "peak_gpu_memory_delta_mib": 10738,
+      "metrics": {
+        "psnr": 22.644555620786942,
+        "ssim": 0.8905257127809457,
+        "psnr_frame_std": 0.3465066090930982,
+        "ssim_frame_std": 0.003334155653449682,
+        "frame_count": 25
+      },
+      "output_fps": 24.0,
+      "output_video": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/low_light_enhancement/rqllie_lolv2_real__LOLv2Real/restored.mp4",
+      "output_frames": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/low_light_enhancement/rqllie_lolv2_real__LOLv2Real/frames",
+      "checkpoint_sha256": "af5db99c1a0e2b7a2c91cc3338600da14907d26401f5bdc325e14742f91f4aaa",
+      "seconds": 64.3048196900636
+    },
+    {
+      "task": "low_light_enhancement",
+      "operation": "dark",
+      "model": "rqllie_lolv2_syn",
+      "checkpoint": "/data0/rrj/checkpoints/rqllie/LOLv2Synthetic.pth",
+      "tier": "light",
+      "status": "complete",
+      "processing_seconds": 58.58975459705107,
+      "gpu_memory": {
+        "peak_used_mib": 11263,
+        "baseline_used_mib": 977,
+        "peak_delta_mib": 10286,
+        "samples": 263
+      },
+      "peak_gpu_memory_mib": 11263,
+      "peak_gpu_memory_delta_mib": 10286,
+      "metrics": {
+        "psnr": 14.63039704725778,
+        "ssim": 0.8581211431879943,
+        "psnr_frame_std": 0.16387636272781853,
+        "ssim_frame_std": 0.004224081445733961,
+        "frame_count": 25
+      },
+      "output_fps": 24.0,
+      "output_video": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/low_light_enhancement/rqllie_lolv2_syn__LOLv2Synthetic/restored.mp4",
+      "output_frames": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/low_light_enhancement/rqllie_lolv2_syn__LOLv2Synthetic/frames",
+      "checkpoint_sha256": "e6dc80d925fda2d05d89f4d703c717f6a6ccc331b182e39f3f5ece1aaf1434bd",
+      "seconds": 63.47611813095864
+    },
+    {
+      "task": "video_dehazing",
+      "operation": "haze",
+      "model": "dehazeformer",
+      "checkpoint": "/data0/rrj/checkpoints/dehazeformer/saved_models/indoor/dehazeformer-b.pth",
+      "tier": "light",
+      "status": "complete",
+      "processing_seconds": 35.60670945397578,
+      "gpu_memory": {
+        "peak_used_mib": 4859,
+        "baseline_used_mib": 977,
+        "peak_delta_mib": 3882,
+        "samples": 153
+      },
+      "peak_gpu_memory_mib": 4859,
+      "peak_gpu_memory_delta_mib": 3882,
+      "metrics": {
+        "psnr": 20.043658841397004,
+        "ssim": 0.9318666262480149,
+        "psnr_frame_std": 0.36590175315063134,
+        "ssim_frame_std": 0.005787534425492801,
+        "frame_count": 25
+      },
+      "output_fps": 24.0,
+      "output_video": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/video_dehazing/dehazeformer__dehazeformer-b/restored.mp4",
+      "output_frames": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/video_dehazing/dehazeformer__dehazeformer-b/frames",
+      "checkpoint_sha256": "2498286a7a7390a2ff05b00e5cbeb9b64e33da424b62ee99527570026101aa8a",
+      "seconds": 40.4826356000267
+    },
+    {
+      "task": "video_deraining",
+      "operation": "rain",
+      "model": "s2vd_nturain",
+      "checkpoint": "/data0/rrj/checkpoints/s2vd_nturain/derainer_rho05.pt",
+      "tier": "light",
+      "status": "complete",
+      "processing_seconds": 17.45619474898558,
+      "gpu_memory": {
+        "peak_used_mib": 22257,
+        "baseline_used_mib": 977,
+        "peak_delta_mib": 21280,
+        "samples": 57
+      },
+      "peak_gpu_memory_mib": 22257,
+      "peak_gpu_memory_delta_mib": 21280,
+      "metrics": {
+        "psnr": 27.06923839322424,
+        "ssim": 0.8670923792297351,
+        "psnr_frame_std": 0.6097308912946597,
+        "ssim_frame_std": 0.0054385225691118665,
+        "frame_count": 25
+      },
+      "output_fps": 24.0,
+      "output_video": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/video_deraining/s2vd_nturain__derainer_rho05/restored.mp4",
+      "output_frames": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/video_deraining/s2vd_nturain__derainer_rho05/frames",
+      "checkpoint_sha256": "e14990a8bb202953e0e33d2fda7814312e49cdd52c9088bba5b298330fa1926d",
+      "seconds": 22.28688075696118
+    }
+  ]
+}

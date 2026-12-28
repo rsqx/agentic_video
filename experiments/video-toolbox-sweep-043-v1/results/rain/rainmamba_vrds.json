@@ -1,0 +1,38 @@
+{
+  "case": "rain",
+  "operation": "rain",
+  "model": "rainmamba_vrds",
+  "input_psnr": 23.238911549956846,
+  "input_ssim": 0.7984263629243569,
+  "input_fps": 24.0,
+  "input_frames": 25,
+  "gt_frames": 25,
+  "gt_shape": [
+    720,
+    1280,
+    3
+  ],
+  "model_config_sha256": "70eb5549cbfaa1085487fd98f8940e8fd6704fd7bc56a6fc4f19a924b056a35d",
+  "status": "complete",
+  "output_video": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/rain/rainmamba_vrds.mp4",
+  "output_frames": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/rain/rainmamba_vrds_frames",
+  "output_fps": 24.0,
+  "output_count": 25,
+  "output_alignment": "strict",
+  "metrics": {
+    "psnr": 23.218797403122217,
+    "psnr_perfect": false,
+    "ssim": 0.7802673915355578,
+    "frame_count": 25,
+    "psnr_frame_std": 0.16073815571899217,
+    "ssim_frame_std": 0.004277450070436406
+  },
+  "optional_metrics": {
+    "lpips": null,
+    "maniqa": null,
+    "clipiqa": null,
+    "musiq": null
+  },
+  "optional_metric_error": "skipped: optional pyiqa weights are not verified locally; no downloads",
+  "seconds": 70.16412819799734
+}

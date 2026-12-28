@@ -1,0 +1,37 @@
+{
+  "case": "blur",
+  "operation": "blur",
+  "model": "dstnet_gopro_large",
+  "input_psnr": 25.334659389628065,
+  "input_ssim": 0.7647454744848602,
+  "input_fps": 24.0,
+  "input_frames": 25,
+  "gt_frames": 25,
+  "gt_shape": [
+    720,
+    1280,
+    3
+  ],
+  "model_config_sha256": "69901cf7c2c22bbf32aca526847570f9e1686bbb6e1280b5ed1a589c49a07af8",
+  "status": "complete",
+  "output_video": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/blur/dstnet_gopro_large.mp4",
+  "output_frames": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/blur/dstnet_gopro_large_frames",
+  "output_fps": 24.0,
+  "output_count": 25,
+  "output_alignment": "strict",
+  "metrics": {
+    "psnr": 24.88591179958072,
+    "ssim": 0.7810619803409687,
+    "frame_count": 25,
+    "psnr_frame_std": 0.7742085630005949,
+    "ssim_frame_std": 0.013270859546620464
+  },
+  "optional_metrics": {
+    "lpips": null,
+    "maniqa": null,
+    "clipiqa": null,
+    "musiq": null
+  },
+  "optional_metric_error": "skipped: optional pyiqa weights are not verified locally; no downloads",
+  "seconds": 44.663000757980626
+}

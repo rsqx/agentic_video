@@ -1,0 +1,37 @@
+{
+  "case": "compression",
+  "operation": "compression",
+  "model": "avernet",
+  "input_psnr": 29.979747801422914,
+  "input_ssim": 0.8733753446208635,
+  "input_fps": 24.0,
+  "input_frames": 25,
+  "gt_frames": 25,
+  "gt_shape": [
+    720,
+    1280,
+    3
+  ],
+  "model_config_sha256": "8328026a87837757d5f402bad8f3fa9ee6143c64061a5e588e13732a0416239d",
+  "status": "complete",
+  "output_video": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/compression/avernet.mp4",
+  "output_frames": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/compression/avernet_frames",
+  "output_fps": 24.0,
+  "output_count": 25,
+  "output_alignment": "strict",
+  "metrics": {
+    "psnr": 30.34770682283248,
+    "ssim": 0.8776674637113664,
+    "frame_count": 25,
+    "psnr_frame_std": 0.5249001560309517,
+    "ssim_frame_std": 0.012975746960971115
+  },
+  "optional_metrics": {
+    "lpips": null,
+    "maniqa": null,
+    "clipiqa": null,
+    "musiq": null
+  },
+  "optional_metric_error": "skipped: optional pyiqa weights are not verified locally; no downloads",
+  "seconds": 17.828066488029435
+}

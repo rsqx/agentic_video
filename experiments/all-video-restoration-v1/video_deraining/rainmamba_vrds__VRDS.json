@@ -1,0 +1,12 @@
+{
+  "task": "video_deraining",
+  "operation": "rain",
+  "model": "rainmamba_vrds",
+  "checkpoint": "/data0/rrj/checkpoints/rainmamba/VRDS.pth",
+  "tier": "light",
+  "status": "error",
+  "error_type": "FileNotFoundError",
+  "error": "python: /data1/rrj/conda_envs/rainmamba/bin/python",
+  "traceback": "Traceback (most recent call last):\n  File \"/data1/rrj/code/agentic_video/scripts/run/test_all_video_restoration_models.py\", line 419, in main\n    available = tool.availability()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: python: /data1/rrj/conda_envs/rainmamba/bin/python\n",
+  "seconds": 0.0006075670244172215
+}

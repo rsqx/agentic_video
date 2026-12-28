@@ -22,9 +22,13 @@ if [ -z "${OPENAI_API_KEY:-}" ]; then
 fi
 
 cd "$ROOT"
+# WAITER_GPU pins the lease to one card (index or uuid); unset means any card.
+PIN=()
+[ -n "${WAITER_GPU:-}" ] && PIN=(--gpu "${WAITER_GPU}")
 exec env GPU_MEMORY_GUARD_GIB="${GPU_MEMORY_GUARD_GIB:-8}" \
     "$PY" -Bu scripts/gpu/wait_for_memory_below.py \
     --name innovation1-paper-strict-any \
+    "${PIN[@]}" \
     --max-used-mib "${MAX_USED_MIB:-10000}" \
     --state "$HERE/gpu-waiter-state.json" \
     --log "$HERE/v4/launch.log" \

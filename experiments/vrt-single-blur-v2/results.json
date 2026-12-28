@@ -1,0 +1,18 @@
+{
+  "protocol": "single_blur_only",
+  "source": "043-v4-test-08-temporal GT frames 8:20",
+  "results": [
+    {
+      "case": "spatial_gaussian_sigma1.5",
+      "status": "failed",
+      "returncode": 1,
+      "log": "/data1/rrj/code/agentic_video/experiments/vrt-single-blur-v2/spatial_gaussian_sigma1.5/worker.log"
+    },
+    {
+      "case": "temporal_average_7frames",
+      "status": "failed",
+      "returncode": 1,
+      "log": "/data1/rrj/code/agentic_video/experiments/vrt-single-blur-v2/temporal_average_7frames/worker.log"
+    }
+  ]
+}

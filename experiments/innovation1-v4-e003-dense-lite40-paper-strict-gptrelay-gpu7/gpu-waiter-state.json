@@ -1,7 +1,10 @@
 {
-  "stage": "waiting_gpu",
-  "pid": 275693,
+  "stage": "running",
+  "pid": 3137098,
+  "child_pid": 1733279,
   "name": "innovation1-paper-strict-any",
+  "gpu_index": "5",
+  "gpu_uuid": "GPU-719f554c-85eb-0c60-6eff-2f9f059a9a71",
   "max_used_mib": 10000,
-  "checked": 1797970618.142837
+  "started": 1798247653.0510664
 }

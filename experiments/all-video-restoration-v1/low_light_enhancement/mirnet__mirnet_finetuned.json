@@ -1,0 +1,29 @@
+{
+  "task": "low_light_enhancement",
+  "operation": "dark",
+  "model": "mirnet",
+  "checkpoint": "/data0/rrj/checkpoints/mirnet_lowlight/mirnet_finetuned.pth",
+  "tier": "light",
+  "status": "complete",
+  "processing_seconds": 52.01793323201127,
+  "gpu_memory": {
+    "peak_used_mib": 6559,
+    "baseline_used_mib": 977,
+    "peak_delta_mib": 5582,
+    "samples": 204
+  },
+  "peak_gpu_memory_mib": 6559,
+  "peak_gpu_memory_delta_mib": 5582,
+  "metrics": {
+    "psnr": 20.529687294180185,
+    "ssim": 0.9277515433429093,
+    "psnr_frame_std": 0.39537029814048136,
+    "ssim_frame_std": 0.0028309377105693325,
+    "frame_count": 25
+  },
+  "output_fps": 24.0,
+  "output_video": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/low_light_enhancement/mirnet__mirnet_finetuned/restored.mp4",
+  "output_frames": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/low_light_enhancement/mirnet__mirnet_finetuned/frames",
+  "checkpoint_sha256": "5893470a7e40cc0fb0456106968494f9101c2f831ef93fcfa97d8ebaf6d3e8e2",
+  "seconds": 57.39373271400109
+}

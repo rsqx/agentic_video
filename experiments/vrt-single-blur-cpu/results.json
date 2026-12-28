@@ -1,0 +1,23 @@
+{
+  "protocol": "single_blur_only",
+  "source": "043-v4-test-08-temporal GT frames 8:20",
+  "device": "cpu",
+  "case": "spatial",
+  "threads": 4,
+  "results": [
+    {
+      "case": "spatial_gaussian_sigma1.5",
+      "status": "ok",
+      "device": "cpu",
+      "input_psnr_db": 25.47773551940918,
+      "input_ssim": 0.9753651022911072,
+      "output_psnr_db": 26.366731643676758,
+      "output_ssim": 0.9802953600883484,
+      "gain_db": 0.8889961242675781,
+      "seconds": 7733.77053976059,
+      "input_video": "/data1/rrj/code/agentic_video/experiments/vrt-single-blur-cpu/spatial_gaussian_sigma1.5_input.mp4",
+      "output_video": "/data1/rrj/code/agentic_video/experiments/vrt-single-blur-cpu/spatial_gaussian_sigma1.5_restored.mp4",
+      "log": "/data1/rrj/code/agentic_video/experiments/vrt-single-blur-cpu/spatial_gaussian_sigma1.5/worker.log"
+    }
+  ]
+}

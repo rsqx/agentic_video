@@ -1,0 +1,71 @@
+{
+  "model_count": 7,
+  "complete": 5,
+  "failed": 2,
+  "by_degradation": {
+    "noise": {
+      "expected": 2,
+      "complete": 0,
+      "best_psnr_model": null,
+      "best_psnr": null,
+      "input_psnr": null,
+      "mean_psnr_gain": null
+    },
+    "compression": {
+      "expected": 1,
+      "complete": 0,
+      "best_psnr_model": null,
+      "best_psnr": null,
+      "input_psnr": null,
+      "mean_psnr_gain": null
+    },
+    "blur": {
+      "expected": 7,
+      "complete": 0,
+      "best_psnr_model": null,
+      "best_psnr": null,
+      "input_psnr": null,
+      "mean_psnr_gain": null
+    },
+    "dark": {
+      "expected": 1,
+      "complete": 0,
+      "best_psnr_model": null,
+      "best_psnr": null,
+      "input_psnr": null,
+      "mean_psnr_gain": null
+    },
+    "low_resolution": {
+      "expected": 5,
+      "complete": 0,
+      "best_psnr_model": null,
+      "best_psnr": null,
+      "input_psnr": null,
+      "mean_psnr_gain": null
+    },
+    "low_frame_rate": {
+      "expected": 2,
+      "complete": 0,
+      "best_psnr_model": null,
+      "best_psnr": null,
+      "input_psnr": null,
+      "mean_psnr_gain": null
+    },
+    "rain": {
+      "expected": 4,
+      "complete": 4,
+      "best_psnr_model": "rainmamba_vidss",
+      "best_psnr": 28.605699017727083,
+      "input_psnr": 23.238911549956846,
+      "mean_psnr_gain": 2.298759786319067
+    },
+    "haze": {
+      "expected": 1,
+      "complete": 1,
+      "best_psnr_model": "mapnet",
+      "best_psnr": 32.65977261074071,
+      "input_psnr": 17.036096050932425,
+      "mean_psnr_gain": 15.623676559808285
+    }
+  }
+}

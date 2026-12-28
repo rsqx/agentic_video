@@ -1,0 +1,48 @@
+case,model,status,input_psnr,input_ssim,psnr,ssim,lpips,maniqa,clipiqa,musiq,seconds,output_video,error
+low_frame_rate,gimmvfi_r_arb,error,,0.49050556826081815,,,,,,,8.495385373011231,,"gimmvfi_r_arb inference failed: t([res_feat, side_feat], 1))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py"", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py"", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/container.py"", line 219, in forward
+    input = module(input)
+            ^^^^^^^^^^^^^
+  File ""/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py"", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py"", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/activation.py"", line 1400, in forward
+    return F.prelu(input, self.weight)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 920.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 401.31 MiB is free. Process 739483 has 12.11 GiB memory in use. Process 744850 has 12.06 GiB memory in use. Process 745752 has 12.06 GiB memory in use. Including non-PyTorch memory, this process has 10.69 GiB memory in use. Of the allocated memory 9.07 GiB is allocated by PyTorch, and 1.17 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+"
+low_frame_rate,gimmvfi_f_arb,error,,0.49050556826081815,,,,,,,17.551109358028043,,"gimmvfi_f_arb inference failed: odules/module.py"", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/data1/rrj/code/agentic_video/external/GIMMVFI-main/src/models/generalizable_INR/flowformer/core/FlowFormer/LatentCostFormer/encoder.py"", line 94, in forward
+    x = self.norm(x.flatten(2).transpose(1, 2))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py"", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/module.py"", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/modules/normalization.py"", line 202, in forward
+    return F.layer_norm(
+           ^^^^^^^^^^^^^
+  File ""/data1/rrj/conda_envs/gimmvfi/lib/python3.11/site-packages/torch/nn/functional.py"", line 2576, in layer_norm
+    return torch.layer_norm(input, normalized_shape, weight, bias, eps, torch.backends.cudnn.enabled)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.69 GiB. GPU 0 has a total capacity of 47.37 GiB of which 1.03 GiB is free. Process 739483 has 12.11 GiB memory in use. Process 744850 has 12.06 GiB memory in use. Process 745752 has 12.06 GiB memory in use. Including non-PyTorch memory, this process has 10.05 GiB memory in use. Of the allocated memory 7.13 GiB is allocated by PyTorch, and 2.48 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+"
+rain,s2vd_nturain,complete,23.238911549956846,0.7984263629243569,26.970283013624584,0.8661580704137021,,,,,14.16991669201525,/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/rain/s2vd_nturain.mp4,
+rain,rainmamba_lwdds,complete,23.238911549956846,0.7984263629243569,23.35590591062977,0.7985933416103473,,,,,78.86854504403891,/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/rain/rainmamba_lwdds.mp4,
+rain,rainmamba_vidss,complete,23.238911549956846,0.7984263629243569,28.605699017727083,0.91047214510855,,,,,130.79054673196515,/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/rain/rainmamba_vidss.mp4,
+rain,rainmamba_vrds,complete,23.238911549956846,0.7984263629243569,23.218797403122217,0.7802673915355578,,,,,70.16412819799734,/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/rain/rainmamba_vrds.mp4,
+haze,mapnet,complete,17.036096050932425,0.8791546009917502,32.65977261074071,0.9823504404792647,,,,,29.969654451997485,/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/haze/mapnet.mp4,

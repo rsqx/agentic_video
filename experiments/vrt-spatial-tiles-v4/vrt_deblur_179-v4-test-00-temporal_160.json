@@ -1,0 +1,37 @@
+{
+  "tool": "vrt_deblur",
+  "id": "179-v4-test-00-temporal",
+  "tile": 160,
+  "gpu": "GPU-719f554c-85eb-0c60-6eff-2f9f059a9a71",
+  "model_calls": 45,
+  "seconds": 391.5170075210044,
+  "inference_seconds": 391.5170075210044,
+  "peak_worker_mib": 9228,
+  "foreign_compute_seen": true,
+  "log": "/data1/rrj/code/agentic_video/experiments/vrt-spatial-tiles-v4/vrt_deblur_179-v4-test-00-temporal_160.log",
+  "status": "ok",
+  "metrics": {
+    "psnr": 25.124823729197185,
+    "ssim": 0.5603022139458435,
+    "lpips": null,
+    "maniqa": null,
+    "clipiqa": null,
+    "musiq": null
+  },
+  "metrics_available": [
+    "psnr",
+    "ssim"
+  ],
+  "metrics_unavailable": [
+    "lpips",
+    "maniqa",
+    "clipiqa",
+    "musiq"
+  ],
+  "metric_seconds": 17.532571837014984,
+  "metric_device": "cpu",
+  "psnr_db": 25.124823729197185,
+  "raw_input_psnr_db": 25.11760673739727,
+  "metric_aggregation": "arithmetic_mean_per_frame",
+  "metric_frame_count": 12
+}

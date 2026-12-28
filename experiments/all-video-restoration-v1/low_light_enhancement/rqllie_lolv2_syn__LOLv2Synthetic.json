@@ -1,0 +1,29 @@
+{
+  "task": "low_light_enhancement",
+  "operation": "dark",
+  "model": "rqllie_lolv2_syn",
+  "checkpoint": "/data0/rrj/checkpoints/rqllie/LOLv2Synthetic.pth",
+  "tier": "light",
+  "status": "complete",
+  "processing_seconds": 58.58975459705107,
+  "gpu_memory": {
+    "peak_used_mib": 11263,
+    "baseline_used_mib": 977,
+    "peak_delta_mib": 10286,
+    "samples": 263
+  },
+  "peak_gpu_memory_mib": 11263,
+  "peak_gpu_memory_delta_mib": 10286,
+  "metrics": {
+    "psnr": 14.63039704725778,
+    "ssim": 0.8581211431879943,
+    "psnr_frame_std": 0.16387636272781853,
+    "ssim_frame_std": 0.004224081445733961,
+    "frame_count": 25
+  },
+  "output_fps": 24.0,
+  "output_video": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/low_light_enhancement/rqllie_lolv2_syn__LOLv2Synthetic/restored.mp4",
+  "output_frames": "/data1/rrj/code/agentic_video/experiments/all-video-restoration-v1/low_light_enhancement/rqllie_lolv2_syn__LOLv2Synthetic/frames",
+  "checkpoint_sha256": "e6dc80d925fda2d05d89f4d703c717f6a6ccc331b182e39f3f5ece1aaf1434bd",
+  "seconds": 63.47611813095864
+}

@@ -69,8 +69,9 @@
   },
   "metric_aggregation": "arithmetic mean over every output frame, using the shared baseline evaluator",
   "metric_device": "cpu",
-  "allow_shared_gpu": false,
-  "max_used_mib": 10000,
+  "allow_shared_gpu": true,
+  "max_used_mib": 50000,
+  "min_free_mib": 30000,
   "psnr": "mean per-frame PSNR, full 720p frames, aligned against original REDS GT",
-  "gpu": "GPU-910e1310-cc8d-7eac-d983-4b67a0ad9df7"
+  "gpu": "GPU-719f554c-85eb-0c60-6eff-2f9f059a9a71"
 }

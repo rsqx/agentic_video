@@ -1,0 +1,37 @@
+{
+  "case": "low_resolution",
+  "operation": "low resolution",
+  "model": "vrt_sr",
+  "input_psnr": 24.007259374136616,
+  "input_ssim": 0.6823045851062273,
+  "input_fps": 24.0,
+  "input_frames": 25,
+  "gt_frames": 25,
+  "gt_shape": [
+    720,
+    1280,
+    3
+  ],
+  "model_config_sha256": "3a5141306298081a07ebe7e4f1e078eefa305083e6b3d14e7d03c3c06d63d4c7",
+  "status": "complete",
+  "output_video": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/low_resolution/vrt_sr.mp4",
+  "output_frames": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/low_resolution/vrt_sr_frames",
+  "output_fps": 24.0,
+  "output_count": 25,
+  "output_alignment": "bicubic_to_720p",
+  "metrics": {
+    "psnr": 24.007096393693065,
+    "ssim": 0.682153659770949,
+    "frame_count": 25,
+    "psnr_frame_std": 0.17301986055756577,
+    "ssim_frame_std": 0.0060178151638873995
+  },
+  "optional_metrics": {
+    "lpips": null,
+    "maniqa": null,
+    "clipiqa": null,
+    "musiq": null
+  },
+  "optional_metric_error": "skipped: optional pyiqa weights are not verified locally; no downloads",
+  "seconds": 603.5043442490278
+}

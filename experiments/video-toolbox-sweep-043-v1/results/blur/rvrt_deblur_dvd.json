@@ -1,0 +1,37 @@
+{
+  "case": "blur",
+  "operation": "blur",
+  "model": "rvrt_deblur_dvd",
+  "input_psnr": 25.334659389628065,
+  "input_ssim": 0.7647454744848602,
+  "input_fps": 24.0,
+  "input_frames": 25,
+  "gt_frames": 25,
+  "gt_shape": [
+    720,
+    1280,
+    3
+  ],
+  "model_config_sha256": "31b7f63cd28f2b16c1a8b824e8c802c8d685a4b310a4031a284335653895dcdc",
+  "status": "complete",
+  "output_video": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/blur/rvrt_deblur_dvd.mp4",
+  "output_frames": "/data1/rrj/code/agentic_video/experiments/video-toolbox-sweep-043-v1/results/blur/rvrt_deblur_dvd_frames",
+  "output_fps": 24.0,
+  "output_count": 25,
+  "output_alignment": "strict",
+  "metrics": {
+    "psnr": 26.231603839380476,
+    "ssim": 0.7989708895643781,
+    "frame_count": 25,
+    "psnr_frame_std": 0.16991729022383611,
+    "ssim_frame_std": 0.005310159276222198
+  },
+  "optional_metrics": {
+    "lpips": null,
+    "maniqa": null,
+    "clipiqa": null,
+    "musiq": null
+  },
+  "optional_metric_error": "skipped: optional pyiqa weights are not verified locally; no downloads",
+  "seconds": 72.62186023400864
+}

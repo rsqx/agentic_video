@@ -1,8 +1,7 @@
 {
-  "stage": "waiting_gpu",
-  "pid": 1385882,
-  "time": "Wed Dec 23 04:16:33 2026",
+  "stage": "running",
+  "pid": 1733279,
+  "time": "Sat Dec 26 09:14:23 2026",
   "group": "A",
-  "gpu": "GPU-7a84ce10-4661-8099-cb32-e88020b4b11e",
   "attempt": 1
 }

@@ -49,7 +49,7 @@
       "sha256": "99c7c8537fa581c68436eac6da4243ff7d6549e2dbf3c04d2c49fd0b458f4408"
     }
   },
-  "gpu": "GPU-7a84ce10-4661-8099-cb32-e88020b4b11e",
+  "gpu": "GPU-719f554c-85eb-0c60-6eff-2f9f059a9a71",
   "operational_fixes": [
     "FastLLVE excluded after observed >22 GiB transient allocation OOM",
     "RainVIDSS timeout increased to 1800 seconds",
