@@ -8,6 +8,7 @@ import time
 import numpy as np
 import torch
 import yaml
+import cv2
 
 from baseline.agents.identifier import (Identifier, LEVELS, VIDEO_DEGRADATIONS,
     identification_prompt, process_visual, sample_video, visual_messages)
@@ -50,7 +51,7 @@ def _load_training_state(path):
     return state
 
 
-def supervised_inputs(processor, sample, cfg, *, max_length=4096):
+def supervised_inputs(processor, sample, cfg, *, max_length=4096, return_prefix_length=False):
     evidence = sample_video(sample["frames"], sample["fps"], cfg.get("sample_stride", 8), cfg.get("max_video_frames", 16))
     prompt = identification_prompt(VIDEO_DEGRADATIONS, evidence=evidence, reference_fps=cfg.get("reference_fps", 24.))
     messages = visual_messages(evidence, prompt)
@@ -68,7 +69,81 @@ def supervised_inputs(processor, sample, cfg, *, max_length=4096):
     labels = inputs["input_ids"].clone()
     labels[:, :count] = -100
     inputs["labels"] = labels
-    return inputs
+    return (inputs, count) if return_prefix_length else inputs
+
+
+def paired_fidelity_target(sample, evidence, *, max_psnr_db=40.0):
+    """Return a paired, bounded video-fidelity target in [0, 1].
+
+    The training manifest's source video is the clean reference. Match only the
+    sampled LQ frames to their original source indices, then combine normalized
+    PSNR with the retained-frame ratio so frame dropping also lowers fidelity.
+    This is auxiliary supervision only and is never needed at inference.
+    """
+    source = Path(sample.get("source_video", ""))
+    if not source.is_dir():
+        raise ValueError(f"Fidelity loss requires a clean source-frame directory: {source}")
+    files = sorted(p for p in source.iterdir() if p.suffix.lower() in {".png", ".jpg", ".jpeg"})
+    clip = sample.get("source_clip") or [0, len(files)]
+    retained = sample.get("retained_indices") or list(range(len(sample["frames"])))
+    if len(retained) != len(sample["frames"]):
+        raise ValueError("retained_indices must align with degraded input frames")
+    indices = [int(clip[0]) + int(retained[i]) for i in evidence.frame_indices]
+    if any(i < 0 or i >= len(files) for i in indices):
+        raise ValueError("Fidelity reference indices fall outside source frames")
+    psnrs = []
+    for input_index, source_index in zip(evidence.frame_indices, indices):
+        gt = cv2.imread(str(files[source_index]), cv2.IMREAD_COLOR)
+        degraded = sample["frames"][input_index]
+        if gt is None:
+            raise ValueError("Paired fidelity frames must be readable")
+        if degraded.shape != gt.shape:
+            # Match the evaluation convention: compare at the clean reference's
+            # resolution so low-resolution degradation is penalized, not skipped.
+            degraded = cv2.resize(degraded, (gt.shape[1], gt.shape[0]),
+                                  interpolation=cv2.INTER_CUBIC)
+        error = np.mean((degraded.astype(np.float32) - gt.astype(np.float32)) ** 2)
+        psnr = 100.0 if error <= 0 else -10.0 * math.log10(error / (255.0 ** 2))
+        psnrs.append(min(max(psnr / max_psnr_db, 0.0), 1.0))
+    span = max(1, int(clip[1]) - int(clip[0]))
+    temporal_coverage = min(max(len(retained) / span, 0.0), 1.0)
+    return float(np.mean(psnrs) * math.sqrt(temporal_coverage))
+
+
+class FidelityHead(torch.nn.Module):
+    """Small auxiliary regressor over the prompt-conditioned video state."""
+    def __init__(self, hidden_size):
+        super().__init__()
+        self.projection = torch.nn.Sequential(
+            torch.nn.Linear(hidden_size, hidden_size // 4),
+            torch.nn.GELU(),
+            torch.nn.Linear(hidden_size // 4, 1),
+        )
+
+    def forward(self, hidden):
+        # The language model runs in bf16; the tiny head stays in fp32 so its
+        # regression does not lose precision to bf16 rounding.
+        hidden = hidden.to(self.projection[0].weight.dtype)
+        return torch.sigmoid(self.projection(hidden).squeeze(-1))
+
+
+def model_hidden_size(model):
+    config = model.config
+    text_config = getattr(config, "text_config", None)
+    value = getattr(text_config, "hidden_size", None) if text_config is not None else None
+    value = value or getattr(config, "hidden_size", None)
+    if not isinstance(value, int) or value < 4:
+        raise ValueError("Could not determine the language hidden size for fidelity head")
+    return value
+
+
+def language_final_norm(model):
+    """Find Qwen's final language norm without retaining every layer output."""
+    matches = [(name, module) for name, module in model.named_modules()
+               if name.endswith("language_model.norm")]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one Qwen language final norm, found {[name for name, _ in matches]}")
+    return matches[0][1]
 
 
 def configure_lora(model, options):
@@ -107,19 +182,45 @@ def positive_int(value, name):
 
 
 def train_epoch(model, dataset, processor, cfg, optimizer, *, order, accumulation=1, max_length=4096,
-                max_grad_norm=1., progress=None):
+                max_grad_norm=1., fidelity_head=None, fidelity_weight=0., progress=None):
     accumulation = positive_int(accumulation, "gradient_accumulation")
     model.train()
     parameters = [p for p in model.parameters() if p.requires_grad]
-    total, updates = 0., 0
+    if fidelity_head is not None:
+        parameters.extend(p for p in fidelity_head.parameters() if p.requires_grad)
+    total, text_total, fidelity_total, updates = 0., 0., 0., 0
     for start in range(0, len(order), accumulation):
         group = order[start:start+accumulation]
         optimizer.zero_grad(set_to_none=True)
         for index in group:
-            inputs = supervised_inputs(processor, dataset[index], cfg, max_length=max_length).to(model.device)
-            loss = model(**inputs).loss
+            sample = dataset[index]
+            inputs, prefix_count = supervised_inputs(processor, sample, cfg, max_length=max_length,
+                                                       return_prefix_length=True)
+            inputs = inputs.to(model.device)
+            captured = {}
+            hook = language_final_norm(model).register_forward_hook(
+                lambda _module, _args, value: captured.__setitem__("hidden", value)
+            ) if fidelity_head is not None else None
+            try:
+                output = model(**inputs)
+            finally:
+                if hook is not None:
+                    hook.remove()
+            text_loss = output.loss
+            loss = text_loss
+            if fidelity_head is not None:
+                hidden = captured["hidden"][:, prefix_count - 1, :].float()
+                evidence = sample_video(
+                    sample["frames"], sample["fps"], cfg.get("sample_stride", 8),
+                    cfg.get("max_video_frames", 16))
+                target = torch.tensor(paired_fidelity_target(sample, evidence),
+                                      dtype=hidden.dtype, device=hidden.device)
+                fidelity_loss = torch.nn.functional.smooth_l1_loss(fidelity_head(hidden).squeeze(0), target)
+                loss = text_loss + fidelity_weight * fidelity_loss
+                fidelity_total += float(fidelity_loss.detach())
             if not torch.isfinite(loss):
                 raise FloatingPointError("Nonfinite Identifier training loss")
+            text_total += float(text_loss.detach())
             total += float(loss.detach())
             (loss / len(group)).backward()
         torch.nn.utils.clip_grad_norm_(parameters, max_grad_norm, error_if_nonfinite=True)
@@ -127,28 +228,53 @@ def train_epoch(model, dataset, processor, cfg, optimizer, *, order, accumulatio
         updates += 1
         if progress:
             progress({"phase": "train", "samples": start+len(group), "total_samples": len(order),
-                      "updates": updates, "loss": total/(start+len(group))})
-    return {"loss": total/len(order), "updates": updates}
+                      "updates": updates, "loss": total/(start+len(group)),
+                      "text_loss": text_total/(start+len(group)),
+                      "fidelity_loss": fidelity_total/(start+len(group)) if fidelity_head is not None else 0.})
+    return {"loss": total/len(order), "text_loss": text_total/len(order),
+            "fidelity_loss": fidelity_total/len(order) if fidelity_head is not None else 0., "updates": updates}
 
 
-def validation_loss(model, dataset, processor, cfg, max_length):
+def validation_loss(model, dataset, processor, cfg, max_length, *, fidelity_head=None, fidelity_weight=0.):
     model.eval()
     total = 0.
     with torch.inference_mode():
         for index in range(len(dataset)):
-            inputs = supervised_inputs(processor, dataset[index], cfg, max_length=max_length).to(model.device)
-            loss = float(model(**inputs).loss)
+            sample = dataset[index]
+            inputs, prefix_count = supervised_inputs(processor, sample, cfg, max_length=max_length,
+                                                       return_prefix_length=True)
+            inputs = inputs.to(model.device)
+            captured = {}
+            hook = language_final_norm(model).register_forward_hook(
+                lambda _module, _args, value: captured.__setitem__("hidden", value)
+            ) if fidelity_head is not None else None
+            try:
+                output = model(**inputs)
+            finally:
+                if hook is not None:
+                    hook.remove()
+            loss = output.loss
+            if fidelity_head is not None:
+                hidden = captured["hidden"][:, prefix_count - 1, :].float()
+                evidence = sample_video(sample["frames"], sample["fps"], cfg.get("sample_stride", 8),
+                                        cfg.get("max_video_frames", 16))
+                target = torch.tensor(paired_fidelity_target(sample, evidence), dtype=hidden.dtype, device=hidden.device)
+                loss = loss + fidelity_weight * torch.nn.functional.smooth_l1_loss(
+                    fidelity_head(hidden).squeeze(0), target)
+            loss = float(loss)
             if not math.isfinite(loss):
                 raise FloatingPointError("Nonfinite validation loss")
             total += loss
     return total/len(dataset)
 
 
-def save_checkpoint(model, processor, destination, cfg, metadata):
+def save_checkpoint(model, processor, destination, cfg, metadata, *, fidelity_head=None):
     destination = Path(destination).resolve()
     destination.mkdir(parents=True, exist_ok=False)
     model.save_pretrained(destination / "adapter")
     processor.save_pretrained(destination / "processor")
+    if fidelity_head is not None:
+        torch.save(fidelity_head.state_dict(), destination / "fidelity_head.pt")
     exported = {**cfg, "type": "qwen_vl_local", "schema": "video8", "lora_path": str(destination / "adapter"),
                 "processor_path": str(destination / "processor")}
     (destination / "identifier.yaml").write_text(yaml.safe_dump({"identifier": exported}, sort_keys=False))
@@ -197,6 +323,9 @@ def run_training(config_path, *, overrides=None):
     epochs = positive_int(opts.get("epochs", 3), "epochs")
     accumulation = positive_int(opts.get("gradient_accumulation", 4), "gradient_accumulation")
     max_length = positive_int(opts.get("max_length", 4096), "max_length")
+    fidelity_weight = float(opts.get("fidelity_loss_weight", 0.0))
+    if not math.isfinite(fidelity_weight) or fidelity_weight < 0:
+        raise ValueError("fidelity_loss_weight must be finite and nonnegative")
     for key, default in (("learning_rate", 2e-5), ("max_grad_norm", 1.)):
         if not math.isfinite(opts.get(key, default)) or opts.get(key, default) <= 0:
             raise ValueError(f"{key} must be finite and positive")
@@ -219,7 +348,17 @@ def run_training(config_path, *, overrides=None):
     print(json.dumps({"phase": "loading", "train_samples": len(train), "val_samples": len(val) if val else 0}), flush=True)
     runtime._load()
     runtime.model = configure_lora(runtime.model, opts)
+    fidelity_head = None
+    if fidelity_weight > 0:
+        fidelity_head = FidelityHead(model_hidden_size(runtime.model)).to(runtime.model.device)
+        if resume_state is not None:
+            head_state = resume_state.get("fidelity_head")
+            if head_state is None:
+                raise ValueError("Cannot resume fidelity-loss training from a checkpoint without its auxiliary head")
+            fidelity_head.load_state_dict(head_state)
     parameters = [p for p in runtime.model.parameters() if p.requires_grad]
+    if fidelity_head is not None:
+        parameters.extend(fidelity_head.parameters())
     optimizer = torch.optim.AdamW(parameters, lr=opts.get("learning_rate", 2e-5), weight_decay=opts.get("weight_decay", .01))
     output.mkdir(parents=True, exist_ok=bool(resume))
     (output / "config.yaml").write_text(yaml.safe_dump({"project_root": str(root), "identifier": cfg, "training": opts}))
@@ -254,19 +393,24 @@ def run_training(config_path, *, overrides=None):
             print(line, flush=True)
         metrics = {"epoch": epoch, "train": train_epoch(runtime.model, train, runtime.processor, cfg, optimizer,
             order=order, accumulation=accumulation, max_length=max_length,
-            max_grad_norm=opts.get("max_grad_norm", 1.), progress=progress)}
+            max_grad_norm=opts.get("max_grad_norm", 1.), fidelity_head=fidelity_head,
+            fidelity_weight=fidelity_weight, progress=progress)}
         if val:
-            metrics["val_loss"] = validation_loss(runtime.model, val, runtime.processor, cfg, max_length)
+            metrics["val_loss"] = validation_loss(runtime.model, val, runtime.processor, cfg, max_length,
+                fidelity_head=fidelity_head, fidelity_weight=fidelity_weight)
         metrics["elapsed_seconds"] = time.monotonic()-started
         if torch.cuda.is_available():
             metrics["peak_cuda_allocated_gib"] = torch.cuda.max_memory_allocated()/2**30
         history.append(metrics)
+        objective = "assistant-only causal CE" + (" + paired fidelity Huber auxiliary" if fidelity_head is not None else "")
         destination = save_checkpoint(runtime.model, runtime.processor, output/f"epoch-{epoch:03d}", cfg,
-            {"metrics": metrics, "seed": seed, "objective": "assistant-only causal CE", "paper_checkpoint": False,
+            {"metrics": metrics, "seed": seed, "objective": objective, "paper_checkpoint": False,
              "train_manifest": str(train.manifest), "val_manifest": str(val.manifest) if val else None,
              "test_manifest": str(test.manifest) if test else None, "test_used_for_selection": False,
              "trainable_parameters": sum(p.numel() for p in parameters),
-             "smoke_run": any(opts.get(k) is not None for k in ("max_train_samples", "max_val_samples"))})
+             "fidelity_loss_weight": fidelity_weight,
+             "smoke_run": any(opts.get(k) is not None for k in ("max_train_samples", "max_val_samples"))},
+            fidelity_head=fidelity_head)
         criterion = metrics.get("val_loss", metrics["train"]["loss"])
         if criterion < best:
             best = criterion
@@ -274,6 +418,8 @@ def run_training(config_path, *, overrides=None):
         (output/"history.json").write_text(json.dumps(history, indent=2, allow_nan=False))
         state = {"epoch": epoch, "optimizer": optimizer.state_dict(), "history": history,
                  "best": best, "rng": _rng_state(rng), "signature": signature}
+        if fidelity_head is not None:
+            state["fidelity_head"] = fidelity_head.state_dict()
         temporary = destination / "training_state.pt.tmp"
         torch.save(state, temporary)
         temporary.replace(destination / "training_state.pt")

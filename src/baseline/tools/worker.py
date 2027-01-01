@@ -136,6 +136,9 @@ def main():
     parser.add_argument("--probe", action="store_true")
     args = parser.parse_args()
     cfg = json.loads(args.config)
+    if cfg.get("cpu_threads"):
+        import torch
+        torch.set_num_threads(int(cfg["cpu_threads"]))
     from baseline.tools.video_models import supports_video_api, probe_video_model, run_video_worker
     if supports_video_api(args.name):
         if args.probe:

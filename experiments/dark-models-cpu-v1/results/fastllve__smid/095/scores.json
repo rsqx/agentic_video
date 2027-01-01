@@ -1,0 +1,23 @@
+{
+  "model": "fastllve",
+  "checkpoint": "/data0/rrj/checkpoints/fastllve/smid.pth",
+  "sequence": "095",
+  "device": "cpu",
+  "status": "complete",
+  "seconds": 47.7676261710003,
+  "before": {
+    "psnr": 9.557045791587411,
+    "ssim": 0.6179448876370252,
+    "psnr_frame_std": 0.08596999842243334,
+    "ssim_frame_std": 0.0014934608554324595,
+    "frame_count": 25
+  },
+  "after": {
+    "psnr": 16.335063396123054,
+    "ssim": 0.6325104397848313,
+    "psnr_frame_std": 0.33177779412983727,
+    "ssim_frame_std": 0.025732906149203063,
+    "frame_count": 25
+  },
+  "output_fps": 24.0
+}

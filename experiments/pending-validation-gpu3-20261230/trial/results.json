@@ -1,0 +1,23 @@
+{
+  "protocol": "single_blur_only",
+  "source": "043-v4-test-08-temporal GT frames 8:20",
+  "device": "cuda",
+  "case": "temporal",
+  "threads": 4,
+  "results": [
+    {
+      "case": "temporal_average_7frames",
+      "status": "ok",
+      "device": "cuda",
+      "input_psnr_db": 16.887928009033203,
+      "input_ssim": 0.8005065321922302,
+      "output_psnr_db": 16.786745071411133,
+      "output_ssim": 0.7976593971252441,
+      "gain_db": -0.10118293762207031,
+      "seconds": 104.33109450340271,
+      "input_video": "/data1/rrj/code/agentic_video/experiments/pending-validation-gpu3-20261230/trial/temporal_average_7frames_input.mp4",
+      "output_video": "/data1/rrj/code/agentic_video/experiments/pending-validation-gpu3-20261230/trial/temporal_average_7frames_restored.mp4",
+      "log": "/data1/rrj/code/agentic_video/experiments/pending-validation-gpu3-20261230/trial/temporal_average_7frames/worker.log"
+    }
+  ]
+}

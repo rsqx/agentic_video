@@ -16,7 +16,7 @@ set -uo pipefail
 
 cd "$(dirname "$0")/../.."
 ROOT=$PWD
-OUT=$ROOT/experiments/identifier-reds-v4-train14
+OUT=$ROOT/${IDENTIFIER_OUT_DIR:-experiments/identifier-reds-v4-train14}
 STATUS=$OUT.status.json
 LOG=$OUT.watchdog.log
 PY=/data1/rrj/conda_envs/agentic_video/bin/python
@@ -37,7 +37,7 @@ main_alive() {
     pgrep -f "python -Bu ${SCRIPT}$" >/dev/null 2>&1
 }
 worker_alive() {
-    pgrep -f "python -Bu .*${SCRIPT} --worker .*train_identifier_reds_v4_train14.yaml" >/dev/null 2>&1
+    pgrep -f "python -Bu .*${SCRIPT} --worker .*$(basename "${IDENTIFIER_TRAIN_CONFIG:-train_identifier_reds_v4_train14.yaml}")" >/dev/null 2>&1
 }
 stage() {
     [[ -s $STATUS ]] || { printf 'unknown'; return; }

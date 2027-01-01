@@ -353,7 +353,10 @@ def load_model(name, cfg):
         if not state:
             raise ValueError(f"Checkpoint has no {prefix} weights")
     model.load_state_dict(state, strict=True)
-    return model.to(cfg.get("device", "cuda")).eval()
+    model = model.to(cfg.get("device", "cuda")).eval()
+    if cfg.get("channels_last"):
+        model = model.to(memory_format=torch.channels_last)
+    return model
 
 
 def infer_frames(name, cfg, model, frames):
@@ -363,14 +366,26 @@ def infer_frames(name, cfg, model, frames):
     output = []
     multiple = cfg.get("pad_multiple", 8)
     scale = cfg.get("scale", 1)
+    batch_size = int(cfg.get("batch_size", 1))
+    if batch_size < 1:
+        raise ValueError("batch_size must be positive")
     with torch.inference_mode():
-        for frame in frames:
-            h, w = frame.shape[:2]
-            tensor = image_tensor(frame, cfg.get("device", "cuda"))
-            ph, pw = (-h) % multiple, (-w) % multiple
-            tensor = F.pad(tensor, (0, pw, 0, ph), mode="reflect" if ph < h and pw < w else "replicate")
-            if cfg.get("normalize_minus_one_to_one", False):
-                tensor = tensor * 2 - 1
+        for batch_start in range(0, len(frames), batch_size):
+            batch = frames[batch_start:batch_start + batch_size]
+            h, w = batch[0].shape[:2]
+            tensors = []
+            for frame in batch:
+                if frame.shape[:2] != (h, w):
+                    raise ValueError("Frames must have consistent dimensions")
+                tensor = image_tensor(frame, cfg.get("device", "cuda"))
+                ph, pw = (-h) % multiple, (-w) % multiple
+                tensor = F.pad(tensor, (0, pw, 0, ph), mode="reflect" if ph < h and pw < w else "replicate")
+                if cfg.get("normalize_minus_one_to_one", False):
+                    tensor = tensor * 2 - 1
+                tensors.append(tensor)
+            tensor = torch.cat(tensors, dim=0)
+            if cfg.get("channels_last"):
+                tensor = tensor.contiguous(memory_format=torch.channels_last)
             if name == "fbcnn_5":
                 prediction = model(tensor, torch.tensor([[.05]], device=tensor.device))[0]
             else:
@@ -382,8 +397,9 @@ def infer_frames(name, cfg, model, frames):
             if not torch.isfinite(prediction).all():
                 raise ValueError("Model returned nonfinite pixels")
             prediction = prediction[:, :, :h*scale, :w*scale]
-            image = prediction[0].clamp(0, 1).cpu().permute(1, 2, 0).numpy()
-            output.append(np.ascontiguousarray((image[:, :, ::-1] * 255).round().astype(np.uint8)))
+            for item in prediction:
+                image = item.clamp(0, 1).cpu().permute(1, 2, 0).numpy()
+                output.append(np.ascontiguousarray((image[:, :, ::-1] * 255).round().astype(np.uint8)))
     validate_frames(output, expected_count=len(frames))
     if output[0].shape[:2] != (frames[0].shape[0] * scale, frames[0].shape[1] * scale):
         raise ValueError("Model output has unexpected resolution")

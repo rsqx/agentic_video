@@ -17,7 +17,7 @@ sys.path.insert(0, str(root/"src"))
 if "--worker" in sys.argv:
     cfg = Path(sys.argv[4] if len(sys.argv) > 4 else "configs/train_identifier_reds_v4.yaml")
 else:
-    cfg = Path("configs/train_identifier_reds_v4_train14.yaml")
+    cfg = Path(os.environ.get("IDENTIFIER_TRAIN_CONFIG", "configs/train_identifier_reds_v4_train14.yaml"))
 options = yaml.safe_load(cfg.read_text())["training"]
 out = Path(options["output_dir"])
 log = out.with_suffix(".log")
@@ -126,7 +126,11 @@ def main():
             completed = sorted(p for p in out.glob("epoch-*") if (p/"training_state.pt").is_file()
                                and (p/"training.json").is_file())
             if not completed:
-                record("inspect_existing_output", output=str(out))
+                # A directory without any completed epoch is a crashed fresh
+                # start, not a resumable run. Stop as terminal so the watchdog
+                # and supervisor exit instead of restarting into the same state.
+                record("failed", reason="existing output directory has no completed epoch",
+                       output=str(out))
                 return 1
             resume = str(completed[-1])
             if completed[-1].name == f"epoch-{options['epochs']:03d}":

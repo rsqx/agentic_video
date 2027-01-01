@@ -9,9 +9,10 @@ import pytest
 import torch
 import yaml
 
-from baseline.agents.identifier import Identifier, LEVELS, VIDEO_DEGRADATIONS
+from baseline.agents.identifier import Identifier, LEVELS, VIDEO_DEGRADATIONS, sample_video
 from baseline.training.identifier import (configure_lora, evaluate_identifier,
-    identification_metrics, run_training, save_checkpoint, supervised_inputs, train_epoch)
+    FidelityHead, identification_metrics, paired_fidelity_target, run_training,
+    save_checkpoint, supervised_inputs, train_epoch)
 from baseline.config import load_config
 from baseline.data.identifier import (IdentifierDataset, assert_disjoint, discover_sources,
     group_sources, prepare_identifier_data)
@@ -157,7 +158,15 @@ def test_real_qwen_lora_training_export_reload(prepared, tmp_path):
     assert metrics["updates"] == 2 and np.isfinite(metrics["loss"])
     assert any(not torch.equal(before[name], p) for name, p in parameters if "visual" in name)
     assert any(not torch.equal(before[name], p) for name, p in parameters if "language_model" in name)
-    destination = save_checkpoint(model, processor, tmp_path/"export", cfg, {"smoke_run": True})
+    head = FidelityHead(32)
+    aux_optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad] +
+                                      list(head.parameters()), lr=.001)
+    aux_metrics = train_epoch(model, data, processor, cfg, aux_optimizer, order=[0],
+                              fidelity_head=head, fidelity_weight=.1)
+    assert aux_metrics["fidelity_loss"] > 0 and np.isfinite(aux_metrics["loss"])
+    destination = save_checkpoint(model, processor, tmp_path/"export", cfg,
+                                  {"smoke_run": True}, fidelity_head=head)
+    assert (destination/"fidelity_head.pt").is_file()
     overlay = yaml.safe_load((destination/"identifier.yaml").read_text())
     runtime = Identifier(overlay["identifier"])
     runtime._load()  # exercise actual production PEFT adapter loading
@@ -168,6 +177,31 @@ def test_real_qwen_lora_training_export_reload(prepared, tmp_path):
     torch.testing.assert_close(actual, expected, atol=1e-6, rtol=1e-5)
     pipeline = load_config(ROOT/"configs/baseline_p0.yaml", identifier_path=destination/"identifier.yaml")
     assert pipeline["agents"]["identifier"]["lora_path"] == str(destination/"adapter")
+
+
+def test_paired_fidelity_target_and_head(prepared):
+    output, _ = prepared
+    data = IdentifierDataset(output/"train.jsonl")
+    clean_row = next(i for i, row in enumerate(data.rows) if row["operations"] == [])
+    blur_row = next(i for i, row in enumerate(data.rows) if row["operations"] == ["blur"])
+    cfg = {"sample_stride": 8, "max_video_frames": 8}
+    clean = data[clean_row]
+    blur = data[blur_row]
+    clean_evidence = sample_video(clean["frames"], clean["fps"], 8, 8)
+    blur_evidence = sample_video(blur["frames"], blur["fps"], 8, 8)
+    clean_score = paired_fidelity_target(clean, clean_evidence)
+    blur_score = paired_fidelity_target(blur, blur_evidence)
+    assert 0 <= blur_score < clean_score <= 1
+    # Low-resolution clips have a different frame shape; the target must resize
+    # the degraded frame to the clean reference instead of raising.
+    lowres_row = next(i for i, row in enumerate(data.rows) if row["operations"] == ["low resolution"])
+    lowres = data[lowres_row]
+    lowres_evidence = sample_video(lowres["frames"], lowres["fps"], 8, 8)
+    lowres_score = paired_fidelity_target(lowres, lowres_evidence)
+    assert 0 <= lowres_score < clean_score <= 1
+    head = FidelityHead(16)
+    prediction = head(torch.zeros(2, 16))
+    assert prediction.shape == (2,) and torch.all((prediction >= 0) & (prediction <= 1))
 
 
 def test_metrics_parse_failures_and_active_classes():

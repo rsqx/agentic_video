@@ -1,0 +1,9 @@
+{
+  "stage": "launch",
+  "time": "2027-01-01 23:43:39",
+  "pid": 4048202,
+  "gpu": "2",
+  "child": 4052934,
+  "mode": "checkpointed",
+  "resume": ""
+}

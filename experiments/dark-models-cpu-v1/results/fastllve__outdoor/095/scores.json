@@ -1,0 +1,23 @@
+{
+  "model": "fastllve",
+  "checkpoint": "/data0/rrj/checkpoints/fastllve/outdoor.pth",
+  "sequence": "095",
+  "device": "cpu",
+  "status": "complete",
+  "seconds": 47.78184342299937,
+  "before": {
+    "psnr": 9.557045791587411,
+    "ssim": 0.6179448876370252,
+    "psnr_frame_std": 0.08596999842243334,
+    "ssim_frame_std": 0.0014934608554324595,
+    "frame_count": 25
+  },
+  "after": {
+    "psnr": 16.483253895698216,
+    "ssim": 0.674539885033367,
+    "psnr_frame_std": 0.4137146205731402,
+    "ssim_frame_std": 0.029971080112840807,
+    "frame_count": 25
+  },
+  "output_fps": 24.0
+}

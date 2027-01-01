@@ -1,0 +1,9 @@
+{
+  "model": "rqllie_lolv1",
+  "checkpoint": "/data0/rrj/checkpoints/rqllie/LOLv1.pth",
+  "sequence": "039",
+  "device": "cpu",
+  "status": "error",
+  "error": "TimeoutExpired(['/data1/rrj/conda_envs/agentic_video/bin/python', '/data1/rrj/code/agentic_video/src/baseline/tools/worker.py', '--name', 'rqllie_lolv1', '--config', '{\"python\": \"/data1/rrj/conda_envs/agentic_video/bin/python\", \"repo\": \"/data1/rrj/code/agentic_video/experiments/dark-models-cpu-v1/cpu_patched/RQLLIE-main\", \"architecture\": \"models/arch/network.py\", \"class_name\": \"Network\", \"model_kwargs\": {\"stage\": 2, \"depth\": 6}, \"pad_multiple\": 8, \"checkpoint\": \"/data0/rrj/checkpoints/rqllie/LOLv1.pth\", \"device\": \"cpu\", \"timeout\": 21600, \"batch_size\": 2, \"cpu_threads\": 2, \"channels_last\": true}', '--input', '/data1/rrj/code/agentic_video/experiments/dark-models-cpu-v1/tmp/baseline-local-pw9idd9g/input', '--output', '/data1/rrj/code/agentic_video/experiments/dark-models-cpu-v1/tmp/baseline-local-pw9idd9g/output'], 21600)",
+  "seconds": 38408.41019512701
+}

@@ -1,0 +1,36 @@
+{
+  "models_and_checkpoints": {
+    "fastllve": [
+      "/data0/rrj/checkpoints/fastllve/indoor.pth",
+      "/data0/rrj/checkpoints/fastllve/outdoor.pth",
+      "/data0/rrj/checkpoints/fastllve/smid.pth"
+    ],
+    "rqllie_lolv1": [
+      "/data0/rrj/checkpoints/rqllie/LOLv1.pth"
+    ],
+    "rqllie_lolv2_real": [
+      "/data0/rrj/checkpoints/rqllie/LOLv2Real.pth"
+    ],
+    "rqllie_lolv2_syn": [
+      "/data0/rrj/checkpoints/rqllie/LOLv2Synthetic.pth"
+    ]
+  },
+  "sequences": [
+    "012",
+    "039",
+    "043",
+    "095",
+    "180"
+  ],
+  "frames": 25,
+  "fps": 24.0,
+  "device": "cpu",
+  "degradation": "dark",
+  "recipe": "white-v2",
+  "severity": "medium",
+  "seed_base": 20261230,
+  "cpu_compatibility": {
+    "fastllve": "uses existing CPU-capable IALUT extension through rainmamba site-packages",
+    "rqllie": "temporary copied source replaces hard-coded CUDA tensor allocation with input device"
+  }
+}
